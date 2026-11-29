@@ -989,7 +989,7 @@ function finishRace() {
     const id = R.def.id;
     if (!S.best[id] || R.time < S.best[id].time) { res.record = !!S.best[id]; S.best[id] = { time: R.time, pos: Math.min(pos, S.best[id] ? S.best[id].pos : 9) }; }
     else S.best[id].pos = Math.min(S.best[id].pos, pos);
-    if (pos <= 3 && S.unlocked === R.trackIdx + 1 && S.unlocked < TRACKS.length) { S.unlocked++; res.unlocked = TRACKS[S.unlocked - 1].name; }
+    if (pos <= 3 && S.unlocked === R.trackIdx + 1 && S.unlocked < TRACKS.length) { S.unlocked++; res.unlockedIdx = S.unlocked - 1; res.unlocked = TRACKS[res.unlockedIdx].name; }
   }
   S.coins += res.total; save();
   res.won ? sfx.win() : sfx.lose();
@@ -1005,8 +1005,10 @@ function showResult(res) {
   if (ch && ch.goal === 'coins') html += `<div>נאספו ${res.picked} מטבעות</div>`;
   if (res.order.length > 1) html += '<table>' + res.order.map((n, i) => `<tr class="${n === 'אני' ? 'me' : ''}"><td>${i + 1}</td><td>${n}</td></tr>`).join('') + '</table>';
   if (res.lines.length) html += '<table>' + res.lines.map(([l, n]) => `<tr><td>${l}</td><td>${COIN} ${n}</td></tr>`).join('') + '</table>';
-  if (res.unlocked) html += `<div class="chip">🔓 נפתח מסלול: ${res.unlocked}</div>`;
-  openDialog(html, [['עוד פעם', 'sun', () => startRace(R.trackIdx, ch)], ['לתפריט', '', () => goMenu(ch ? 'challenges' : 'tracks')]]);
+  // מסלול חדש נפתח: כפתור אמיתי שמתחיל אותו מיד (קודם זו הייתה רק תווית שנראתה כמו כפתור)
+  const buttons = [['עוד פעם', res.unlocked ? '' : 'sun', () => startRace(R.trackIdx, ch)], ['לתפריט', '', () => goMenu(ch ? 'challenges' : 'tracks')]];
+  if (res.unlocked) buttons.unshift([`🔓 למסלול החדש: ${res.unlocked}`, 'sun', () => startRace(res.unlockedIdx)]);
+  openDialog(html, buttons);
 }
 function openDialog(html, buttons) {
   $('dialog').innerHTML = html; keys.clear();
