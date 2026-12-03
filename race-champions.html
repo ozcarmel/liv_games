@@ -170,6 +170,7 @@ h2{font-family:var(--display);font-weight:400;font-size:1.7rem;margin:0}
 <script src="race-champions-starter.js"></script>
 <script src="race-champions-car.js"></script>
 <script src="race-champions-car2.js"></script>
+<script src="race-champions-bugatti.js"></script>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -189,7 +190,7 @@ const CARS = [
   { id:'monster', name:'משאית מפלצת',    price:1100, speed:48, accel:24, grip:2.35, note:'מעיפה קונוסים בלי להאט' },
   { id:'super',   name:'מכונית על',      price:1400, speed:52, accel:28, grip:2.35, note:'מודל תלת ממד מפורט' },
   { id:'formula', name:'פורמולה',        price:1800, speed:55, accel:30, grip:2.5 },
-  { id:'rocket',  name:'רכב חלל',        price:3200, speed:60, accel:34, grip:2.55, note:'הכי מהירה שיש' }
+  { id:'rocket',  name:'בוגאטי שירון',   price:3200, speed:60, accel:34, grip:2.55, note:'הכי מהירה שיש' }
 ];
 const COLORS = [
   { id:'red',    name:'אדום',   hex:0xff3b4e, price:0 },
@@ -335,7 +336,9 @@ const MODELS = {
   gt:{ data: window.CAR_MODEL, wx: .95, top: 1.48, rear: -2.45, wing: 1.1,
     credit: `This work is based on ${link('https://sketchfab.com/3d-models/ford-mustang-shelby-2012-b60b3a520c024fd69416d56a71900626', '"Ford Mustang Shelby 2012"')} by ${link('https://sketchfab.com/David_Holiday', 'David_Holiday')}, licensed under ${link('http://creativecommons.org/licenses/by/4.0/', 'CC-BY-4.0')}. Modified for this game.` },
   super: { data: window.CAR_MODEL2, wx: 1.0, top: 1.2, rear: -2.45, wing: 1.15,
-    credit: `This work is based on ${link('https://sketchfab.com/3d-models/jiotto-caspita-f1-road-car-1989-by-alexka-828c84b390624f0389287bd036d7dbf5', '"Jiotto Caspita F1 Road Car 1989 By Alex.Ka."')} by ${link('https://sketchfab.com/Alex.Ka.', 'Alex.Ka.')}, licensed under ${link('http://creativecommons.org/licenses/by-nc/4.0/', 'CC-BY-NC-4.0')}. Modified for this game.` }
+    credit: `This work is based on ${link('https://sketchfab.com/3d-models/jiotto-caspita-f1-road-car-1989-by-alexka-828c84b390624f0389287bd036d7dbf5', '"Jiotto Caspita F1 Road Car 1989 By Alex.Ka."')} by ${link('https://sketchfab.com/Alex.Ka.', 'Alex.Ka.')}, licensed under ${link('http://creativecommons.org/licenses/by-nc/4.0/', 'CC-BY-NC-4.0')}. Modified for this game.` },
+  rocket: { data: window.CAR_BUGATTI, wx: 1.0, top: 1.33, rear: -2.5, wing: 1.1,
+    credit: `This work is based on "Bugatti Chiron" (free 3D model on ${link('https://www.cgtrader.com/items/2486499/download-page', 'CGTrader')}) by ${link('https://www.cgtrader.com/designers/lobynichev-ivan', 'lobynichev-ivan')}. Modified for this game.` }
 };
 const shiny = (color, shininess, specular, opts) => new THREE.MeshPhongMaterial(Object.assign({ color, shininess, specular }, opts));
 const modelMats = {
@@ -437,17 +440,8 @@ function makeCar(type, colorId, extraId) {
     mesh(body, geoSphere, mat(0xffffff), 0, 1.35, -.3).scale.set(.42, .42, .42);
     box(body, .5, .16, .2, dark, 0, 1.38, .08);
     top = 1.75; rear = -2.4;
-  } else { // רכב חלל
-    wr = .5; ww = .5; wx = 1.35;
-    mesh(body, geoCyl, paint, 0, 1.15, -.2).scale.set(1.0, 3.6, 1.0);
-    body.children[0].rotation.x = Math.PI / 2;
-    const nose = mesh(body, geoCone, mat(0xffffff), 0, 1.15, 2.4); nose.scale.set(1, 1.6, 1); nose.rotation.x = Math.PI / 2;
-    mesh(body, geoSphere, glass, 0, 1.9, .5).scale.set(.65, .55, 1.0);
-    [-1.45, 1.45].forEach(x => { box(body, 1.0, .14, 1.5, paint, x, .95, -1.3); box(body, .14, .9, .9, mat(0xffffff), x * 1.3, 1.35, -1.5); });
-    const jet = mesh(body, geoCyl, mat(0xff9a00, { emissive: 0xff5500 }), 0, 1.15, -2.15); jet.scale.set(.6, .35, .6); jet.rotation.x = Math.PI / 2;
-    top = 2.35; rear = -2.2;
   }
-  if (!useModel && type !== 'formula' && type !== 'rocket') {
+  if (!useModel && type !== 'formula') {
     const ly = type === 'monster' ? 2.2 : type === 'jeep' ? 1.4 : .95;
     [-.72, .72].forEach(x => { box(body, .45, .25, .1, light, x, ly, -rear + .02); box(body, .45, .22, .1, tail, x, ly, rear - .02); });
   }
