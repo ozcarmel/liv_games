@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>הרובוט של הבית | משחק לילדים: מנהיגים רובוט שמסדר את הבית</title>
-<meta name="description" content="משחק לילדים בחינם: מזיזים בעצמכם רובוט הומנואיד בתוך בית, אוספים צעצועים, בגדים, כלים וספרים ומחזירים כל דבר למקום שלו לפני שנגמר הזמן. קומבו, סוללה, כלב שמבלגן, שדרוגים וצבעים חדשים לרובוט.">
+<meta name="description" content="משחק לילדים בחינם: מזיזים בעצמכם רובוט הומנואיד בתוך בית, אוספים צעצועים, בגדים, כלים וספרים ומחזירים כל דבר למקום שלו. קומבו, סוללה, כלב שמבלגן, שדרוגים וצבעים חדשים לרובוט.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://ozcarmel.github.io/liv_games/house-robot.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="אתר המשחקים של ליב">
 <meta property="og:title" content="הרובוט של הבית | משחק לילדים: מנהיגים רובוט שמסדר את הבית">
-<meta property="og:description" content="מזיזים רובוט הומנואיד בתוך בית ומחזירים כל דבר למקום שלו לפני שנגמר הזמן. קומבו, סוללה, כלב שמבלגן ושדרוגים.">
+<meta property="og:description" content="מזיזים רובוט הומנואיד בתוך בית ומחזירים כל דבר למקום שלו. קומבו, סוללה, כלב שמבלגן ושדרוגים.">
 <meta property="og:url" content="https://ozcarmel.github.io/liv_games/house-robot.html">
 <meta property="og:image" content="https://ozcarmel.github.io/liv_games/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
   "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "הרובוט של הבית",
-  "description": "משחק לילדים בחינם: מזיזים בעצמכם רובוט הומנואיד בתוך בית, אוספים צעצועים, בגדים, כלים וספרים ומחזירים כל דבר למקום שלו לפני שנגמר הזמן.",
+  "description": "משחק לילדים בחינם: מזיזים בעצמכם רובוט הומנואיד בתוך בית, אוספים צעצועים, בגדים, כלים וספרים ומחזירים כל דבר למקום שלו.",
   "url": "https://ozcarmel.github.io/liv_games/house-robot.html",
   "image": "https://ozcarmel.github.io/liv_games/og-image.png",
   "inLanguage": "he",
@@ -65,7 +65,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d1024;color:var(--tx
 #wrap{flex:1;position:relative;min-height:0;touch-action:none}
 canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block}
 #combo{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-family:"Secular One",Arial,sans-serif;font-size:clamp(20px,3.4vw,34px);color:var(--sun);text-shadow:0 3px 0 #7a3b00,0 0 18px rgba(255,200,0,.6);pointer-events:none;opacity:0;transition:opacity .2s}
-#toast{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:7px 14px;font-size:clamp(13px,1.8vw,16px);pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap;backdrop-filter:blur(6px)}
+#hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:7px 16px;font-size:clamp(14px,2.2vw,19px);font-weight:700;pointer-events:none;white-space:nowrap;backdrop-filter:blur(6px);display:none;max-width:96%;overflow:hidden;text-overflow:ellipsis}
+#toast{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:7px 14px;font-size:clamp(13px,1.8vw,16px);pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap;backdrop-filter:blur(6px)}
 .scr{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:clamp(8px,2vh,20px);background:radial-gradient(ellipse at 50% 20%,rgba(60,70,150,.55),rgba(8,10,24,.9));z-index:8;backdrop-filter:blur(3px)}
 .scr.on{display:flex}
 .card{background:linear-gradient(180deg,#232a5c,#171b3d);border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.5);padding:clamp(10px,2.2vh,22px) clamp(12px,2.4vw,26px);text-align:center;max-width:min(860px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4vh,12px)}
@@ -110,7 +111,7 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stats .chip{font-size:clamp(14px,2.4vh,18px)}
 .keys{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;color:var(--mute);font-size:clamp(12px,2vh,15px)}
 .keys span{background:rgba(255,255,255,.08);border-radius:10px;padding:4px 10px}
-.legend{display:grid;grid-template-columns:repeat(3,auto);gap:4px 14px;font-size:clamp(12px,2vh,15px);color:var(--txt)}
+.legend{display:grid;grid-template-columns:repeat(2,auto);gap:6px 18px;text-align:right;font-size:clamp(12px,2vh,15px);color:var(--txt)}
 @media (max-width:640px){#hud .ttl{display:none}.slots span{width:20px;height:20px;font-size:13px}.hb{padding:3px 7px;font-size:14px}.chip{padding:3px 6px}.legend{grid-template-columns:repeat(2,auto)}}
 @media (max-width:420px){.hideS{display:none!important}}
 @media (max-width:700px){.hideM{display:none}}
@@ -135,6 +136,7 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block}
     <canvas id="c"></canvas>
     <div id="combo"></div>
     <div id="toast"></div>
+    <div id="hint"></div>
 
     <section class="scr on" id="sKid"><div class="card">
       <h2>מי משחק היום?</h2>
@@ -186,6 +188,12 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block}
       <p id="endP"></p>
       <div class="stats" id="endStats"></div>
       <div class="row" id="endBtns"></div>
+    </div></section>
+
+    <section class="scr" id="sExt"><div class="card">
+      <h2>⏰ נגמר הזמן!</h2>
+      <p id="extP"></p>
+      <div class="row" id="extBtns"></div>
     </div></section>
 
     <section class="scr" id="sPause"><div class="card">
@@ -529,14 +537,15 @@ wall(510, 480, 20, 220, 22); wall(510, 820, 20, 150, 22);
 wall(1050, 480, 20, 240, 22); wall(1050, 840, 20, 130, 22);
 
 var CATS = {
-  toys: { e: ["🧸", "🚗", "🧩", "⚽", "🦖", "🪀"], to: "toybox", name: "צעצועים" },
-  clothes: { e: ["🧦", "👕", "👖", "👗"], to: "basket", name: "בגדים" },
-  dishes: { e: ["🍽️", "🥣", "☕", "🍴"], to: "sink", name: "כלים" },
-  books: { e: ["📚", "📕", "📗", "📘"], to: "shelf", name: "ספרים" },
-  trash: { e: ["🍌", "🥤", "📰", "🧃"], to: "bin", name: "זבל" },
-  food: { e: ["🥛", "🧀", "🍎", "🥚"], to: "fridge", name: "אוכל" }
+  toys: { e: ["🧸", "⚽", "🚗", "🦖"], to: "toybox", name: "צעצועים", col: "#ff8a1f" },
+  clothes: { e: ["👕", "👖", "🧦", "👗"], to: "basket", name: "בגדים", col: "#3d8bff" },
+  dishes: { e: ["🍽️", "☕", "🥣"], to: "sink", name: "כלים", col: "#12b8a6" },
+  books: { e: ["📚", "📕", "📘"], to: "shelf", name: "ספרים", col: "#8b5cf6" },
+  trash: { e: ["🍌", "🥤", "📰"], to: "bin", name: "זבל", col: "#6b8e23" },
+  food: { e: ["🥛", "🧀", "🥚"], to: "fridge", name: "אוכל", col: "#ef4444" }
 };
-var DEST = { toybox: { cat: "toys", e: "🧸", name: "ארגז צעצועים" }, basket: { cat: "clothes", e: "🧺", name: "סל כביסה" }, sink: { cat: "dishes", e: "🚰", name: "כיור" }, shelf: { cat: "books", e: "📚", name: "מדף ספרים" }, bin: { cat: "trash", e: "🗑️", name: "פח" }, fridge: { cat: "food", e: "🧊", name: "מקרר" } };
+var NAMES = { "🧸": "דובי", "⚽": "כדור", "🚗": "מכונית צעצוע", "🦖": "דינוזאור", "👕": "חולצה", "👖": "מכנסיים", "🧦": "גרביים", "👗": "שמלה", "🍽️": "צלחת", "☕": "ספל", "🥣": "קערה", "📚": "ערימת ספרים", "📕": "ספר", "📘": "ספר", "🍌": "קליפת בננה", "🥤": "כוס ריקה", "📰": "עיתון ישן", "🥛": "חלב", "🧀": "גבינה", "🥚": "ביצים" };
+var DEST = { toybox: { cat: "toys", e: "🧸", name: "ארגז הצעצועים", room: "בחדר הילדים" }, basket: { cat: "clothes", e: "🧺", name: "סל הכביסה", room: "באמבטיה" }, sink: { cat: "dishes", e: "🚰", name: "הכיור", room: "במטבח" }, shelf: { cat: "books", e: "📚", name: "מדף הספרים", room: "בסלון" }, bin: { cat: "trash", e: "🗑️", name: "הפח", room: "במטבח" }, fridge: { cat: "food", e: "🧊", name: "המקרר", room: "במטבח" } };
 
 // רהיטים: x,y,w,d = שטח על הרצפה, h = גובה
 var FURN = [
@@ -807,11 +816,11 @@ function drawFurn(c, f, t) {
 
 // ================== מצב משחק ==================
 var LEVELS = [
-  { name: "יום ראשון", em: "🌤️", cats: ["toys", "clothes"], n: 8, time: 75, dog: 0, pud: 0 },
-  { name: "יום שני", em: "🌈", cats: ["toys", "clothes", "dishes"], n: 11, time: 85, dog: 0, pud: 0 },
-  { name: "יום שלישי", em: "🐶", cats: ["toys", "clothes", "dishes", "books"], n: 13, time: 90, dog: 14, pud: 0 },
-  { name: "יום רביעי", em: "💧", cats: ["toys", "clothes", "dishes", "books", "trash"], n: 15, time: 95, dog: 12, pud: 3 },
-  { name: "יום המסיבה", em: "🎉", cats: ["toys", "clothes", "dishes", "books", "trash", "food"], n: 19, time: 105, dog: 9, pud: 4 }
+  { name: "יום ראשון", em: "🌤️", cats: ["toys", "clothes"], n: 8, time: 90, dog: 0, pud: 0 },
+  { name: "יום שני", em: "🌈", cats: ["toys", "clothes", "dishes"], n: 11, time: 105, dog: 0, pud: 0 },
+  { name: "יום שלישי", em: "🐶", cats: ["toys", "clothes", "dishes", "books"], n: 13, time: 115, dog: 14, pud: 0 },
+  { name: "יום רביעי", em: "💧", cats: ["toys", "clothes", "dishes", "books", "trash"], n: 15, time: 125, dog: 12, pud: 3 },
+  { name: "יום המסיבה", em: "🎉", cats: ["toys", "clothes", "dishes", "books", "trash", "food"], n: 19, time: 140, dog: 9, pud: 4 }
 ];
 var UPS = [
   { k: "speed", ic: "⚡", name: "מנועים מהירים", d: "הרובוט נוסע מהר יותר", max: 3 },
@@ -831,10 +840,10 @@ function newGame(li) {
     items: [], floats: [], parts: [], shelfBooks: 0,
     dog: L.dog ? { x: 1400, y: 800, a: 3, turn: 1, vx: 0, vy: 0, ph: 0, cd: L.dog, faceL: true, say: 0 } : null,
     puddles: PUDDLES.slice(0, L.pud).map(function (p) { return { x: p[0], y: p[1], r: 42 }; }),
-    req: null, reqCd: 10, kidHappy: 0, total: L.n, done: 0
+    req: null, reqCd: 10, ext: 0, hg: null, hgT: 12, kidHappy: 0, total: L.n, done: 0
   };
-  for (var i = 0; i < L.n; i++) spawnItem(pickOne(L.cats));
-  bgScale = 0;
+  for (var i = 0; i < L.n; i++) spawnItem(L.cats[i % L.cats.length]);
+  bgScale = 0; view.snap = true;
 }
 function freeSpot(x, y, pad) {
   for (var i = 0; i < SOLIDS.length; i++) { var o = SOLIDS[i]; if (x > o.x - pad && x < o.x + o.w + pad && y > o.y - pad && y < o.y + o.d + pad) return false; }
@@ -920,7 +929,7 @@ function update(dt) {
   // סוללה
   var onDock = r.x > DOCK.x && r.x < DOCK.x + DOCK.w && r.y > DOCK.y && r.y < DOCK.y + DOCK.d;
   if (onDock) { if (r.bat < 100) { r.bat = Math.min(100, r.bat + 45 * dt); if (Math.random() < dt * 8) { sfx.charge(); g.parts.push({ x: r.x + rnd(-14, 14), y: r.y - rnd(20, 90), vx: 0, vy: -60, t: 0, col: "#36e0ff" }); } } }
-  else if (sp > 30) r.bat = Math.max(0, r.bat - 3.1 * (1 - 0.22 * P.up.bat) * dt);
+  else if (sp > 30) r.bat = Math.max(0, r.bat - 1.6 * (1 - 0.22 * P.up.bat) * dt);
   r.lowT -= dt; if (r.bat < 20 && !onDock && r.lowT <= 0) { sfx.low(); r.lowT = 2.5; if (r.bat <= 0) toast("🔋 הסוללה נגמרה! סעו לעמדת הטעינה ⚡"); else toast("🔋 הסוללה חלשה, סעו לטעון ⚡"); }
   // איסוף
   var pr = 46 + 34 * P.up.mag;
@@ -987,7 +996,11 @@ function update(dt) {
   if (toastT > 0) { toastT -= dt; if (toastT <= 0) $("#toast").style.opacity = 0; }
   // סוף
   if (remaining() === 0) return endLevel(true);
-  if (g.left <= 0) { g.left = 0; return endLevel(false); }
+  // שעוני חול שנותנים עוד זמן
+  g.hgT -= dt;
+  if (g.hgT <= 0 && !g.hg) { var R3 = pickOne(ROOMS), hx, hy, tr = 0; do { hx = rnd(R3.x + 40, R3.x + R3.w - 40); hy = rnd(R3.y + 50, R3.y + R3.h - 30); tr++; } while (!freeSpot(hx, hy, 24) && tr < 80); g.hg = { x: hx, y: hy, t: 0 }; }
+  if (g.hg) { g.hg.t += dt; if (Math.hypot(r.x - g.hg.x, r.y - g.hg.y) < 50) { g.left += 10; floatTxt(g.hg.x, g.hg.y - 60, "+10 שניות ⏳", "#ffd23f", true); sparkle(g.hg.x, g.hg.y - 30, "#ffd23f", 16); sfx.bonus(); g.hg = null; g.hgT = rnd(16, 22); } else if (g.hg.t > 14) { g.hg = null; g.hgT = rnd(8, 14); } }
+  if (g.left <= 0) { g.left = 0; return outOfTime(); }
 }
 function deliver(x, y, bonus) {
   var g = game;
@@ -1007,14 +1020,15 @@ function resize() {
   cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
   view.cw = cw; view.ch = ch; view.dpr = dpr;
   var fit = Math.min(cw / WW, ch / (WH - WTOP));
-  view.s = fit >= 0.42 ? fit : clamp(Math.min(cw, ch) / 520, 0.5, 0.9);
-  bgScale = 0;
+  view.s = clamp(Math.max(Math.min(cw / 1050, ch / 600), Math.min(cw, ch) / 520), 0.5, 1.35);
+  bgScale = 0; view.snap = true;
 }
 addEventListener("resize", resize);
 function camera() {
   var s = view.s, ww = WW * s, wh = (WH - WTOP) * s, rx = game ? game.r.x : WW / 2, ry = game ? game.r.y : WH / 2;
-  view.ox = ww <= view.cw ? (view.cw - ww) / 2 : clamp(view.cw / 2 - rx * s, view.cw - ww, 0);
-  view.oy = wh <= view.ch ? (view.ch - wh) / 2 - WTOP * s : clamp(view.ch / 2 - ry * s, view.ch - wh, 0) - WTOP * s;
+  var tx = ww <= view.cw ? (view.cw - ww) / 2 : clamp(view.cw / 2 - rx * s, view.cw - ww, 0);
+  var ty = wh <= view.ch ? (view.ch - wh) / 2 - WTOP * s : clamp(view.ch / 2 - (ry - 60) * s, view.ch - wh, 0) - WTOP * s;
+  if (view.snap || !game) { view.ox = tx; view.oy = ty; view.snap = false; } else { view.ox += (tx - view.ox) * 0.12; view.oy += (ty - view.oy) * 0.12; }
 }
 function buildBg() {
   var s = view.s * view.dpr;
@@ -1055,6 +1069,14 @@ function draw() {
     } });
     if (g.dog) { var D = g.dog; list.push({ y: D.y, f: function () { drawDog(c, D.x, D.y, 1.45, D.faceL, D.ph, t); if (D.say > 0) bubble(c, D.x, D.y - 58, "וואף!", 0.9); } }); }
   }
+  if (g && g.hg) { var H = g.hg; list.push({ y: H.y, f: function () {
+    var bb = Math.sin(t * 5) * 4, a = H.t > 11 ? 0.4 + 0.6 * Math.abs(Math.sin(t * 10)) : 1;
+    c.globalAlpha = a; softShadow(c, H.x, H.y, 22, 7, 0.4);
+    c.fillStyle = "rgba(255,210,63,.35)"; c.beginPath(); c.arc(H.x, H.y - 34 + bb, 34, 0, 7); c.fill();
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(H.x, H.y - 34 + bb, 27, 0, 7); c.fill(); c.strokeStyle = "#ffb020"; c.lineWidth = 5; c.stroke();
+    c.font = "36px serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#000"; c.fillText("⏳", H.x, H.y - 32 + bb);
+    label(c, H.x, H.y + 12, "+10 שניות", "#e09000", 14); c.globalAlpha = 1;
+  } }); }
   list.push({ y: KID.y, f: function () {
     drawKid(c, KID.x, KID.y, 1.35, P.pg || "m", t, g && g.kidHappy > 0);
     if (g && g.req) { bubble(c, KID.x, KID.y - 142, g.req.it.e, 1.15, g.req.t / 16); }
@@ -1065,14 +1087,18 @@ function draw() {
   if (g) {
     var carryCats = {}; g.r.carry.forEach(function (it) { carryCats[it.cat] = 1; });
     FURN.forEach(function (f) {
-      if (!f.dest) return; var cat = DEST[f.dest].cat; if (g.L.cats.indexOf(cat) < 0) return;
-      var on = carryCats[cat], bx = f.x + f.w / 2, by = f.y - f.h - (f.k === "fridge" || f.k === "shelf" ? 20 : 34) + (on ? Math.sin(t * 6) * 4 : 0);
-      c.globalAlpha = 1;
-      c.fillStyle = on ? "rgba(47,224,168,.97)" : "rgba(255,255,255,.92)"; c.beginPath(); c.arc(bx, by, on ? 25 : 19, 0, 7); c.fill();
-      c.strokeStyle = on ? "#fff" : "rgba(20,22,43,.35)"; c.lineWidth = 3; c.stroke();
-      c.font = (on ? 28 : 22) + "px serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(CATS[cat].e[0], bx, by + 1);
-      if (on) { c.beginPath(); c.moveTo(bx - 7, by + 20); c.lineTo(bx + 7, by + 20); c.lineTo(bx, by + 30); c.fillStyle = "rgba(47,224,168,.95)"; c.fill(); }
-      c.globalAlpha = 1;
+      if (!f.dest) return; var D0 = DEST[f.dest], cat = D0.cat; if (g.L.cats.indexOf(cat) < 0) return;
+      var on = carryCats[cat], col = CATS[cat].col, bx = f.x + f.w / 2, by = f.y - f.h - (f.k === "fridge" || f.k === "shelf" ? 26 : 40) + (on ? Math.sin(t * 6) * 5 : 0);
+      if (on) { // הילה על הרצפה
+        c.strokeStyle = col; c.globalAlpha = 0.5 + 0.4 * Math.sin(t * 6); c.lineWidth = 8;
+        rr(c, f.x - 14, f.y - 14, f.w + 28, f.d + 28, 18); c.stroke(); c.globalAlpha = 1;
+      }
+      var fs = on ? 22 : 17, txt = D0.e + " " + D0.name;
+      c.font = "800 " + fs + "px Rubik,Arial"; var w = c.measureText(txt).width + 26, h = fs * 1.9;
+      c.fillStyle = on ? col : "rgba(255,255,255,.95)"; rr(c, bx - w / 2, by - h / 2, w, h, 12); c.fill();
+      c.strokeStyle = on ? "#fff" : col; c.lineWidth = 4; c.stroke();
+      c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = on ? "#fff" : "#14162b"; c.fillText(txt, bx, by + 1);
+      if (on) { c.beginPath(); c.moveTo(bx - 10, by + h / 2); c.lineTo(bx + 10, by + h / 2); c.lineTo(bx, by + h / 2 + 14); c.fillStyle = col; c.fill(); }
     });
     g.parts.forEach(function (p) { c.globalAlpha = 1 - p.t / 0.9; c.fillStyle = p.col; c.beginPath(); c.arc(p.x, p.y, 4, 0, 7); c.fill(); });
     c.globalAlpha = 1;
@@ -1085,6 +1111,7 @@ function draw() {
   }
   // ג'ויסטיק
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (g && state === "play") { arrowToDest(c, s); minimap(c); }
   if (joy.on && state === "play") {
     c.fillStyle = "rgba(255,255,255,.12)"; c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = 3;
     c.beginPath(); c.arc(joy.ox, joy.oy, 50, 0, 7); c.fill(); c.stroke();
@@ -1094,14 +1121,59 @@ function draw() {
     c.fillStyle = gr2; c.beginPath(); c.arc(kx, ky, 24, 0, 7); c.fill();
   }
 }
+function targetFurn() {
+  var it = game.r.carry[0]; if (!it) return null;
+  if (game.req && game.req.it === it) return { kid: true, x: KID.x, y: KID.y - 40 };
+  var k = CATS[it.cat].to; for (var i = 0; i < FURN.length; i++) if (FURN[i].dest === k) return FURN[i];
+}
+function arrowToDest(c, s) {
+  var f = targetFurn(); if (!f) return;
+  var wx = f.kid ? f.x : f.x + f.w / 2, wy = f.kid ? f.y : f.y + f.d / 2 - f.h / 2;
+  var sx = wx * s + view.ox, sy = wy * s + view.oy, m = 46;
+  if (sx > m && sx < view.cw - m && sy > m && sy < view.ch - m) return;
+  var cx = view.cw / 2, cy = view.ch / 2, dx = sx - cx, dy = sy - cy, k = Math.min((view.cw / 2 - m) / Math.abs(dx || 1e-6), (view.ch / 2 - m) / Math.abs(dy || 1e-6));
+  var ax = cx + dx * k, ay = cy + dy * k, an = Math.atan2(dy, dx), col = f.kid ? "#ffb020" : CATS[DEST[f.dest].cat].col, pul = 1 + 0.08 * Math.sin(performance.now() / 120);
+  c.save(); c.translate(ax, ay); c.scale(pul, pul);
+  c.fillStyle = col; c.strokeStyle = "#fff"; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 26, 0, 7); c.fill(); c.stroke();
+  c.rotate(an); c.beginPath(); c.moveTo(40, 0); c.lineTo(26, -11); c.lineTo(26, 11); c.closePath(); c.fill(); c.stroke();
+  c.rotate(-an); c.font = "24px serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#000"; c.fillText(f.kid ? "🧒" : DEST[f.dest].e, 0, 1);
+  c.restore();
+}
+function minimap(c) {
+  var mw = clamp(view.cw * 0.2, 120, 210), ms = mw / WW, mh = WH * ms, x0 = 10, y0 = 10;
+  c.save(); c.globalAlpha = 0.92;
+  c.fillStyle = "rgba(14,17,38,.85)"; rr(c, x0 - 4, y0 - 4, mw + 8, mh + 8, 10); c.fill();
+  ROOMS.forEach(function (R) { c.fillStyle = R.floor.indexOf("tile") === 0 ? "#cfd8e3" : "#c79a6b"; c.fillRect(x0 + R.x * ms, y0 + R.y * ms, R.w * ms - 1, R.h * ms - 1); });
+  var tf = targetFurn();
+  FURN.forEach(function (f) {
+    if (!f.dest || game.L.cats.indexOf(DEST[f.dest].cat) < 0) return;
+    c.fillStyle = CATS[DEST[f.dest].cat].col; c.fillRect(x0 + f.x * ms, y0 + f.y * ms, Math.max(5, f.w * ms), Math.max(5, f.d * ms));
+    if (f === tf) { c.strokeStyle = "#fff"; c.lineWidth = 2; c.strokeRect(x0 + f.x * ms - 2, y0 + f.y * ms - 2, Math.max(5, f.w * ms) + 4, Math.max(5, f.d * ms) + 4); }
+  });
+  game.items.forEach(function (it) { c.fillStyle = CATS[it.cat].col; c.beginPath(); c.arc(x0 + it.x * ms, y0 + it.y * ms, 3, 0, 7); c.fill(); c.strokeStyle = "#fff"; c.lineWidth = 1; c.stroke(); });
+  c.fillStyle = "#fff"; c.beginPath(); c.arc(x0 + game.r.x * ms, y0 + game.r.y * ms, 4.5, 0, 7); c.fill(); c.strokeStyle = "#14162b"; c.lineWidth = 2; c.stroke();
+  c.strokeStyle = "rgba(255,255,255,.7)"; c.lineWidth = 1.5; c.strokeRect(x0 + (-view.ox / view.s) * ms, y0 + (-view.oy / view.s) * ms, view.cw / view.s * ms, view.ch / view.s * ms);
+  c.restore();
+}
 function drawItem(c, it, t) {
   var req = game.req && game.req.it === it, b = Math.sin(t * 3 + it.id * 10) * 2;
   softShadow(c, it.x, it.y, 20, 6, 0.38);
   if (req) { c.strokeStyle = "rgba(255,210,63," + (0.6 + 0.4 * Math.sin(t * 8)) + ")"; c.lineWidth = 4; c.beginPath(); c.ellipse(it.x, it.y, 32, 12, 0, 0, 7); c.stroke(); }
-  var age = game.t - it.born, sc = age < 0.4 ? 0.3 + age / 0.4 * 0.7 : 1;
-  c.save(); c.translate(it.x, it.y - 18 + b); c.scale(sc, sc);
-  c.font = "40px serif"; c.fillStyle = "#000"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(it.e, 0, 0);
+  var age = game.t - it.born, sc = age < 0.4 ? 0.3 + age / 0.4 * 0.7 : 1, col = CATS[it.cat].col;
+  c.save(); c.translate(it.x, it.y - 30 + b); c.scale(sc, sc);
+  c.fillStyle = "#fff"; c.beginPath(); c.arc(0, 0, 29, 0, 7); c.fill();
+  c.strokeStyle = col; c.lineWidth = 6; c.stroke();
+  c.font = "40px serif"; c.fillStyle = "#000"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(it.e, 0, 2);
   c.restore();
+  var dr = Math.hypot(game.r.x - it.x, game.r.y - it.y);
+  if (dr < 170) label(c, it.x, it.y + 14, NAMES[it.e] || "", col, 15);
+}
+function label(c, x, y, s, col, fs) {
+  c.font = "800 " + fs + "px Rubik,Arial"; c.textAlign = "center"; c.textBaseline = "middle";
+  var w = c.measureText(s).width + fs * 1.1, h = fs * 1.7;
+  c.fillStyle = col; rr(c, x - w / 2, y - h / 2, w, h, h / 2); c.fill();
+  c.strokeStyle = "rgba(255,255,255,.9)"; c.lineWidth = 2; c.stroke();
+  c.fillStyle = "#fff"; c.fillText(s, x, y + 1);
 }
 function bubble(c, x, y, s, sc, frac) {
   c.save(); c.translate(x, y); c.scale(sc, sc);
@@ -1117,7 +1189,7 @@ function bubble(c, x, y, s, sc, frac) {
 function hud() {
   if (!game) return;
   var g = game, r = g.r;
-  $("#tTxt").textContent = Math.ceil(g.left);
+  var sec = Math.ceil(g.left); $("#tTxt").textContent = Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2);
   $("#tChip").classList.toggle("warn", g.left < 10);
   $("#sTxt").textContent = g.score;
   $("#lTxt").textContent = remaining();
@@ -1126,19 +1198,26 @@ function hud() {
   var sl = "", cap = capOf();
   for (var i = 0; i < cap; i++) sl += '<span class="' + (r.carry[i] ? "f" : "") + '">' + (r.carry[i] ? r.carry[i].e : "") + "</span>";
   var el = $("#slots"); if (el._h !== sl) { el.innerHTML = sl; el._h = sl; }
+  var hv = "";
+  if (r.carry.length) { var it = r.carry[0], D0 = DEST[CATS[it.cat].to], isReq = g.req && g.req.it === it;
+    hv = '<span style="color:' + CATS[it.cat].col + '">' + it.e + " " + NAMES[it.e] + "</span> ← " + (isReq ? "ל" + (P.pg === "f" ? "ילדה" : "ילד") + " על השטיח 🎁" : D0.e + " " + D0.name + " " + D0.room) + (r.carry.length > 1 ? " · ועוד " + (r.carry.length - 1) : ""); }
+  else if (g.t < 12) hv = "🤖 " + T("[סע|סעי] אל חפץ על הרצפה כדי להרים אותו");
+  var hh = $("#hint"); if (hh._h !== hv) { hh.innerHTML = hv; hh._h = hv; hh.style.display = hv ? "block" : "none"; }
 }
 
 // ================== לולאה ==================
 var last = 0;
 function loop(ts) {
   var dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts;
-  if (state === "play") { update(dt); hud(); }
+  if (state === "play") { update(dt); if (state === "play") hud(); }
   draw();
   requestAnimationFrame(loop);
 }
 
 // ================== מסכים ==================
-function screen(id) { $$(".scr").forEach(function (s) { s.classList.toggle("on", s.id === id); }); $("#hud").classList.toggle("in", !id || id === "sPause"); }
+function screen(id) { if (id) { $("#hint").style.display = "none"; $("#hint")._h = ""; }
+  screen2(id); }
+function screen2(id) { $$(".scr").forEach(function (s) { s.classList.toggle("on", s.id === id); }); $("#hud").classList.toggle("in", !id || id === "sPause" || id === "sExt"); }
 function coinsChip() { $("#coinsChip").textContent = "🪙 " + P.coins + "  ⭐ " + totalStars(); }
 function drawPreviews() {
   $$("canvas[data-kid]").forEach(function (cc) { var c = cc.getContext("2d"); c.clearRect(0, 0, cc.width, cc.height); drawKid(c, cc.width / 2, cc.height - 30, 4.1, cc.dataset.kid, performance.now() / 1000, true); });
@@ -1154,7 +1233,7 @@ $("#chgBtn").onclick = function () { sfx.click(); screen("sKid"); };
 function showMap() {
   state = "menu"; game = null; coinsChip();
   $("#mapH").textContent = T("איזה יום %R {מסדר|מסדרת}?");
-  $("#mapP").textContent = T("[נהג|נהגי] את %R בבית, [אסוף|אספי] את הבלגן והחזר כל דבר למקום שלו לפני שנגמר הזמן.").replace("והחזר", P.pg === "f" ? "והחזירי" : "והחזר");
+  $("#mapP").textContent = T("[נהג|נהגי] את %R בבית, [אסוף|אספי] את הבלגן והחזר כל דבר למקום שלו.").replace("והחזר", P.pg === "f" ? "והחזירי" : "והחזר");
   var h = "";
   LEVELS.forEach(function (L, i) {
     var open = i === 0 || P.stars[i - 1] > 0;
@@ -1170,9 +1249,9 @@ function showIntro(li) {
   newGame(li); state = "intro";
   $("#introH").textContent = L.em + " " + L.name + ": " + L.n + " דברים לסדר";
   var extra = li === 2 ? " 🐶 זהירות: הכלב מבלגן!" : li === 3 ? " 💧 יש שלוליות שמחליקים עליהן, והכלב עדיין פה." : li === 4 ? " 🎉 מסיבה! הרבה בלגן, כל הדברים." : "";
-  $("#introP").textContent = T("[סע|סעי] עם %R, [אסוף|אספי] חפצים והביאו כל אחד למקום שלו. כמה מסירות מהר אחת אחרי השנייה = קומבו!") + extra;
+  $("#introP").textContent = T("[סע|סעי] עם %R אל חפץ כדי להרים אותו, ואז [הבא|הביאי] אותו לשלט באותו צבע. ⏳ שעון חול בבית = עוד 10 שניות, ואם הזמן נגמר אפשר לקבל הארכה.") + extra;
   var lg2 = "";
-  L.cats.forEach(function (k) { var C = CATS[k], D = DEST[C.to]; lg2 += "<span>" + C.e.slice(0, 2).join("") + " ← " + D.name + "</span>"; });
+  L.cats.forEach(function (k) { var C = CATS[k], D = DEST[C.to]; lg2 += '<span style="border-inline-start:5px solid ' + C.col + ';padding-inline-start:8px">' + C.e.join("") + " ← " + D.e + " " + D.name + "</span>"; });
   $("#legend").innerHTML = lg2;
   var touch = touchUsed || matchMedia("(pointer:coarse)").matches;
   $("#keys").innerHTML = (touch ? "<span>👆 גוררים על המסך כדי לנסוע</span>" : "<span>⬆️⬇️⬅️➡️ או WASD לנסיעה</span><span>P הפסקה</span>") + "<span>⚡ עמדת טעינה בסלון</span><span>💬 בונוס: מה שהילד מבקש</span>";
@@ -1185,10 +1264,20 @@ $("#pauseBtn").onclick = function () { if (state === "play") pause(); };
 $("#resBtn").onclick = resume;
 $("#quitBtn").onclick = function () { showMap(); };
 
+function outOfTime() {
+  var g = game; state = "ext"; sfx.lose();
+  var left = 2 - g.ext;
+  $("#extP").textContent = "נשארו עוד " + remaining() + " דברים לסדר. " + (left > 0 ? "רוצים הארכה? כל הארכה מורידה כוכב אחד. (נשארו " + left + " הארכות)" : "נגמרו ההארכות.");
+  $("#extBtns").innerHTML = (left > 0 ? '<button class="btn g" id="xMore">⏳ הארכה: עוד 30 שניות</button>' : "") + '<button class="btn d" id="xStop">🏳️ לסיים</button>';
+  if ($("#xMore")) $("#xMore").onclick = function () { sfx.bonus(); g.ext++; g.left = 30; screen(null); state = "play"; last = performance.now(); };
+  $("#xStop").onclick = function () { endLevel(false); };
+  screen("sExt");
+}
+function fmtT(x) { x = Math.round(x); return Math.floor(x / 60) + ":" + ("0" + x % 60).slice(-2); }
 function endLevel(win) {
   var g = game, li = g.li; state = "end";
   var st = 0;
-  if (win) { var f = g.left / g.L.time; st = f > 0.35 ? 3 : f > 0.15 ? 2 : 1; }
+  if (win) { var fr = g.left / g.L.time; st = Math.max(1, (fr > 0.3 ? 3 : fr > 0.1 ? 2 : 1) - g.ext); }
   var coins = win ? Math.round(g.score / 4) + st * 10 : Math.round(g.score / 8);
   P.coins += coins;
   if (st > P.stars[li]) P.stars[li] = st;
@@ -1197,8 +1286,8 @@ function endLevel(win) {
   if (win) { sfx.win(); } else sfx.lose();
   $("#endH").textContent = win ? (li === LEVELS.length - 1 ? "🏆 הבית מבריק! סיימת את כל הימים!" : "🎉 הבית מסודר!") : "⏰ נגמר הזמן...";
   $("#endStars").innerHTML = win ? [0, 1, 2].map(function (i) { return '<span class="' + (i < st ? "" : "off") + '">⭐</span>'; }).join("") : "😅";
-  $("#endP").textContent = win ? (st < 3 ? "כדי לקבל 3 כוכבים צריך לסיים מהר יותר. שדרוגים במוסך עוזרים!" : T("מהיר כמו ברק! %R {גאה|גאה} בך.")) : "נשארו " + remaining() + " דברים. נסו שוב, ואפשר לשדרג את הרובוט במוסך!";
-  $("#endStats").innerHTML = '<span class="chip">⭐ ' + g.score + ' נקודות</span><span class="chip">🔥 קומבו הכי גדול: פי ' + Math.min(5, g.best) + '</span><span class="chip">🪙 +' + coins + "</span>";
+  $("#endP").textContent = win ? (st < 3 ? (g.ext ? "השתמשת ב־" + g.ext + " הארכות. בלי הארכות ומהר יותר מקבלים 3 כוכבים!" : "סיימו מהר יותר כדי לקבל 3 כוכבים. שדרוגים במוסך עוזרים!") : T("מהיר כמו ברק! %R {גאה|גאה} בך.")) : "נשארו " + remaining() + " דברים. נסו שוב, ואפשר לשדרג את הרובוט במוסך!";
+  $("#endStats").innerHTML = '<span class="chip">⏱️ ' + fmtT(g.t) + (g.ext ? " (" + g.ext + " הארכות)" : "") + '</span><span class="chip">⭐ ' + g.score + ' נקודות</span><span class="chip">🔥 קומבו הכי גדול: פי ' + Math.min(5, g.best) + '</span><span class="chip">🪙 +' + coins + "</span>";
   var b = "";
   if (win && li < LEVELS.length - 1) b += '<button class="btn g" id="eNext">ליום הבא ▶</button>';
   b += '<button class="btn' + (win ? " d" : " g") + '" id="eAgain">🔄 שוב</button><button class="btn p" id="eShop">🛠️ מוסך</button><button class="btn d" id="eMap">🏠 ימים</button>';
