@@ -171,6 +171,8 @@ h2{font-family:var(--display);font-weight:400;font-size:1.7rem;margin:0}
 <script src="race-champions-car.js"></script>
 <script src="race-champions-car2.js"></script>
 <script src="race-champions-bugatti.js"></script>
+<script src="race-champions-tree.js"></script>
+<script src="race-champions-hills.js"></script>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -616,13 +618,71 @@ function addInstanced(scene, parts, places, glow) {
   });
 }
 
+// עץ גלדיציה אמיתי (מקובץ race-champions-tree.js) עם קליפה ועלים שקופים
+let gleditsiaParts = null;
+function addGleditsia(scene, places) {
+  if (!gleditsiaParts) {
+    const b64 = (s, T) => { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new T(u.buffer); };
+    gleditsiaParts = Object.keys(window.GLEDITSIA).map(k => {
+      const d = window.GLEDITSIA[k], g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(b64(d.p, Float32Array), 3));
+      g.setAttribute('uv', new THREE.BufferAttribute(b64(d.u, Float32Array), 2));
+      g.setIndex(new THREE.BufferAttribute(b64(d.i, Uint16Array), 1));
+      g.computeVertexNormals();
+      const t = new THREE.TextureLoader().load(d.tex); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
+      const leaf = k === 'leaf';
+      const m = new THREE.MeshLambertMaterial(leaf ? { map: t, alphaTest: .45, side: THREE.DoubleSide, color: 0xcfe8b0 } : { map: t, side: THREE.DoubleSide });
+      return { g, m };
+    });
+  }
+  const mm = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
+  gleditsiaParts.forEach(({ g, m }) => {
+    const im = new THREE.InstancedMesh(g, m, places.length);
+    places.forEach((pl, i) => { q.setFromAxisAngle(up, pl.rot); mm.compose(new THREE.Vector3(pl.x, 0, pl.z), q, new THREE.Vector3(pl.s, pl.s, pl.s)); im.setMatrixAt(i, mm); });
+    im.frustumCulled = false; scene.add(im);
+  });
+}
 function buildWorld(def, opts) {
   const tr = buildTrackPath(def), scene = new THREE.Scene(), rand = rng(7 + TRACKS.indexOf(def) * 91);
-  scene.background = new THREE.Color(def.sky);
-  scene.fog = new THREE.Fog(def.sky, 160, 560);
+  const photo = def.id === 'park';
+  scene.background = new THREE.Color(photo ? 0xa3d5ef : def.sky);
+  scene.fog = new THREE.Fog(photo ? 0xa3d5ef : def.sky, 160, 560);
   scene.add(new THREE.HemisphereLight(0xffffff, def.night ? 0x333366 : 0x777766, def.night ? .7 : .85));
   const sun = new THREE.DirectionalLight(def.night ? 0xaab4ff : 0xffffff, def.night ? .35 : .55); sun.position.set(60, 100, 30); scene.add(sun);
-  mesh(scene, new THREE.PlaneGeometry(2400, 2400).rotateX(-Math.PI / 2), mat(def.ground), 0, -.05, 0);
+  let groundMat = mat(def.ground);
+  if (photo) {
+    const gt = new THREE.TextureLoader().load('race-champions-grass.jpg');
+    gt.wrapS = gt.wrapT = THREE.MirroredRepeatWrapping; gt.repeat.set(2400 / 7, 2400 / 7); gt.anisotropy = 8;
+    groundMat = new THREE.MeshLambertMaterial({ map: gt });
+    const st = new THREE.TextureLoader().load('race-champions-sky.jpg');
+    st.wrapS = THREE.MirroredRepeatWrapping; st.repeat.set(2, 1);
+    const sky = new THREE.Mesh(new THREE.SphereGeometry(1000, 48, 16, 0, TAU, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ map: st, side: THREE.BackSide, fog: false, depthWrite: false }));
+    sky.renderOrder = -1000; sky.frustumCulled = false;
+    sky.onBeforeRender = (r, sc, cam) => sky.position.copy(cam.position);
+    scene.add(sky);
+    // גבעות מתמונת גבהים - שטוחות ליד הכביש כדי לא לחסום אותו
+    const SZ = 1700, SEG = 200, tg = new THREE.PlaneGeometry(SZ, SZ, SEG, SEG).rotateX(-Math.PI / 2);
+    const ht = new THREE.TextureLoader().load('race-champions-grass.jpg'); ht.wrapS = ht.wrapT = THREE.MirroredRepeatWrapping; ht.repeat.set(SZ / 7, SZ / 7); ht.anisotropy = 8;
+    const terrain = new THREE.Mesh(tg, new THREE.MeshLambertMaterial({ map: ht })); terrain.position.y = -.02; scene.add(terrain);
+    if (window.HILLMAP) {
+      const img = new Image();
+      img.onload = () => {
+        const cv = document.createElement('canvas'); cv.width = cv.height = img.width; const cx = cv.getContext('2d'); cx.drawImage(img, 0, 0);
+        const px = cx.getImageData(0, 0, img.width, img.height).data, W = img.width, pos = tg.attributes.position;
+        const sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i), z = pos.getZ(i);
+          let d2 = 1e9; for (let k = 0; k < tr.N; k += 3) { const dx = tr.p[k].x - x, dz = tr.p[k].z - z, q = dx * dx + dz * dz; if (q < d2) d2 = q; }
+          const road = sm(130, 260, Math.sqrt(d2)), edge = 1 - sm(.35, .5, Math.max(Math.abs(x), Math.abs(z)) / SZ);
+          const u = (x / SZ + .5) * (W - 1), v = (z / SZ + .5) * (W - 1);
+          pos.setY(i, px[((v | 0) * W + (u | 0)) * 4] / 255 * 85 * road * edge);
+        }
+        pos.needsUpdate = true; tg.computeVertexNormals();
+      };
+      img.src = window.HILLMAP;
+    }
+  }
+  mesh(scene, new THREE.PlaneGeometry(2400, 2400).rotateX(-Math.PI / 2), groundMat, 0, -.05, 0);
 
   const roadTex = canvasTex(128, 128, g => {
     g.fillStyle = def.road; g.fillRect(0, 0, 128, 128);
@@ -657,7 +717,8 @@ function buildWorld(def, opts) {
     if (farFromRoad(x, z, need) && places.every(o => (o.x - x) ** 2 + (o.z - z) ** 2 > (def.night ? 110 : 36)))
       places.push({ x, z, rot: def.night ? 0 : rand() * TAU, s: .75 + rand() * .65 });
   }
-  addInstanced(scene, DECO[def.deco], places, def.night);
+  if (def.deco === 'tree' && window.GLEDITSIA) addGleditsia(scene, places.slice(0, 45).map(p => Object.assign({}, p, { s: p.s * 1.5 })));
+  else addInstanced(scene, DECO[def.deco], places, def.night);
 
   // קו סיום ושער
   const start = pointAt(tr, 0, 0);
