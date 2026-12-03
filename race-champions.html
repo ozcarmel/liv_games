@@ -490,19 +490,62 @@ function animateCar(g, speed, steer, dt, time) {
 
 /* ───────── אולם תצוגה (תפריט) ───────── */
 const showroom = new THREE.Scene();
-showroom.background = new THREE.Color(0x6fd3ff);
-showroom.add(new THREE.HemisphereLight(0xffffff, 0x665588, .85));
-{ const d = new THREE.DirectionalLight(0xffffff, .65); d.position.set(5, 10, 8); showroom.add(d); }
-mesh(showroom, new THREE.CylinderGeometry(4.6, 5, .6, 48), mat(0x7a5cff), 0, -.35, 0);
-mesh(showroom, new THREE.CylinderGeometry(4.2, 4.2, .1, 48), mat(0xffffff), 0, -.03, 0);
-mesh(showroom, new THREE.PlaneGeometry(200, 200).rotateX(-Math.PI / 2), mat(0x2fd1a0), 0, -.7, 0);
-let showCar = null, preview = null;
+showroom.background = new THREE.Color(0x07080d);
+showroom.fog = new THREE.Fog(0x07080d, 38, 110);
+showroom.add(new THREE.HemisphereLight(0xdfe8ff, 0x1a1a24, .8));
+{ const d = new THREE.DirectionalLight(0xfff1dc, .9); d.position.set(6, 14, 9); showroom.add(d);
+  const r = new THREE.DirectionalLight(0x6fa8ff, .55); r.position.set(-9, 5, -8); showroom.add(r); }
+const GOLD = new THREE.MeshBasicMaterial({ color: 0xffc766 }), ICE = new THREE.MeshBasicMaterial({ color: 0xcfe6ff });
+const GLOSS = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .35, metalness: .6 }, o));
+{ // רצפה (חצי שקופה כדי שההשתקפות תראה דרכה)
+  mesh(showroom, new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x0c0e15, roughness: .2, metalness: .8, transparent: true, opacity: .82 }), 0, -.03, 0);
+  // פלטפורמה מסתובבת
+  mesh(showroom, new THREE.CylinderGeometry(5.3, 5.5, .22, 64), GLOSS(0x14161f, { roughness: .25, metalness: .85 }), 0, -.16, 0);
+  mesh(showroom, new THREE.CylinderGeometry(4.5, 4.5, .06, 64), GLOSS(0x1d2030, { roughness: .2, metalness: .9, transparent: true, opacity: .8 }), 0, -.02, 0);
+  mesh(showroom, new THREE.TorusGeometry(5.1, .07, 8, 96).rotateX(Math.PI / 2), GOLD, 0, -.03, 0);
+  mesh(showroom, new THREE.TorusGeometry(4.55, .03, 8, 96).rotateX(Math.PI / 2), ICE, 0, .02, 0);
+  // זוהר תאורה על הרצפה
+  const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+  const cx = cv.getContext('2d'), gr = cx.createRadialGradient(64, 64, 4, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,214,150,.55)'); gr.addColorStop(.5, 'rgba(255,190,110,.15)'); gr.addColorStop(1, 'rgba(255,190,110,0)');
+  cx.fillStyle = gr; cx.fillRect(0, 0, 128, 128);
+  mesh(showroom, new THREE.PlaneGeometry(26, 26).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }), 0, 0, 0);
+  // קו תאורה ברצפה לעומק
+  [-9, -4.5, 4.5, 9].forEach((x, i) => { box(showroom, .12, .02, 70, i % 3 === 0 ? ICE : GOLD, x * 1.5, 0, -8); });
+  // קיר אחורי עם לוחות ופסי לד
+  const wallM = GLOSS(0x10121a, { roughness: .6, metalness: .3 });
+  box(showroom, 140, 40, .5, wallM, 0, 15, -17);
+  for (let i = -14; i <= 14; i++) {
+    box(showroom, .55, 14, .3, GLOSS(0x1a1d29, { roughness: .5, metalness: .5 }), i * 2.4, 7, -16.6);
+    if (i % 2 === 0) box(showroom, .09, 13, .1, i % 4 === 0 ? GOLD : ICE, i * 2.4 + 1.2, 7, -16.4);
+  }
+  // מסגרות זוהרות ולוגו זהב
+  [[-17, 6], [0, 6], [17, 6]].forEach(([x, y]) => {
+    const w = 11, h = 9;
+    box(showroom, w, .18, .15, GOLD, x, y + h / 2, -16.3); box(showroom, w, .18, .15, GOLD, x, y - h / 2, -16.3);
+    box(showroom, .18, h, .15, GOLD, x - w / 2, y, -16.3); box(showroom, .18, h, .15, GOLD, x + w / 2, y, -16.3);
+    box(showroom, w - .3, h - .3, .08, GLOSS(0x07080c, { roughness: .15, metalness: .9 }), x, y, -16.45);
+  });
+  box(showroom, 7, .35, .2, GOLD, 0, 12.6, -16.3);
+  // פסי תאורה תקרתיים
+  [-14, -5, 5, 14].forEach((x, i) => { box(showroom, .5, .3, 70, i % 2 ? ICE : GOLD, x, 15, -6); });
+  // קירות צד
+  [-1, 1].forEach(s => {
+    box(showroom, .5, 40, 80, wallM, s * 34, 15, 10);
+    for (let k = 0; k < 8; k++) box(showroom, .15, 10, .15, GOLD, s * 33.6, 6, -12 + k * 8);
+  });
+}
+let showCar = null, showRefl = null, preview = null;
 function refreshShowCar() {
   const p = preview || {};
   const rot = showCar ? showCar.rotation.y : -.6;
   if (showCar) showroom.remove(showCar);
+  if (showRefl) showroom.remove(showRefl);
   showCar = makeCar(p.car || S.car, p.color || S.color, p.extra || S.extra);
   showCar.rotation.y = rot; showroom.add(showCar);
+  showRefl = makeCar(p.car || S.car, p.color || S.color, p.extra || S.extra);
+  showRefl.scale.y = -1; showRefl.position.y = -.03; showRefl.rotation.y = rot; showroom.add(showRefl);
+  showRefl.traverse(o => { if (o.material && o.material.isMeshBasicMaterial && o.material.transparent && o.material.color.getHex() === 0) o.visible = false; });
 }
 
 /* ───────── בניית מסלול ───────── */
@@ -1209,6 +1252,7 @@ function frame(now) {
   } else {
     showCar.rotation.y += dt * .5;
     animateCar(showCar, 0, 0, dt, clock);
+    showRefl.rotation.y = showCar.rotation.y; animateCar(showRefl, 0, 0, dt, clock);
     const a = innerWidth / innerHeight;
     const free = a > 1 ? (innerWidth - $('menu').offsetWidth) / innerHeight : innerWidth / (innerHeight - $('menu').offsetHeight);
     const dist = Math.max(15, 21 / Math.max(.45, free)) * (a > 1 ? 1 : 1.7);
