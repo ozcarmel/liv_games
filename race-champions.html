@@ -310,7 +310,28 @@ catch (e) {
   throw e;
 }
 renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+const PR_MAX = Math.min(window.devicePixelRatio || 1, 1.75);
+let pr = PR_MAX, prCeil = PR_MAX;
+renderer.setPixelRatio(pr);
+// טשטוש תנועה: הסצנה נצבעת לתמונה ואז טשטוש רדיאלי עדין בקצוות המסך שגדל עם המהירות (במהירות נמוכה אין עלות בכלל)
+const blurRT = new THREE.WebGLRenderTarget(2, 2, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+if (renderer.capabilities.isWebGL2) blurRT.samples = 4;
+const blurCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), blurScene = new THREE.Scene();
+const blurMat = new THREE.ShaderMaterial({
+  uniforms: { tex: { value: blurRT.texture }, strength: { value: 0 }, aspect: { value: 1 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+  fragmentShader: `uniform sampler2D tex; uniform float strength, aspect; varying vec2 vUv;
+    void main(){
+      vec2 dir = vUv - vec2(.5, .42); float d = length(dir * vec2(aspect, 1.));
+      float m = strength * smoothstep(.15, .8, d);
+      vec3 c = vec3(0.);
+      for (int i = 0; i < 8; i++) c += texture2D(tex, vUv - dir * m * (float(i) / 7.)).rgb;
+      gl_FragColor = vec4(c / 8., 1.);
+    }`,
+  depthTest: false, depthWrite: false
+});
+blurScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), blurMat));
+let blurAmt = 0;
 const camera = new THREE.PerspectiveCamera(62, 1, .5, 1400);
 
 const matCache = {};
@@ -728,7 +749,7 @@ function buildWorld(def, opts) {
     const st = new THREE.TextureLoader().load('race-champions-sky.jpg');
     st.wrapS = THREE.MirroredRepeatWrapping; st.repeat.set(2, 1);
     const sky = new THREE.Mesh(new THREE.SphereGeometry(1000, 48, 16, 0, TAU, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ map: st, side: THREE.BackSide, fog: false, depthWrite: false }));
-    sky.renderOrder = -1000; sky.frustumCulled = false;
+    sky.userData.dyn = 1; sky.renderOrder = -1000; sky.frustumCulled = false;
     sky.onBeforeRender = (r, sc, cam) => sky.position.copy(cam.position);
     scene.add(sky);
     // גבעות מתמונת גבהים - שטוחות ליד הכביש כדי לא לחסום אותו
@@ -860,6 +881,8 @@ function buildWorld(def, opts) {
     const m = new THREE.Mesh(pg, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
     m.visible = false; scene.add(m); parts.push({ m, life: 0 });
   }
+  items.forEach(i => { i.obj.userData.dyn = 1; }); parts.forEach(p => { p.m.userData.dyn = 1; });
+  scene.traverse(o => { if (o.isLight || o.userData.dyn) return; o.updateMatrix(); o.matrixAutoUpdate = false; }); // עצמים קבועים לא מחשבים מטריצות בכל פריים
   return { tr, scene, items, parts, sun, trees };
 }
 
@@ -1361,6 +1384,7 @@ $('muteBtn').onclick = () => { sfx.init(); toggleMute(); };
 function resize() {
   const w = innerWidth, h = innerHeight;
   renderer.setSize(w, h, false);
+  blurRT.setSize(Math.floor(w * pr), Math.floor(h * pr)); blurMat.uniforms.aspect.value = w / h;
   camera.aspect = w / h;
   if (race) camera.clearViewOffset();
   else {
@@ -1373,6 +1397,17 @@ function resize() {
 }
 addEventListener('resize', resize);
 let last = performance.now(), clock = 0;
+// רזולוציה דינמית: אם המשחק איטי מורידים קצת את הרזולוציה, ואם הכל חלק מנסים להחזיר אותה
+let fAvg = 16.7, fPrev = 0, slowN = 0, fastN = 0;
+function adaptRes(now) {
+  const d = now - fPrev; fPrev = now;
+  if (d <= 0 || d > 100) { slowN = fastN = 0; return; }
+  fAvg += (d - fAvg) * .06;
+  if (fAvg > 21) { slowN++; fastN = 0; } else if (fAvg < 17.8) { fastN++; slowN = 0; } else slowN = fastN = 0;
+  if (slowN > 40 && pr > .8) { prCeil = Math.max(.8, pr - .1); pr = Math.max(.8, pr - .15); setPR(); }
+  else if (fastN > 240 && pr < prCeil) { pr = Math.min(prCeil, pr + .1); setPR(); }
+}
+function setPR() { slowN = fastN = 0; fAvg = 16.7; renderer.setPixelRatio(pr); resize(); }
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; clock += dt;
@@ -1387,7 +1422,14 @@ function frame(now) {
     }
     updateHud();
     renderer.shadowMap.needsUpdate = (shadowFrame++ & 1) === 0; // צל מתעדכן כל פריים שני - חוסך חצי מהעבודה בלי הבדל לעין
-    renderer.render(race.scene, camera);
+    const R = race, spd = Math.abs(R.me.speed);
+    const want = clamp((spd - 22) / 30, 0, 1) * .028 + (R.nitroOn || R.me.boost > 0 ? .03 : 0);
+    blurAmt = lerp(blurAmt, R.paused ? 0 : want, Math.min(1, dt * 5));
+    if (blurAmt > .004) {
+      renderer.setRenderTarget(blurRT); renderer.render(R.scene, camera); renderer.setRenderTarget(null);
+      blurMat.uniforms.strength.value = blurAmt; renderer.render(blurScene, blurCam);
+    } else renderer.render(R.scene, camera);
+    adaptRes(now);
   } else {
     showCar.rotation.y += dt * .5;
     animateCar(showCar, 0, 0, dt, clock);
