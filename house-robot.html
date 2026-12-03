@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הרובוט של הבית | משחק לילדים: מסבירים לרובוט מה לעשות</title>
+<meta name="description" content="משחק לילדים בחינם: בוחרים רובוט או רובוטית ומלמדים אותם לסדר את הבית. בכל משימה בוחרים את ההסבר הכי ברור מתוך שלושה, והרובוט משתפר עם כל משימה.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ozcarmel.github.io/liv_games/house-robot.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="אתר המשחקים של ליב">
+<meta property="og:title" content="הרובוט של הבית | משחק לילדים: מסבירים לרובוט מה לעשות">
+<meta property="og:description" content="בוחרים רובוט או רובוטית ומלמדים אותם לסדר את הבית. בכל משימה בוחרים את ההסבר הכי ברור, והרובוט משתפר עם כל משימה.">
+<meta property="og:url" content="https://ozcarmel.github.io/liv_games/house-robot.html">
+<meta property="og:image" content="https://ozcarmel.github.io/liv_games/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "הרובוט של הבית",
+  "description": "משחק לילדים בחינם: בוחרים רובוט או רובוטית ומלמדים אותם לסדר את הבית. בכל משימה בוחרים את ההסבר הכי ברור מתוך שלושה, והרובוט משתפר עם כל משימה.",
+  "url": "https://ozcarmel.github.io/liv_games/house-robot.html",
+  "image": "https://ozcarmel.github.io/liv_games/og-image.png",
+  "inLanguage": "he",
+  "genre": "חשיבה ושפה",
+  "applicationCategory": "Game",
+  "operatingSystem": "Any (web browser)",
+  "playMode": "SinglePlayer",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "אתר המשחקים של ליב",
+    "url": "https://ozcarmel.github.io/liv_games/"
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1b4b;--sun:#ffd23f;--pink:#ff5fa2;--grape:#7a5cff;--mint:#2fd1a0;--sky:#6fd3ff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Rubik,Arial,sans-serif;color:var(--ink);background:var(--sky);
+  background-image:radial-gradient(rgba(255,255,255,.55) 3px,transparent 3.5px);background-size:34px 34px;min-height:100vh}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;background:var(--grape);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+header h1{font-family:"Secular One","Arial Rounded MT Bold",Arial,sans-serif;font-size:22px;margin:0;flex:1;white-space:nowrap}
+header a,header button{color:#fff;text-decoration:none;font:inherit;font-size:15px;background:rgba(255,255,255,.2);border:0;padding:5px 11px;border-radius:14px;cursor:pointer}
+header [hidden]{display:none}
+.stat{background:#fff;color:var(--ink);border-radius:16px;padding:4px 12px;font-weight:700;font-size:17px;white-space:nowrap}
+main{max-width:920px;margin:0 auto;padding:14px 16px 40px}
+h2{font-family:"Secular One",Arial,sans-serif;text-align:center;font-size:30px;margin:8px 0 4px}
+.lead{text-align:center;font-size:17px;margin:0 0 18px;line-height:1.5}
+.choices{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.choice{background:#fff;border:5px solid var(--ink);border-radius:24px;box-shadow:0 7px 0 var(--ink);width:200px;padding:14px 10px 12px;text-align:center;cursor:pointer;font:inherit;color:inherit;transition:transform .15s}
+.choice:hover{transform:translateY(-4px) rotate(-1.5deg)}
+.choice .big{font-size:84px;line-height:1.1}
+.choice svg{width:130px;height:150px}
+.choice b{display:block;font-family:"Secular One",Arial,sans-serif;font-size:24px;margin-top:4px}
+.choice small{font-size:15px;color:#5a567f}
+.nameRow{display:flex;justify-content:center;align-items:center;gap:8px;margin:18px 0 0;flex-wrap:wrap;font-size:18px;font-weight:700}
+.nameRow input{font:inherit;font-size:20px;border:4px solid var(--ink);border-radius:14px;padding:6px 12px;width:170px;text-align:center}
+.btn{font:inherit;font-weight:700;font-size:18px;background:var(--mint);color:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px 20px;cursor:pointer;box-shadow:0 4px 0 var(--ink);margin:4px}
+.btn.alt{background:var(--grape)}
+.btn.pink{background:var(--pink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.center{text-align:center}
+#scene svg{width:100%;height:auto;display:block;border:5px solid var(--ink);border-radius:18px;background:#bfeaff;box-shadow:0 7px 0 rgba(29,27,75,.8);user-select:none;-webkit-user-select:none}
+#robot{transition-property:transform;transition-timing-function:ease-in-out;cursor:pointer}
+.mess{transition:opacity .5s,transform .5s;transform-box:fill-box;transform-origin:center}
+.mess.gone{opacity:0;transform:scale(.2) rotate(40deg)}
+.pop{animation:popUp 1.6s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes popUp{0%{opacity:0;transform:translateY(10px) scale(.4)}20%{opacity:1;transform:translateY(0) scale(1.3)}75%{opacity:1}100%{opacity:0;transform:translateY(-30px) scale(1)}}
+.wob{animation:wob .7s;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wob{20%{transform:rotate(-14deg)}45%{transform:rotate(11deg)}70%{transform:rotate(-6deg)}}
+.jump{animation:jump .6s;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes jump{40%{transform:translateY(-22px) scale(1.05)}}
+.shake{animation:shake .5s;transform-box:fill-box}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.hidden{display:none}
+#talk{display:flex;gap:10px;align-items:center;background:#fff;border:4px solid var(--ink);border-radius:18px;padding:8px 12px;margin-top:14px}
+#talk svg{flex:none;width:56px;height:70px}
+#say{flex:1;font-size:17px;line-height:1.45;min-height:2.9em}
+#say.pop2{animation:pop2 .35s}
+@keyframes pop2{50%{transform:scale(1.03)}}
+#say .why{display:block;color:#0f8a63;font-weight:700;margin-top:3px}
+#say .btn{font-size:16px;padding:5px 14px;margin:6px 0 0}
+#lvl{display:flex;align-items:center;gap:10px;margin-top:12px;background:rgba(255,255,255,.75);border:3px solid var(--ink);border-radius:16px;padding:7px 12px;flex-wrap:wrap}
+#lvl b{font-size:16px;white-space:nowrap}
+.bar{flex:1;min-width:140px;height:18px;border:3px solid var(--ink);border-radius:10px;background:#fff;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--sun));transition:width .8s}
+#lvl small{font-size:14px;color:#3f3b6b}
+h3.bank{font-family:"Secular One",Arial,sans-serif;font-size:24px;margin:20px 0 4px;text-align:center}
+.bankLead{text-align:center;margin:0 0 12px;font-size:16px}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.task{background:#fff;border:4px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:10px 8px;text-align:center;cursor:pointer;font:inherit;color:inherit;transition:transform .15s}
+.task:hover:not([disabled]){transform:translateY(-3px) rotate(-1deg)}
+.task .em{font-size:40px;line-height:1.1}
+.task b{display:block;font-size:16px;margin:4px 0 2px;line-height:1.25}
+.task small{font-size:13px;color:#5a567f}
+.task .st{font-size:15px;letter-spacing:1px;min-height:1.3em}
+.task.done{background:#e3fff4}
+.task[disabled]{opacity:.55;cursor:not-allowed}
+.task.boss{background:#fff3b0;grid-column:1/-1}
+.ov{position:fixed;inset:0;background:rgba(20,14,50,.65);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.ov.on{display:flex}
+.box{background:#fff;border:5px solid var(--ink);border-radius:24px;max-width:520px;width:100%;padding:20px 16px 18px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.35);position:relative;max-height:92vh;overflow:auto;animation:pop2 .3s}
+.box h3{font-family:"Secular One",Arial,sans-serif;font-size:25px;margin:0 0 6px}
+.box p{font-size:17px;line-height:1.5;margin:6px 0}
+.x{position:absolute;top:8px;left:8px;width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);background:#ffe0ec;font-size:20px;cursor:pointer;line-height:1;color:var(--ink)}
+.opt{display:block;width:100%;text-align:right;font:inherit;font-size:18px;line-height:1.4;background:#f4f2ff;border:4px solid var(--ink);border-radius:16px;padding:10px 14px;margin:10px 0;cursor:pointer;color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+.opt:hover:not([disabled]){background:#fff3b0}
+.opt .n{display:inline-block;background:var(--grape);color:#fff;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;font-weight:700;margin-left:8px;font-size:16px}
+.opt[disabled]{opacity:.45;cursor:not-allowed;text-decoration:line-through;box-shadow:none}
+.tip{background:#e3fff4;border:3px dashed #0f8a63;border-radius:14px;padding:8px 10px;font-size:15px;margin-top:12px}
+.stars{font-size:46px;letter-spacing:6px;margin:6px 0}
+.stars .off{filter:grayscale(1);opacity:.35}
+.box svg.bigbot{width:150px;height:175px}
+.ups{list-style:none;padding:0;margin:8px 0;font-size:17px}
+.ups li{margin:4px 0}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+#confetti i{position:absolute;top:-20px;width:12px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.small{font-size:14px;color:#5a567f}
+@media (max-width:520px){header h1{font-size:19px}#say{font-size:15px}.choice{width:150px}.choice .big{font-size:64px}.choice svg{width:100px;height:115px}.opt{font-size:16px}.tasks{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🤖 הרובוט של הבית</h1>
+  <span class="stat" id="sStars" hidden>⭐ 0</span>
+  <button id="resetBtn" hidden title="משחק חדש">🔄 מחדש</button>
+  <button id="mute" title="צלילים">🔊</button>
+  <a href="index.html">← למשחקים</a>
+</header>
+<main>
+  <section id="stepKid">
+    <h2>מי משחק היום?</h2>
+    <p class="lead">יש לך רובוט חדש בבית! 🤖 הוא רוצה לעזור לסדר, אבל הוא עוד לא יודע איך.<br>בכל משימה בוחרים את ההסבר הכי ברור, והרובוט לומד ומשתפר.</p>
+    <div class="choices">
+      <button class="choice" data-pg="m"><div class="big">👦</div><b>אני ילד</b></button>
+      <button class="choice" data-pg="f"><div class="big">👧</div><b>אני ילדה</b></button>
+    </div>
+  </section>
+
+  <section id="stepBot" hidden>
+    <h2 id="botTitle">בחר את הרובוט שלך</h2>
+    <p class="lead" id="botLead">מי יעזור לך לסדר את הבית?</p>
+    <div class="choices">
+      <button class="choice" data-rg="m"><svg viewBox="-50 -132 100 140" id="pickM"></svg><b>רובוט</b><small>בוטי</small></button>
+      <button class="choice" data-rg="f"><svg viewBox="-50 -132 100 140" id="pickF"></svg><b>רובוטית</b><small>רובי</small></button>
+    </div>
+  </section>
+
+  <section id="stepName" hidden>
+    <h2 id="nameTitle">איך קוראים לרובוט?</h2>
+    <div class="center"><svg viewBox="-50 -132 100 140" id="nameBot" style="width:140px;height:165px"></svg></div>
+    <div class="nameRow"><label for="nameIn">השם:</label><input id="nameIn" maxlength="12" autocomplete="off"></div>
+    <div class="center" style="margin-top:14px"><button class="btn" id="goBtn">יאללה, לעבודה! ←</button></div>
+  </section>
+
+  <section id="play" hidden>
+    <div id="scene"></div>
+    <div id="talk"><svg viewBox="-50 -132 100 140" id="talkBot" aria-hidden="true"></svg><div id="say" aria-live="polite"></div></div>
+    <div id="lvl"><b id="lvlName"></b><div class="bar"><i id="lvlBar" style="width:0"></i></div><small id="lvlNext"></small></div>
+    <h3 class="bank">📋 בנק המשימות</h3>
+    <p class="bankLead" id="bankLead"></p>
+    <div class="tasks" id="tasks"></div>
+  </section>
+</main>
+
+<div class="ov" id="ov"><div class="box" id="box"></div></div>
+<div id="confetti"></div>
+
+<script>
+(function () {
+"use strict";
+var $ = function (s) { return document.querySelector(s); };
+function rnd(n) { return Math.floor(Math.random() * n); }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+// ===== שמירה =====
+var SAVE = "houseRobot.v1";
+var S = load();
+function load() { try { var v = JSON.parse(localStorage.getItem(SAVE)); if (v && v.done) return v; } catch (e) {} return { pg: null, rg: null, name: "", done: {} }; }
+function save() { try { localStorage.setItem(SAVE, JSON.stringify(S)); } catch (e) {} }
+
+// ===== טקסט לפי מין =====
+// {זכר|נקבה} = לפי הרובוט, [זכר|נקבה] = לפי השחקן, %N = שם הרובוט
+function T(s, raw) {
+  var r = S.rg === "f" ? 2 : 1, p = S.pg === "f" ? 2 : 1;
+  return s.replace(/\{([^|{}]*)\|([^|{}]*)\}/g, function (m, a, b) { return r === 2 ? b : a; })
+          .replace(/\[([^|\[\]]*)\|([^|\[\]]*)\]/g, function (m, a, b) { return p === 2 ? b : a; })
+          .replace(/%N/g, raw ? (S.name || "") : esc(S.name || ""));
+}
+
+// ===== צלילים =====
+var actx = null, muted = false;
+function tone(f, d, type, when, vol) {
+  if (muted) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    var t = actx.currentTime + (when || 0), o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(vol || 0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + d + 0.02);
+  } catch (e) {}
+}
+var sfx = {
+  click: function () { tone(520, 0.08, "triangle"); },
+  beep: function () { tone(880, 0.07, "square", 0, 0.06); tone(660, 0.09, "square", 0.09, 0.06); },
+  walk: function (n) { for (var i = 0; i < n; i++) tone(i % 2 ? 300 : 360, 0.05, "square", i * 0.18, 0.04); },
+  bad: function () { tone(260, 0.18, "sawtooth", 0, 0.08); tone(180, 0.3, "sawtooth", 0.15, 0.08); },
+  ok: function () { [523, 659, 784].forEach(function (f, i) { tone(f, 0.18, "triangle", i * 0.1); }); },
+  up: function () { [392, 523, 659, 784, 1046].forEach(function (f, i) { tone(f, 0.16, "square", i * 0.09, 0.07); }); },
+  win: function () { [523, 659, 784, 1046, 784, 1046].forEach(function (f, i) { tone(f, 0.22, "triangle", i * 0.13); }); }
+};
+$("#mute").onclick = function () { muted = !muted; this.textContent = muted ? "🔇" : "🔊"; };
+
+// ===== דרגות =====
+var LV_AT = [0, 2, 5, 8, 11]; // כמה משימות צריך לכל דרגה
+var LV_NAME = ["{מתחיל|מתחילה}", "{לומד|לומדת}", "{עוזר|עוזרת} {טוב|טובה}", "{מומחה|מומחית} לסדר", "{רובוט|רובוטית}-על"];
+var LV_UP = [
+  "",
+  "💡 הנורה באנטנה נדלקה! %N כבר פחות {מבולבל|מבולבלת}.",
+  "🧠 %N {למד|למדה} לשאול שאלה כשמשהו לא ברור, ו{נוסע|נוסעת} מהר יותר.",
+  "⚡ חגורת זהב! %N {זריז|זריזה} ו{חכם|חכמה} מאוד עכשיו.",
+  "👑 כתר של {רובוט|רובוטית}-על! %N יודע{|ת} לעשות הכל."
+];
+var SPEED = [1.7, 1.35, 1.05, 0.8, 0.6];
+function doneCount(noBoss) { var n = 0; for (var k in S.done) if (S.done[k] && (!noBoss || k !== "house")) n++; return n; }
+function level() { var d = doneCount(), l = 1; for (var i = 0; i < LV_AT.length; i++) if (d >= LV_AT[i]) l = i + 1; return l; }
+
+// ===== ציור הרובוט =====
+function robotSVG(g, lv, face) {
+  var c = g === "f" ? "#ff7ac0" : "#3d8bff", c2 = g === "f" ? "#c86bff" : "#2563d9";
+  var s = '<g stroke="#1d1b4b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">';
+  // גלגלים
+  s += '<circle cx="-17" cy="-8" r="8" fill="#555"/><circle cx="17" cy="-8" r="8" fill="#555"/><circle cx="-17" cy="-8" r="2.5" fill="#ccc"/><circle cx="17" cy="-8" r="2.5" fill="#ccc"/>';
+  // ידיים
+  s += '<path d="M-24 -52 L-38 -34" stroke-width="6"/><path d="M24 -52 L38 -34" stroke-width="6"/><circle cx="-39" cy="-32" r="5" fill="' + c2 + '"/><circle cx="39" cy="-32" r="5" fill="' + c2 + '"/>';
+  // גוף
+  if (g === "f") s += '<path d="M-20 -64 H20 L28 -14 H-28 Z" fill="' + c + '"/>';
+  else s += '<rect x="-26" y="-64" width="52" height="50" rx="8" fill="' + c + '"/>';
+  s += '<rect x="-13" y="-56" width="26" height="20" rx="4" fill="#bff3ff"/>';
+  if (lv >= 3) s += '<path d="M0 -40 C-9 -46 -8 -53 -3 -53 C-1 -53 0 -51 0 -50 C0 -51 1 -53 3 -53 C8 -53 9 -46 0 -40Z" fill="#ff4d6d" stroke-width="1.5"/>';
+  else s += '<text x="0" y="-40" font-size="15" text-anchor="middle" fill="#1d1b4b" stroke="none" font-weight="700">' + (lv === 1 ? "?" : "…") + '</text>';
+  if (lv >= 4) s += '<rect x="' + (g === "f" ? -26 : -26) + '" y="-24" width="52" height="6" fill="#ffd23f" stroke-width="2"/>';
+  // צוואר וראש
+  s += '<rect x="-5" y="-71" width="10" height="8" fill="#9aa3b5"/>';
+  s += '<path d="M0 -106 V-118" />';
+  s += '<circle cx="0" cy="-121" r="5" fill="' + (lv >= 2 ? "#ffd23f" : "#a9a9a9") + '"/>';
+  if (lv >= 2) s += '<circle cx="0" cy="-121" r="9" fill="#ffd23f" opacity=".35" stroke="none"/>';
+  if (g === "f") s += '<rect x="-25" y="-106" width="50" height="37" rx="17" fill="' + c + '"/>';
+  else s += '<rect x="-25" y="-106" width="50" height="37" rx="7" fill="' + c + '"/>';
+  // עיניים
+  var eyeY = -91;
+  if (g === "f") {
+    s += '<circle cx="-10" cy="' + eyeY + '" r="7" fill="#fff"/><circle cx="10" cy="' + eyeY + '" r="7" fill="#fff"/>';
+    s += '<path d="M-16 -99 l-3 -3 M-12 -100 l-1 -4 M16 -99 l3 -3 M12 -100 l1 -4" stroke-width="2"/>';
+  } else {
+    s += '<rect x="-17" y="-98" width="13" height="13" rx="2" fill="#fff"/><rect x="4" y="-98" width="13" height="13" rx="2" fill="#fff"/>';
+  }
+  if (lv === 1) s += '<circle cx="-11" cy="' + (eyeY + 1) + '" r="3" fill="#1d1b4b" stroke="none"/><circle cx="12" cy="' + (eyeY - 1) + '" r="2" fill="#1d1b4b" stroke="none"/>';
+  else s += '<circle cx="-10" cy="' + (eyeY + 1) + '" r="3" fill="#1d1b4b" stroke="none"/><circle cx="10" cy="' + (eyeY + 1) + '" r="3" fill="#1d1b4b" stroke="none"/>';
+  // פה
+  if (lv === 1) s += '<path d="M-9 -78 l4.5 -3 4.5 3 4.5 -3 4.5 3" fill="none" stroke-width="2.5"/>';
+  else if (lv === 2) s += '<path d="M-8 -79 H8" fill="none" stroke-width="3"/>';
+  else s += '<path d="M-10 -80 Q0 -71 10 -80" fill="none" stroke-width="3"/><circle cx="-18" cy="-80" r="3" fill="#ff9ab8" stroke="none"/><circle cx="18" cy="-80" r="3" fill="#ff9ab8" stroke="none"/>';
+  // פרטים
+  if (g === "f") s += '<path d="M14 -106 l-8 -9 v12 z M14 -106 l8 -9 v12 z" fill="#ffd23f" stroke-width="2"/><circle cx="14" cy="-106" r="3" fill="#ff4d6d" stroke-width="2"/>';
+  if (lv === 1) s += '<g transform="rotate(-25 -16 -103)"><rect x="-24" y="-107" width="16" height="7" rx="3" fill="#ffd9a0" stroke-width="2"/></g>';
+  if (lv >= 5) s += '<path d="M-17 -106 l-3 -13 9 7 4 -11 4 11 9 -7 -3 13z" fill="#ffd23f" stroke-width="2.5"/>';
+  s += "</g>";
+  if (lv >= 4 && !face) s += '<g fill="#ffd23f" stroke="#1d1b4b" stroke-width="1.5"><path d="M-44 -84l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M42 -100l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></g>';
+  return s;
+}
+
+// ===== הבית =====
+var ROOMS = {
+  living: { name: "סלון", x: 235, y: 270 },
+  kitchen: { name: "מטבח", x: 580, y: 270 },
+  bath: { name: "אמבטיה", x: 220, y: 452 },
+  kids: { name: "חדר ילדים", x: 560, y: 452 }
+};
+var HOME = { x: 300, y: 270 };
+
+// ===== בנק המשימות =====
+// k: 0 = הסבר מבולבל, 1 = הסבר חסר, 2 = ההסבר הכי טוב
+var TASKS = [
+  { id: "dishes", room: "kitchen", x: 520, icon: "🍽️", title: "לשטוף את הכלים",
+    mess: [["🍽️", 470, 214], ["🥣", 510, 214]],
+    opts: [
+      { k: 0, t: "{שטוף|שטפי} משהו.", e: "🐱", fail: "שטפתי משהו... את החתול! 🐱 הוא לא כל כך שמח." },
+      { k: 1, t: "{שטוף|שטפי} את הכלים.", e: "🫧", fail: "שטפתי את הכלים רק במים, בלי סבון. הם עדיין דביקים! 🍯" },
+      { k: 2, t: "{שטוף|שטפי} את הצלחות והקערות בכיור עם סבון, ו{שים|שימי} אותן לייבוש." }
+    ], why: "אמרת מה לשטוף, איפה, עם מה, ומה לעשות אחר כך." },
+  { id: "table", room: "kitchen", x: 640, icon: "🍕", title: "לנקות את השולחן אחרי האוכל",
+    mess: [["🍕", 618, 222], ["🥤", 660, 222]],
+    opts: [
+      { k: 0, t: "{נקה|נקי}.", e: "🌬️", fail: "ניקיתי... את האוויר! 🌬️ הוא עכשיו מאוד נקי." },
+      { k: 1, t: "{סדר|סדרי} את השולחן.", e: "🙃", fail: "סידרתי את השולחן... הפכתי אותו הפוך! 🙃 ככה יותר מסודר, לא?" },
+      { k: 2, t: "{הורד|הורידי} את הצלחות מהשולחן ו{נגב|נגבי} אותו עם מטלית רטובה." }
+    ], why: "אמרת מה להוריד, ממה, ואיך לנגב." },
+  { id: "fridge", room: "kitchen", x: 690, icon: "🛍️", title: "להכניס את הקניות למקרר",
+    mess: [["🛍️", 682, 262], ["🥛", 655, 262]],
+    opts: [
+      { k: 0, t: "{קח|קחי} את השקיות.", e: "🚶", fail: "לקחתי את השקיות... ויצאתי איתן לטיול. 🚶 לאן להביא אותן?" },
+      { k: 1, t: "{שים|שימי} את הדברים במקרר.", e: "👟", fail: "שמתי במקרר את הדברים... גם את הנעליים! 👟 ברררר." },
+      { k: 2, t: "{הוצא|הוציאי} את החלב, הגבינה והירקות מהשקיות ו{שים|שימי} אותם במקרר." }
+    ], why: "אמרת בדיוק אילו דברים להוציא, מאיפה, ולאן לשים." },
+  { id: "vacuum", room: "living", x: 150, icon: "🍿", title: "לשאוב את הפירורים בסלון",
+    mess: [["🍿", 110, 276], ["🍿", 250, 276]],
+    opts: [
+      { k: 0, t: "{תעשה|תעשי} רעש עם השואב.", e: "🔊", fail: "הדלקתי את השואב ועמדתי במקום. ווווווו! 🔊 עשיתי רעש, כמו שביקשת." },
+      { k: 1, t: "{שאב|שאבי} אבק.", e: "🪫", fail: "שאבתי אבק בנקודה אחת קטנה, עד שנגמרה לי הסוללה. 🪫" },
+      { k: 2, t: "{שאב|שאבי} את כל הפירורים מהשטיח בסלון, גם מתחת לספה." }
+    ], why: "אמרת מה לשאוב, איפה, ולא לשכוח מתחת לספה." },
+  { id: "laundry", room: "living", x: 130, icon: "👕", title: "לקפל את הכביסה",
+    mess: [["👕", 92, 236], ["👖", 168, 236]],
+    opts: [
+      { k: 0, t: "{תעשה|תעשי} משהו עם הבגדים.", e: "😎", fail: "לבשתי את כל הבגדים בבת אחת! 😎 איך אני {נראה|נראית}?" },
+      { k: 1, t: "{קפל|קפלי} את הכביסה.", e: "🧺", fail: "קיפלתי את כל הכביסה לכדור אחד ענק! 🧺 עכשיו היא קטנה." },
+      { k: 2, t: "{קפל|קפלי} כל בגד לריבוע ו{שים|שימי} אותם בערימה מסודרת על הספה." }
+    ], why: "אמרת איך לקפל כל בגד, ואיפה לשים." },
+  { id: "plants", room: "living", x: 345, icon: "🌱", title: "להשקות את העציץ",
+    mess: [["🥀", 383, 246, "🪴"]],
+    opts: [
+      { k: 0, t: "{תן|תני} לצמח לשתות.", e: "🧃", fail: "נתתי לצמח מיץ תפוזים עם קשית! 🧃 הוא לא שותה..." },
+      { k: 1, t: "{השקה|השקי} את העציץ.", e: "🌊", fail: "השקיתי את העציץ... עם כל המים בבית. יש בריכה בסלון! 🌊" },
+      { k: 2, t: "{מלא|מלאי} כוס אחת של מים ו{שפוך|שפכי} אותה לאט לתוך העציץ בסלון." }
+    ], why: "אמרת כמה מים, איך לשפוך, ולאיזה עציץ." },
+  { id: "toys", room: "kids", x: 560, icon: "🧸", title: "לאסוף את הצעצועים",
+    mess: [["🧸", 548, 458], ["🚗", 580, 458], ["🧩", 612, 458]],
+    opts: [
+      { k: 0, t: "{סדר|סדרי} את החדר.", e: "🛏️", fail: "סידרתי את החדר... שמתי הכל בשורה אחת ארוכה, גם את המיטה! 🛏️" },
+      { k: 1, t: "{הרם|הרימי} את הצעצועים.", e: "🙆", fail: "הרמתי את הצעצועים... ואני עדיין {מחזיק|מחזיקה} אותם באוויר. מה עכשיו? 🙆" },
+      { k: 2, t: "{אסוף|אספי} את כל הצעצועים מהרצפה ו{שים|שימי} אותם בתוך ארגז הצעצועים." }
+    ], why: "אמרת מאיפה לאסוף ולאן בדיוק לשים." },
+  { id: "bed", room: "kids", x: 650, icon: "🛏️", title: "לסדר את המיטה",
+    off: ["bedMessy"], on: ["bedNeat"],
+    opts: [
+      { k: 0, t: "{תעשה|תעשי} את המיטה.", e: "📦", fail: "עשיתי מיטה! בניתי מיטה חדשה מקרטונים. 📦 רצית אחרת?" },
+      { k: 1, t: "{סדר|סדרי} את השמיכה.", e: "🦢", fail: "קיפלתי את השמיכה לצורה של ברבור! 🦢 יפה, אבל הכרית עדיין על הרצפה." },
+      { k: 2, t: "{פרוש|פרשי} את השמיכה ישר על המיטה, ו{שים|שימי} את הכרית למעלה ליד הקיר." }
+    ], why: "אמרת מה לעשות עם השמיכה וגם עם הכרית, ואיפה בדיוק." },
+  { id: "books", room: "kids", x: 500, icon: "📚", title: "להחזיר ספרים למדף",
+    mess: [["📚", 478, 458], ["📕", 512, 458]], on: ["shelfBooks"],
+    opts: [
+      { k: 0, t: "{תסתדר|תסתדרי} עם הספרים.", e: "📖", fail: "ישבתי לקרוא את כל הספרים. 📖 עוד 47 ספרים ואני {מסיים|מסיימת}!" },
+      { k: 1, t: "{שים|שימי} את הספרים במדף.", e: "🙃", fail: "שמתי את הספרים במדף... כולם עומדים על הראש! 🙃" },
+      { k: 2, t: "{העמד|העמידי} את הספרים על המדף בשורה ישרה, מהגבוה לנמוך." }
+    ], why: "אמרת איפה, איך לעמוד ובאיזה סדר." },
+  { id: "towels", room: "bath", x: 270, icon: "🛁", title: "לתלות את המגבת",
+    off: ["towelFloor"], on: ["towelHook"],
+    opts: [
+      { k: 0, t: "{תטפל|תטפלי} במגבת.", e: "🎵", fail: "ליטפתי את המגבת ושרתי לה שיר ערש. 🎵 היא ישנה עכשיו." },
+      { k: 1, t: "{תלה|תלי} את המגבת.", e: "💡", fail: "תליתי את המגבת... על המנורה! 💡 עכשיו כל האור כחול." },
+      { k: 2, t: "{הרם|הרימי} את המגבת מהרצפה ו{תלה|תלי} אותה על הוו ליד המקלחת." }
+    ], why: "אמרת מאיפה להרים ועל איזה וו לתלות." },
+  { id: "sink", room: "bath", x: 335, icon: "🧽", title: "לנקות את הכיור",
+    off: ["sinkDirt"],
+    opts: [
+      { k: 0, t: "{תעשה|תעשי} שהכיור יהיה יפה.", e: "🌸", fail: "ציירתי על הכיור פרחים בטוש! 🌸 הוא יפה עכשיו, לא?" },
+      { k: 1, t: "{נקה|נקי} את הכיור.", e: "😬", fail: "ניקיתי את הכיור עם הגלגלים המלוכלכים שלי. 😬 אופס, עכשיו יש יותר בוץ." },
+      { k: 2, t: "{שפשף|שפשפי} את הכיור בספוג עם סבון, ואחר כך {שטוף|שטפי} אותו במים." }
+    ], why: "אמרת עם מה לשפשף, ומה לעשות אחרי." },
+  { id: "clothes", room: "bath", x: 170, icon: "🧦", title: "לאסוף בגדים מלוכלכים",
+    mess: [["🧦", 120, 458], ["👕", 165, 458]],
+    opts: [
+      { k: 0, t: "{תוריד|תורידי} את הבגדים.", e: "🚪", fail: "הורדתי את הבגדים... לקומה למטה, אצל השכנים! 🚪" },
+      { k: 1, t: "{שים|שימי} בגדים בסל.", e: "😅", fail: "שמתי בסל את כל הבגדים מהארון, גם את הנקיים! 😅" },
+      { k: 2, t: "{אסוף|אספי} את הבגדים המלוכלכים מרצפת האמבטיה ו{שים|שימי} אותם בסל הכביסה." }
+    ], why: "אמרת אילו בגדים, מאיפה, ולאיזה סל." },
+  { id: "house", room: "all", boss: true, icon: "🏠", title: "משימת־על: לנקות את כל הבית",
+    mess: [["🕸️", 46, 124], ["🕸️", 420, 124], ["🕸️", 48, 304], ["🕸️", 420, 304]],
+    opts: [
+      { k: 0, t: "{קח|קחי} מטאטא ו{תנקה|תנקי}.", e: "🧹", fail: "לקחתי מטאטא וניקיתי... את המטאטא! 🧹 הוא מבריק." },
+      { k: 1, t: "{נקה|נקי} את הבית.", e: "🏠", fail: "ניקיתי את הבית... מבחוץ! 🏠 הגג מבריק עכשיו." },
+      { k: 2, t: "{השתמש|השתמשי} במטאטא כדי לעבור על המטבח, הסלון, חדר הילדים והאמבטיה, ו{נקה|נקי} הכל חוץ מהחלונות." }
+    ], why: "אמרת עם מה, את כל החדרים אחד אחד, ומה לא לנקות." }
+];
+var BOSS_AT = 8;
+function task(id) { for (var i = 0; i < TASKS.length; i++) if (TASKS[i].id === id) return TASKS[i]; }
+
+function houseSVG() {
+  var s = '<svg viewBox="0 0 800 480" role="img" aria-label="הבית של הרובוט"><g stroke="#1d1b4b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">';
+  s += '<rect x="600" y="26" width="40" height="60" fill="#c0574a"/>';
+  s += '<path d="M8 104 L400 14 L792 104 Z" fill="#ff7a59"/>';
+  s += '<circle cx="400" cy="70" r="18" fill="#fff6b0"/><path d="M400 52v36M382 70h36" stroke-width="3"/>';
+  // חדרים
+  s += '<rect x="30" y="100" width="370" height="180" fill="#d9f7e3"/><rect x="400" y="100" width="370" height="180" fill="#fff1c2"/>';
+  s += '<rect x="30" y="280" width="370" height="182" fill="#d6f0ff"/><rect x="400" y="280" width="370" height="182" fill="#ffe0ef"/>';
+  s += '<g fill="#d8a56f"><rect x="30" y="264" width="740" height="16"/><rect x="30" y="446" width="740" height="16"/></g>';
+  s += '<g font-size="15" fill="#1d1b4b" stroke="none" font-weight="700" font-family="Rubik,Arial" text-anchor="start"><text x="388" y="120">🛋️ סלון</text><text x="758" y="120">🍳 מטבח</text><text x="388" y="300">🛁 אמבטיה</text><text x="758" y="300">🧸 חדר ילדים</text></g>';
+  // סלון
+  s += '<rect x="60" y="128" width="60" height="50" fill="#bfeaff"/><path d="M90 128v50M60 153h60" stroke-width="3"/>';
+  s += '<rect x="50" y="212" width="160" height="32" rx="10" fill="#7a5cff"/><rect x="58" y="236" width="144" height="28" rx="6" fill="#9b80ff"/><rect x="42" y="226" width="20" height="38" rx="7" fill="#7a5cff"/><rect x="198" y="226" width="20" height="38" rx="7" fill="#7a5cff"/>';
+  s += '<rect x="262" y="244" width="70" height="20" fill="#b8733f"/><rect x="258" y="168" width="78" height="54" rx="5" fill="#1d1b4b"/><rect x="265" y="175" width="64" height="40" rx="3" fill="#3a3a8a"/><path d="M297 222v22" />';
+  s += '<path d="M372 248h22l-4 16h-14z" fill="#e07a3f"/>';
+  // מטבח
+  s += '<rect x="470" y="124" width="60" height="50" fill="#bfeaff"/><path d="M500 124v50M470 149h60" stroke-width="3"/>';
+  s += '<rect x="420" y="218" width="140" height="46" fill="#fff"/><rect x="420" y="212" width="140" height="8" fill="#9aa3b5"/><path d="M490 212v-16h12" fill="none"/><path d="M440 232h20M520 232h20" stroke-width="3"/>';
+  s += '<rect x="590" y="226" width="96" height="8" fill="#b8733f"/><path d="M600 234v30M676 234v30" stroke-width="5"/>';
+  s += '<rect x="700" y="138" width="56" height="126" rx="6" fill="#e8f4ff"/><path d="M700 184h56M710 150v24M710 196v30" stroke-width="3"/>';
+  // אמבטיה
+  s += '<path d="M44 396h156v22a28 28 0 0 1-28 28H72a28 28 0 0 1-28-28z" fill="#fff"/><path d="M56 396v-60h18" fill="none"/><circle cx="80" cy="340" r="8" fill="#9aa3b5"/>';
+  s += '<circle cx="250" cy="332" r="5" fill="#9aa3b5"/>';
+  s += '<rect x="312" y="316" width="50" height="44" rx="8" fill="#bfeaff"/>';
+  s += '<path d="M300 380h72l-6 16h-60z" fill="#fff"/><rect x="326" y="396" width="20" height="50" fill="#fff"/><path d="M336 380v-10h8" fill="none" stroke-width="3"/>';
+  s += '<g id="sinkDirt" fill="#8a5a2b" stroke="none"><circle cx="318" cy="386" r="5"/><circle cx="340" cy="390" r="4"/><circle cx="356" cy="385" r="6"/><circle cx="330" cy="410" r="4"/></g>';
+  s += '<path d="M212 412h50l-5 34h-40z" fill="#f5d08a"/><path d="M216 424h42M218 436h38" stroke-width="2"/>';
+  s += '<path id="towelFloor" d="M268 446c4-12 20-14 28-8s16 2 18 8z" fill="#ff7ac0"/>';
+  s += '<g id="towelHook" class="hidden"><rect x="236" y="334" width="28" height="46" rx="4" fill="#ff7ac0"/><path d="M236 370h28" stroke-width="2"/></g>';
+  // חדר ילדים
+  s += '<rect x="660" y="312" width="58" height="44" fill="#bfeaff"/><path d="M689 312v44M660 334h58" stroke-width="3"/>';
+  s += '<rect x="630" y="414" width="130" height="32" fill="#b8733f"/><rect x="750" y="384" width="12" height="62" fill="#b8733f"/><rect x="634" y="404" width="116" height="14" rx="5" fill="#fff"/>';
+  s += '<g id="bedMessy"><path d="M640 412c12-18 30-4 44-14s28 8 40 -2 20 10 24 16v12h-108z" fill="#2fd1a0"/><ellipse cx="610" cy="440" rx="16" ry="7" fill="#fff"/></g>';
+  s += '<g id="bedNeat" class="hidden"><rect x="664" y="406" width="84" height="16" rx="4" fill="#2fd1a0"/><ellipse cx="740" cy="402" rx="14" ry="7" fill="#fff"/></g>';
+  s += '<path d="M466 362h96M476 362v8M552 362v8" stroke-width="5"/>';
+  s += '<g id="shelfBooks" class="hidden" stroke-width="2.5"><rect x="472" y="330" width="10" height="32" fill="#ff4d5e"/><rect x="484" y="334" width="10" height="28" fill="#3d8bff"/><rect x="496" y="338" width="10" height="24" fill="#ffd23f"/><rect x="508" y="342" width="10" height="20" fill="#34c759"/></g>';
+  s += '<rect x="410" y="412" width="46" height="34" rx="4" fill="#ffd23f"/><path d="M410 424h46" stroke-width="3"/>';
+  s += "</g>";
+  // לכלוך
+  s += '<g font-size="26" text-anchor="middle">';
+  TASKS.forEach(function (t) {
+    (t.mess || []).forEach(function (m, i) {
+      s += '<text class="mess" data-t="' + t.id + '" x="' + m[1] + '" y="' + m[2] + '">' + m[0] + "</text>";
+      if (m[3]) s += '<text class="mess hidden" data-fix="' + t.id + '" x="' + m[1] + '" y="' + m[2] + '">' + m[3] + "</text>";
+    });
+  });
+  s += "</g>";
+  s += '<g id="robot"><g id="robotIn"></g></g><g id="fx"></g></svg>';
+  return s;
+}
+
+// ===== מסכים =====
+function show(id) { ["stepKid", "stepBot", "stepName", "play"].forEach(function (k) { $("#" + k).hidden = k !== id; }); window.scrollTo(0, 0); }
+var playing = false;
+
+document.querySelectorAll("[data-pg]").forEach(function (b) {
+  b.onclick = function () { sfx.click(); S.pg = b.dataset.pg; goBot(); };
+});
+function goBot() {
+  $("#botTitle").textContent = T("[בחר|בחרי] את הרובוט שלך");
+  $("#botLead").textContent = T("מי יעזור לך לסדר את הבית?");
+  $("#pickM").innerHTML = robotSVG("m", 3); $("#pickF").innerHTML = robotSVG("f", 3);
+  show("stepBot");
+}
+document.querySelectorAll("[data-rg]").forEach(function (b) {
+  b.onclick = function () {
+    sfx.beep(); S.rg = b.dataset.rg;
+    $("#nameTitle").textContent = T("איך קוראים {לרובוט|לרובוטית} שלך?");
+    $("#nameIn").value = S.rg === "f" ? "רובי" : "בוטי";
+    $("#nameBot").innerHTML = robotSVG(S.rg, 1);
+    show("stepName");
+  };
+});
+$("#goBtn").onclick = function () {
+  S.name = ($("#nameIn").value || "").trim().slice(0, 12) || (S.rg === "f" ? "רובי" : "בוטי");
+  S.done = {}; save(); sfx.beep(); startPlay(true);
+};
+$("#nameIn").onkeydown = function (e) { if (e.key === "Enter") $("#goBtn").click(); };
+
+var robotPos = { x: HOME.x, y: HOME.y };
+function drawRobot() {
+  var lv = level();
+  $("#robotIn").innerHTML = robotSVG(S.rg, lv);
+  $("#talkBot").innerHTML = robotSVG(S.rg, lv, true);
+}
+function placeRobot(x, y, dur) {
+  var r = $("#robot");
+  r.style.transitionDuration = (dur || 0) + "s";
+  r.style.transform = "translate(" + x + "px," + y + "px) scale(.85)";
+  robotPos = { x: x, y: y };
+}
+function moveRobot(x, y, cb) {
+  var d = SPEED[level() - 1], dist = Math.abs(x - robotPos.x) + Math.abs(y - robotPos.y);
+  if (dist < 5) { if (cb) setTimeout(cb, 150); return; }
+  var dur = d * Math.min(1.4, Math.max(0.5, dist / 300));
+  // קודם עולים/יורדים קומה דרך המדרגות באמצע, אחר כך הולכים
+  if (Math.abs(y - robotPos.y) > 5) {
+    sfx.walk(5);
+    placeRobot(400, robotPos.y, dur / 2);
+    setTimeout(function () {
+      placeRobot(400, y, dur / 2);
+      setTimeout(function () { placeRobot(x, y, dur / 2); setTimeout(cb, dur * 500 + 60); }, dur * 500 + 40);
+    }, dur * 500 + 40);
+  } else {
+    sfx.walk(4);
+    placeRobot(x, y, dur);
+    setTimeout(cb, dur * 1000 + 60);
+  }
+}
+function anim(cls) {
+  var el = $("#robotIn"); el.classList.remove("wob", "jump", "shake"); void el.getBBox(); el.classList.add(cls);
+  setTimeout(function () { el.classList.remove(cls); }, 800);
+}
+function popAt(emoji, x, y, size) {
+  var t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+  t.setAttribute("x", x); t.setAttribute("y", y); t.setAttribute("font-size", size || 40); t.setAttribute("text-anchor", "middle");
+  t.setAttribute("class", "pop"); t.textContent = emoji;
+  $("#fx").appendChild(t); setTimeout(function () { t.remove(); }, 1700);
+}
+function say(html) { var s = $("#say"); s.innerHTML = html; s.classList.remove("pop2"); void s.offsetWidth; s.classList.add("pop2"); }
+
+function hello() {
+  var lv = level(), d = doneCount();
+  var lines = [
+    "ביפ... בופ... אני %N, {רובוט|רובוטית} {חדש|חדשה}. אני עוד לא {יודע|יודעת} כלום! [תן|תני] לי משימה ו[תסביר|תסבירי] לי טוב 🙏",
+    "ביפ! אני כבר {מבין|מבינה} קצת יותר. [בחר|בחרי] לי עוד משימה!",
+    "אני {משתפר|משתפרת}! עכשיו אם משהו לא ברור, אני גם יודע{|ת} לשאול. 🧠",
+    "אני כבר {מומחה|מומחית}! ⚡ עוד קצת ואני {רובוט|רובוטית}-על.",
+    "👑 אני {רובוט|רובוטית}-על! תודה שלימדת אותי, [אלוף|אלופה]!"
+  ];
+  if (d >= TASKS.length) return say(T("✨ הבית מבריק! %N {מוכן|מוכנה} למשחק חדש מתי [שתרצה|שתרצי]."));
+  say(T(lines[lv - 1]));
+}
+
+function startPlay(fresh) {
+  if (!$("#scene").firstChild) $("#scene").innerHTML = houseSVG();
+  $("#robot").onclick = function () { if (playing) return; sfx.beep(); anim("jump"); };
+  $("#sStars").hidden = false; $("#resetBtn").hidden = false;
+  // מסדרים את הבית לפי מה שכבר נעשה
+  TASKS.forEach(function (t) { applyDone(t, !!S.done[t.id], true); });
+  drawRobot(); placeRobot(HOME.x, HOME.y, 0);
+  show("play"); renderTasks(); hello();
+  if (fresh) setTimeout(function () { anim("wob"); }, 400);
+}
+function applyDone(t, done, instant) {
+  document.querySelectorAll('[data-t="' + t.id + '"]').forEach(function (el) {
+    if (done) { el.classList.add("gone"); if (instant) el.classList.add("hidden"); else setTimeout(function () { el.classList.add("hidden"); }, 600); }
+    else el.classList.remove("gone", "hidden");
+  });
+  document.querySelectorAll('[data-fix="' + t.id + '"]').forEach(function (el) { el.classList.toggle("hidden", !done); });
+  (t.off || []).forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.toggle("hidden", done); });
+  (t.on || []).forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.toggle("hidden", !done); });
+}
+
+function starsTxt(n) { var s = ""; for (var i = 0; i < 3; i++) s += i < n ? "⭐" : "☆"; return s; }
+function renderTasks() {
+  var box = $("#tasks"), d = doneCount(true), html = "";
+  TASKS.forEach(function (t) {
+    var st = S.done[t.id] || 0, locked = t.boss && d < BOSS_AT;
+    html += '<button class="task' + (st ? " done" : "") + (t.boss ? " boss" : "") + '" data-id="' + t.id + '"' + (locked ? " disabled" : "") + ">" +
+      '<div class="em">' + (locked ? "🔒" : t.icon) + "</div><b>" + t.title + "</b><small>" +
+      (t.boss ? (locked ? "נפתחת אחרי " + BOSS_AT + " משימות (עוד " + (BOSS_AT - d) + ")" : "כל הבית") : ROOMS[t.room].name) +
+      '</small><div class="st">' + (st ? starsTxt(st) : "") + "</div></button>";
+  });
+  box.innerHTML = html;
+  box.querySelectorAll(".task").forEach(function (b) { b.onclick = function () { if (!playing) openTask(task(b.dataset.id)); }; });
+  var tot = 0; for (var k in S.done) tot += S.done[k] || 0;
+  $("#sStars").textContent = "⭐ " + tot;
+  $("#bankLead").textContent = T("[בחר|בחרי] משימה {לרובוט|לרובוטית}. משימה שכבר נעשתה אפשר לעשות שוב כדי לקבל יותר כוכבים.");
+  var lv = level(), dc = doneCount();
+  $("#lvlName").textContent = T("🤖 %N: " + LV_NAME[lv - 1], true);
+  var from = LV_AT[lv - 1], to = lv < 5 ? LV_AT[lv] : TASKS.length;
+  $("#lvlBar").style.width = (lv >= 5 && dc >= TASKS.length ? 100 : Math.round((dc - from) / (to - from) * 100)) + "%";
+  $("#lvlNext").textContent = lv < 5 ? "עוד " + (to - dc) + " משימות לדרגה הבאה" : (dc >= TASKS.length ? "כל המשימות הושלמו! 🏆" : "דרגה הכי גבוהה!");
+}
+
+// ===== משימה =====
+var cur = null;
+function openTask(t) {
+  sfx.click();
+  cur = { t: t, tries: 0, tried: {}, order: shuffle(t.opts) };
+  renderModal();
+}
+function renderModal() {
+  var t = cur.t, html = '<button class="x" id="mx" aria-label="סגירה">✕</button>';
+  html += "<h3>" + t.icon + " " + t.title + "</h3>";
+  html += "<p>" + T("[בחר|בחרי] את ההסבר הכי ברור {לרובוט|לרובוטית} %N:") + "</p>";
+  cur.order.forEach(function (o, i) {
+    html += '<button class="opt" data-i="' + i + '"' + (cur.tried[i] ? " disabled" : "") + '><span class="n">' + (i + 1) + "</span>" + (cur.tried[i] ? "❌ " : "") + "״" + T(o.t) + "״</button>";
+  });
+  html += '<div class="tip">💡 הסבר טוב אומר בדיוק <b>מה</b> לעשות, <b>איפה</b>, <b>עם מה</b>, ומתי זה נגמר.</div>';
+  $("#box").innerHTML = html; $("#ov").classList.add("on");
+  $("#mx").onclick = closeModal;
+  document.querySelectorAll(".opt").forEach(function (b) { b.onclick = function () { choose(+b.dataset.i); }; });
+}
+function closeModal() { $("#ov").classList.remove("on"); }
+$("#ov").addEventListener("click", function (e) { if (e.target.id === "ov" && !playing) closeModal(); });
+
+function spotOf(t) { return t.boss ? HOME : { x: t.x, y: ROOMS[t.room].y }; }
+function choose(i) {
+  var o = cur.order[i], t = cur.t, lv = level();
+  cur.tries++; closeModal(); playing = true;
+  var sc = $("#scene").getBoundingClientRect(); if (sc.top < 0 || sc.bottom > window.innerHeight) $("#scene").scrollIntoView({ behavior: "smooth", block: "start" });
+  say("<b>״" + T(o.t) + "״</b><br>" + T("ביפ! {יוצא|יוצאת} לדרך..."));
+  if (o.k === 2) return success(t);
+  cur.tried[i] = true;
+  var sp = spotOf(t);
+  var go = t.boss ? function (cb) { moveRobot(ROOMS.living.x, ROOMS.living.y, cb); } : function (cb) { moveRobot(sp.x, sp.y, cb); };
+  go(function () {
+    sfx.bad();
+    var smart = o.k === 1 && lv >= 3;
+    if (smart) {
+      anim("wob"); popAt("❓", robotPos.x, robotPos.y - 110);
+      say(T("רגע! 🧠 אני כבר {חכם|חכמה} מספיק כדי לשאול: מה <b>בדיוק</b> לעשות? איפה? עם מה? ההסבר הזה חסר לי פרטים.") + retryBtn());
+    } else {
+      anim("shake"); popAt(o.e || "😵", robotPos.x, robotPos.y - 110);
+      say(T(o.fail) + "<br>" + T(lv <= 1 ? "ביפ בופ... [תסביר|תסבירי] לי יותר טוב? 😵" : "אוי. אני עוד {לומד|לומדת}. [נסה|נסי] להסביר לי יותר מדויק!") + retryBtn());
+    }
+    playing = false;
+    var rb = $("#retry"); if (rb) rb.onclick = function () { sfx.click(); renderModal(); };
+  });
+}
+function retryBtn() { return '<br><button class="btn pink" id="retry">' + T("🔁 [הסבר|הסבירי] שוב") + "</button>"; }
+
+function success(t) {
+  var lvBefore = level();
+  var route = t.boss ? [ROOMS.kitchen, ROOMS.living, ROOMS.bath, ROOMS.kids] : [spotOf(t)];
+  var step = 0;
+  function next() {
+    if (step >= route.length) return finish();
+    var p = route[step++];
+    moveRobot(p.x, p.y, function () {
+      popAt(t.boss ? "🧹" : "✨", p.x, p.y - 112, 34);
+      tone(700 + step * 80, 0.1, "triangle");
+      setTimeout(next, 250);
+    });
+  }
+  function finish() {
+    var clumsy = lvBefore <= 2;
+    if (clumsy) anim("wob"); else anim("jump");
+    setTimeout(function () {
+      applyDone(t, true);
+      popAt("✨", robotPos.x, robotPos.y - 60, 46);
+      sfx.ok();
+      var st = cur.tries === 1 ? 3 : cur.tries === 2 ? 2 : 1;
+      var had = S.done[t.id] || 0;
+      if (st > had) S.done[t.id] = st; else if (!had) S.done[t.id] = st;
+      save();
+      var lvAfter = level();
+      drawRobot(); anim("jump");
+      var msg = (clumsy ? T("אופס, כמעט נפלתי! 😅 אבל ") : "") + T("הצלחתי! עשיתי בדיוק מה שביקשת. ") + starsTxt(st) +
+        '<span class="why">✔ ' + T(t.why) + "</span>";
+      say(msg);
+      renderTasks();
+      setTimeout(function () {
+        if (lvAfter > lvBefore) levelUp(lvAfter, t.boss);
+        else if (t.boss) bigWin();
+        else moveRobot(HOME.x, HOME.y, function () { playing = false; });
+        if (lvAfter > lvBefore || t.boss) playing = false;
+      }, 1300);
+    }, clumsy ? 700 : 300);
+  }
+  next();
+}
+
+function levelUp(lv, thenWin) {
+  sfx.up(); confetti(40);
+  var html = "<h3>" + T("⬆️ %N {עלה|עלתה} דרגה!") + '</h3><svg class="bigbot" viewBox="-50 -132 100 140">' + robotSVG(S.rg, lv) + "</svg>";
+  html += "<p><b>" + T(LV_NAME[lv - 1]) + "</b></p><ul class=\"ups\"><li>" + T(LV_UP[lv - 1]) + "</li></ul>";
+  html += '<p class="small">' + T("כי [הסברת|הסברת] {לו|לה} טוב, %N {למד|למדה} ו{השתפר|השתפרה}.") + "</p>";
+  html += '<div><button class="btn" id="lvOk">' + (thenWin ? "המשך ←" : "יופי! ←") + "</button></div>";
+  $("#box").innerHTML = html; $("#ov").classList.add("on");
+  $("#lvOk").onclick = function () { closeModal(); if (thenWin) bigWin(); else { moveRobot(HOME.x, HOME.y, function () {}); hello(); } };
+}
+
+function bigWin() {
+  sfx.win(); confetti(90);
+  var tot = 0; for (var k in S.done) tot += S.done[k] || 0;
+  var html = "<h3>" + T("🏆 הבית מבריק!") + '</h3><svg class="bigbot" viewBox="-50 -132 100 140">' + robotSVG(S.rg, level()) + "</svg>";
+  html += "<p>" + T("[לימדת|לימדת] את %N לסדר את כל הבית! מ{רובוט|רובוטית} {מבולבל|מבולבלת}, {הוא|היא} {הפך|הפכה} ל{רובוט|רובוטית}-על. 👑") + "</p>";
+  html += "<p>אספת <b>" + tot + "</b> כוכבים מתוך " + TASKS.length * 3 + ".</p>";
+  if (doneCount() < TASKS.length) html += '<p class="small">' + T("נשארו עוד משימות בבנק, [רוצה|רוצה] לסיים גם אותן?") + "</p>";
+  html += '<div><button class="btn" id="wStay">🏠 לבית</button><button class="btn alt" id="wNew">🔄 משחק חדש</button></div>';
+  $("#box").innerHTML = html; $("#ov").classList.add("on");
+  $("#wStay").onclick = function () { closeModal(); moveRobot(HOME.x, HOME.y, function () {}); hello(); };
+  $("#wNew").onclick = function () { closeModal(); resetAll(); };
+}
+
+function resetAll() { S = { pg: null, rg: null, name: "", done: {} }; save(); $("#scene").innerHTML = ""; $("#sStars").hidden = true; $("#resetBtn").hidden = true; show("stepKid"); }
+$("#resetBtn").onclick = function () {
+  if (playing) return;
+  $("#box").innerHTML = "<h3>להתחיל מחדש?</h3><p>" + T("%N {ישכח|תשכח} את כל מה {שלמד|שלמדה}, והבית יתבלגן שוב.") + '</p><div><button class="btn pink" id="rYes">כן, מחדש</button><button class="btn alt" id="rNo">לא</button></div>';
+  $("#ov").classList.add("on");
+  $("#rYes").onclick = function () { closeModal(); resetAll(); };
+  $("#rNo").onclick = closeModal;
+};
+
+function confetti(n) {
+  var box = $("#confetti"), cols = ["#ff4d5e", "#ffd23f", "#34c759", "#3d8bff", "#9b5cff", "#ff7ac0"];
+  for (var i = 0; i < n; i++) {
+    var c = document.createElement("i");
+    c.style.left = Math.random() * 100 + "vw"; c.style.background = cols[rnd(cols.length)];
+    c.style.animationDuration = (1.8 + Math.random() * 1.8) + "s"; c.style.animationDelay = Math.random() * 0.6 + "s";
+    box.appendChild(c);
+  }
+  setTimeout(function () { box.innerHTML = ""; }, 4500);
+}
+
+window.houseRobotState = function () { return { S: S, level: level(), playing: playing }; }; // לבדיקות
+if (S.pg && S.rg && S.name) startPlay(false); else show("stepKid");
+})();
+</script>
+</body>
+</html>
