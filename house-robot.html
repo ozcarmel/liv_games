@@ -2,9 +2,9 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>הרובוט של הבית | משחק לילדים: מסבירים לרובוט מה לעשות</title>
-<meta name="description" content="משחק לילדים בחינם: בוחרים רובוט או רובוטית ומלמדים אותם לסדר את הבית. בכל משימה בוחרים את ההסבר הכי ברור מתוך שלושה, והרובוט משתפר עם כל משימה.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>הרובוט של הבית | משחק לילדים: מנהיגים רובוט שמסדר את הבית</title>
+<meta name="description" content="משחק לילדים בחינם: מזיזים בעצמכם רובוט הומנואיד בתוך בית, אוספים צעצועים, בגדים, כלים וספרים ומחזירים כל דבר למקום שלו לפני שנגמר הזמן. קומבו, סוללה, כלב שמבלגן, שדרוגים וצבעים חדשים לרובוט.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://ozcarmel.github.io/liv_games/house-robot.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="אתר המשחקים של ליב">
-<meta property="og:title" content="הרובוט של הבית | משחק לילדים: מסבירים לרובוט מה לעשות">
-<meta property="og:description" content="בוחרים רובוט או רובוטית ומלמדים אותם לסדר את הבית. בכל משימה בוחרים את ההסבר הכי ברור, והרובוט משתפר עם כל משימה.">
+<meta property="og:title" content="הרובוט של הבית | משחק לילדים: מנהיגים רובוט שמסדר את הבית">
+<meta property="og:description" content="מזיזים רובוט הומנואיד בתוך בית ומחזירים כל דבר למקום שלו לפני שנגמר הזמן. קומבו, סוללה, כלב שמבלגן ושדרוגים.">
 <meta property="og:url" content="https://ozcarmel.github.io/liv_games/house-robot.html">
 <meta property="og:image" content="https://ozcarmel.github.io/liv_games/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,11 +22,11 @@
   "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "הרובוט של הבית",
-  "description": "משחק לילדים בחינם: בוחרים רובוט או רובוטית ומלמדים אותם לסדר את הבית. בכל משימה בוחרים את ההסבר הכי ברור מתוך שלושה, והרובוט משתפר עם כל משימה.",
+  "description": "משחק לילדים בחינם: מזיזים בעצמכם רובוט הומנואיד בתוך בית, אוספים צעצועים, בגדים, כלים וספרים ומחזירים כל דבר למקום שלו לפני שנגמר הזמן.",
   "url": "https://ozcarmel.github.io/liv_games/house-robot.html",
   "image": "https://ozcarmel.github.io/liv_games/og-image.png",
   "inLanguage": "he",
-  "genre": "חשיבה ושפה",
+  "genre": "אקשן וסידור",
   "applicationCategory": "Game",
   "operatingSystem": "Any (web browser)",
   "playMode": "SinglePlayer",
@@ -40,664 +40,1207 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1d1b4b;--sun:#ffd23f;--pink:#ff5fa2;--grape:#7a5cff;--mint:#2fd1a0;--sky:#6fd3ff}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{font-family:Rubik,Arial,sans-serif;color:var(--ink);background:var(--sky);
-  background-image:radial-gradient(rgba(255,255,255,.55) 3px,transparent 3.5px);background-size:34px 34px;min-height:100vh}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;background:var(--grape);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 10px rgba(0,0,0,.25)}
-header h1{font-family:"Secular One","Arial Rounded MT Bold",Arial,sans-serif;font-size:22px;margin:0;flex:1;white-space:nowrap}
-header a,header button{color:#fff;text-decoration:none;font:inherit;font-size:15px;background:rgba(255,255,255,.2);border:0;padding:5px 11px;border-radius:14px;cursor:pointer}
-header [hidden]{display:none}
-.stat{background:#fff;color:var(--ink);border-radius:16px;padding:4px 12px;font-weight:700;font-size:17px;white-space:nowrap}
-main{max-width:920px;margin:0 auto;padding:14px 16px 40px}
-h2{font-family:"Secular One",Arial,sans-serif;text-align:center;font-size:30px;margin:8px 0 4px}
-.lead{text-align:center;font-size:17px;margin:0 0 18px;line-height:1.5}
-.choices{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
-.choice{background:#fff;border:5px solid var(--ink);border-radius:24px;box-shadow:0 7px 0 var(--ink);width:200px;padding:14px 10px 12px;text-align:center;cursor:pointer;font:inherit;color:inherit;transition:transform .15s}
-.choice:hover{transform:translateY(-4px) rotate(-1.5deg)}
-.choice .big{font-size:84px;line-height:1.1}
-.choice svg{width:130px;height:150px}
-.choice b{display:block;font-family:"Secular One",Arial,sans-serif;font-size:24px;margin-top:4px}
-.choice small{font-size:15px;color:#5a567f}
-.nameRow{display:flex;justify-content:center;align-items:center;gap:8px;margin:18px 0 0;flex-wrap:wrap;font-size:18px;font-weight:700}
-.nameRow input{font:inherit;font-size:20px;border:4px solid var(--ink);border-radius:14px;padding:6px 12px;width:170px;text-align:center}
-.btn{font:inherit;font-weight:700;font-size:18px;background:var(--mint);color:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px 20px;cursor:pointer;box-shadow:0 4px 0 var(--ink);margin:4px}
-.btn.alt{background:var(--grape)}
-.btn.pink{background:var(--pink)}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-.center{text-align:center}
-#scene svg{width:100%;height:auto;display:block;border:5px solid var(--ink);border-radius:18px;background:#bfeaff;box-shadow:0 7px 0 rgba(29,27,75,.8);user-select:none;-webkit-user-select:none}
-#robot{transition-property:transform;transition-timing-function:ease-in-out;cursor:pointer}
-.mess{transition:opacity .5s,transform .5s;transform-box:fill-box;transform-origin:center}
-.mess.gone{opacity:0;transform:scale(.2) rotate(40deg)}
-.pop{animation:popUp 1.6s ease-out forwards;transform-box:fill-box;transform-origin:center}
-@keyframes popUp{0%{opacity:0;transform:translateY(10px) scale(.4)}20%{opacity:1;transform:translateY(0) scale(1.3)}75%{opacity:1}100%{opacity:0;transform:translateY(-30px) scale(1)}}
-.wob{animation:wob .7s;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes wob{20%{transform:rotate(-14deg)}45%{transform:rotate(11deg)}70%{transform:rotate(-6deg)}}
-.jump{animation:jump .6s;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes jump{40%{transform:translateY(-22px) scale(1.05)}}
-.shake{animation:shake .5s;transform-box:fill-box}
-@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-.hidden{display:none}
-#talk{display:flex;gap:10px;align-items:center;background:#fff;border:4px solid var(--ink);border-radius:18px;padding:8px 12px;margin-top:14px}
-#talk svg{flex:none;width:56px;height:70px}
-#say{flex:1;font-size:17px;line-height:1.45;min-height:2.9em}
-#say.pop2{animation:pop2 .35s}
-@keyframes pop2{50%{transform:scale(1.03)}}
-#say .why{display:block;color:#0f8a63;font-weight:700;margin-top:3px}
-#say .btn{font-size:16px;padding:5px 14px;margin:6px 0 0}
-#lvl{display:flex;align-items:center;gap:10px;margin-top:12px;background:rgba(255,255,255,.75);border:3px solid var(--ink);border-radius:16px;padding:7px 12px;flex-wrap:wrap}
-#lvl b{font-size:16px;white-space:nowrap}
-.bar{flex:1;min-width:140px;height:18px;border:3px solid var(--ink);border-radius:10px;background:#fff;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--sun));transition:width .8s}
-#lvl small{font-size:14px;color:#3f3b6b}
-h3.bank{font-family:"Secular One",Arial,sans-serif;font-size:24px;margin:20px 0 4px;text-align:center}
-.bankLead{text-align:center;margin:0 0 12px;font-size:16px}
-.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.task{background:#fff;border:4px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:10px 8px;text-align:center;cursor:pointer;font:inherit;color:inherit;transition:transform .15s}
-.task:hover:not([disabled]){transform:translateY(-3px) rotate(-1deg)}
-.task .em{font-size:40px;line-height:1.1}
-.task b{display:block;font-size:16px;margin:4px 0 2px;line-height:1.25}
-.task small{font-size:13px;color:#5a567f}
-.task .st{font-size:15px;letter-spacing:1px;min-height:1.3em}
-.task.done{background:#e3fff4}
-.task[disabled]{opacity:.55;cursor:not-allowed}
-.task.boss{background:#fff3b0;grid-column:1/-1}
-.ov{position:fixed;inset:0;background:rgba(20,14,50,.65);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
-.ov.on{display:flex}
-.box{background:#fff;border:5px solid var(--ink);border-radius:24px;max-width:520px;width:100%;padding:20px 16px 18px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.35);position:relative;max-height:92vh;overflow:auto;animation:pop2 .3s}
-.box h3{font-family:"Secular One",Arial,sans-serif;font-size:25px;margin:0 0 6px}
-.box p{font-size:17px;line-height:1.5;margin:6px 0}
-.x{position:absolute;top:8px;left:8px;width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);background:#ffe0ec;font-size:20px;cursor:pointer;line-height:1;color:var(--ink)}
-.opt{display:block;width:100%;text-align:right;font:inherit;font-size:18px;line-height:1.4;background:#f4f2ff;border:4px solid var(--ink);border-radius:16px;padding:10px 14px;margin:10px 0;cursor:pointer;color:var(--ink);box-shadow:0 4px 0 var(--ink)}
-.opt:hover:not([disabled]){background:#fff3b0}
-.opt .n{display:inline-block;background:var(--grape);color:#fff;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;font-weight:700;margin-left:8px;font-size:16px}
-.opt[disabled]{opacity:.45;cursor:not-allowed;text-decoration:line-through;box-shadow:none}
-.tip{background:#e3fff4;border:3px dashed #0f8a63;border-radius:14px;padding:8px 10px;font-size:15px;margin-top:12px}
-.stars{font-size:46px;letter-spacing:6px;margin:6px 0}
-.stars .off{filter:grayscale(1);opacity:.35}
-.box svg.bigbot{width:150px;height:175px}
-.ups{list-style:none;padding:0;margin:8px 0;font-size:17px}
-.ups li{margin:4px 0}
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
-#confetti i{position:absolute;top:-20px;width:12px;height:16px;border-radius:3px;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-.small{font-size:14px;color:#5a567f}
-@media (max-width:520px){header h1{font-size:19px}#say{font-size:15px}.choice{width:150px}.choice .big{font-size:64px}.choice svg{width:100px;height:115px}.opt{font-size:16px}.tasks{grid-template-columns:repeat(2,1fr)}}
+:root{--ink:#14162b;--panel:rgba(18,22,44,.82);--glass:rgba(255,255,255,.1);--line:rgba(255,255,255,.16);--txt:#f3f5ff;--mute:#a9b0d6;--acc:#4da3ff;--pink:#ff5fa2;--mint:#2fe0a8;--sun:#ffd23f;--red:#ff5468}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d1024;color:var(--txt);font-family:Rubik,Arial,sans-serif;overscroll-behavior:none}
+#app{position:fixed;inset:0;height:100dvh;display:flex;flex-direction:column}
+#hud{flex:none;display:flex;align-items:center;gap:clamp(4px,1vw,10px);padding:6px clamp(6px,1.4vw,14px);background:linear-gradient(180deg,#1b2046,#141834);border-bottom:1px solid var(--line);min-height:46px;z-index:5;flex-wrap:nowrap;overflow:hidden}
+#hud .ttl{font-family:"Secular One",Arial,sans-serif;font-size:clamp(15px,2vw,20px);white-space:nowrap;margin-inline-end:auto}
+.chip{display:flex;align-items:center;gap:5px;background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:4px 9px;font-weight:700;font-size:clamp(13px,1.6vw,16px);white-space:nowrap}
+.chip.warn{background:rgba(255,84,104,.3);border-color:var(--red);animation:pulse .6s infinite alternate}
+@keyframes pulse{to{transform:scale(1.06)}}
+.bat{width:clamp(38px,6vw,64px);height:14px;border:2px solid #cfd6ff;border-radius:4px;position:relative;padding:1px}
+.bat::after{content:"";position:absolute;left:-5px;top:3px;width:3px;height:6px;background:#cfd6ff;border-radius:1px}
+.bat i{display:block;height:100%;border-radius:2px;background:var(--mint);transition:width .2s}
+.slots{display:flex;gap:3px}
+.slots span{width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font-size:16px}
+.slots span.f{border-style:solid;background:rgba(255,255,255,.18)}
+.hb{flex:none;background:var(--glass);border:1px solid var(--line);color:var(--txt);border-radius:12px;font:inherit;font-size:16px;padding:4px 9px;cursor:pointer;text-decoration:none;line-height:1.3}
+.hb:hover{background:rgba(255,255,255,.2)}
+#hud .play{display:none}
+#hud.in .play{display:flex}
+#hud.in .menuOnly{display:none}
+#wrap{flex:1;position:relative;min-height:0;touch-action:none}
+canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+#combo{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-family:"Secular One",Arial,sans-serif;font-size:clamp(20px,3.4vw,34px);color:var(--sun);text-shadow:0 3px 0 #7a3b00,0 0 18px rgba(255,200,0,.6);pointer-events:none;opacity:0;transition:opacity .2s}
+#toast{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:7px 14px;font-size:clamp(13px,1.8vw,16px);pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap;backdrop-filter:blur(6px)}
+.scr{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:clamp(8px,2vh,20px);background:radial-gradient(ellipse at 50% 20%,rgba(60,70,150,.55),rgba(8,10,24,.9));z-index:8;backdrop-filter:blur(3px)}
+.scr.on{display:flex}
+.card{background:linear-gradient(180deg,#232a5c,#171b3d);border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.5);padding:clamp(10px,2.2vh,22px) clamp(12px,2.4vw,26px);text-align:center;max-width:min(860px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4vh,12px)}
+.card h2{font-family:"Secular One",Arial,sans-serif;margin:0;font-size:clamp(20px,min(4.4vh,4vw),34px);line-height:1.15}
+.card p{margin:0;color:var(--mute);font-size:clamp(13px,min(2.3vh,2.2vw),17px);line-height:1.4}
+.picks{display:flex;gap:clamp(8px,2vw,20px);justify-content:center}
+.pick{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:2px solid var(--line);border-radius:20px;padding:clamp(4px,1vh,10px);cursor:pointer;color:var(--txt);font:inherit;display:flex;flex-direction:column;align-items:center;transition:transform .15s,border-color .15s}
+.pick:hover,.pick.sel{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 0 0 3px rgba(77,163,255,.35)}
+.pick canvas{width:clamp(96px,min(30vh,22vw),210px);height:clamp(110px,min(34vh,25vw),240px)}
+.pick b{font-size:clamp(15px,min(2.8vh,2.4vw),21px)}
+.pick small{color:var(--mute);font-size:13px}
+.btn{font:inherit;font-weight:800;font-size:clamp(15px,min(2.6vh,2.3vw),19px);border:0;border-radius:14px;padding:clamp(6px,1.3vh,10px) clamp(14px,2.4vw,24px);cursor:pointer;color:#fff;background:linear-gradient(180deg,#5fb2ff,#2f74e8);box-shadow:0 4px 0 #1d4ca0,0 8px 18px rgba(47,116,232,.35)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1d4ca0}
+.btn.g{background:linear-gradient(180deg,#46f0bb,#16b884);box-shadow:0 4px 0 #0c7a57}
+.btn.p{background:linear-gradient(180deg,#ff86bd,#ff4f97);box-shadow:0 4px 0 #b52a66}
+.btn.d{background:rgba(255,255,255,.12);box-shadow:none;border:1px solid var(--line)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,1.2vw,12px);width:min(760px,90vw)}
+.day{background:rgba(255,255,255,.08);border:2px solid var(--line);border-radius:16px;padding:clamp(4px,1vh,10px) 4px;cursor:pointer;color:var(--txt);font:inherit}
+.day:hover:not([disabled]){border-color:var(--acc)}
+.day[disabled]{opacity:.4;cursor:not-allowed}
+.day .em{font-size:clamp(20px,min(4.6vh,4vw),34px)}
+.day b{display:block;font-size:clamp(13px,min(2.2vh,2vw),16px)}
+.day .st{font-size:clamp(11px,1.8vh,14px);letter-spacing:1px}
+.ups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,1.2vh,10px);width:min(640px,88vw)}
+.up{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:14px;padding:clamp(5px,1vh,9px) 10px;text-align:right}
+.up .ic{font-size:clamp(20px,3.4vh,28px)}
+.up div{flex:1;min-width:0}
+.up b{display:block;font-size:clamp(13px,2.1vh,16px)}
+.up small{color:var(--mute);font-size:clamp(11px,1.7vh,13px)}
+.up .btn{font-size:14px;padding:5px 10px;white-space:nowrap}
+.dots{letter-spacing:2px;font-size:12px;color:var(--mint)}
+.skins{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.skin{width:clamp(56px,9vh,78px);height:clamp(64px,10.5vh,90px);border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.07);cursor:pointer;position:relative;padding:0}
+.skin.sel{border-color:var(--mint);box-shadow:0 0 0 3px rgba(47,224,168,.35)}
+.skin canvas{width:100%;height:100%}
+.skin .lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,12,30,.7);border-radius:12px;font-size:12px;color:#fff;font-weight:700}
+.big{font-family:"Secular One",Arial,sans-serif;font-size:clamp(28px,6vh,52px);letter-spacing:6px}
+.big .off{filter:grayscale(1);opacity:.3}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stats .chip{font-size:clamp(14px,2.4vh,18px)}
+.keys{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;color:var(--mute);font-size:clamp(12px,2vh,15px)}
+.keys span{background:rgba(255,255,255,.08);border-radius:10px;padding:4px 10px}
+.legend{display:grid;grid-template-columns:repeat(3,auto);gap:4px 14px;font-size:clamp(12px,2vh,15px);color:var(--txt)}
+@media (max-width:640px){#hud .ttl{display:none}.slots span{width:20px;height:20px;font-size:13px}.hb{padding:3px 7px;font-size:14px}.chip{padding:3px 6px}.legend{grid-template-columns:repeat(2,auto)}}
+@media (max-width:420px){.hideS{display:none!important}}
+@media (max-width:700px){.hideM{display:none}}
+@media (max-width:560px){.ups{grid-template-columns:1fr}.up small{display:block}}
 </style>
 </head>
 <body>
-<header>
-  <h1>🤖 הרובוט של הבית</h1>
-  <span class="stat" id="sStars" hidden>⭐ 0</span>
-  <button id="resetBtn" hidden title="משחק חדש">🔄 מחדש</button>
-  <button id="mute" title="צלילים">🔊</button>
-  <a href="index.html">← למשחקים</a>
-</header>
-<main>
-  <section id="stepKid">
-    <h2>מי משחק היום?</h2>
-    <p class="lead">יש לך רובוט חדש בבית! 🤖 הוא רוצה לעזור לסדר, אבל הוא עוד לא יודע איך.<br>בכל משימה בוחרים את ההסבר הכי ברור, והרובוט לומד ומשתפר.</p>
-    <div class="choices">
-      <button class="choice" data-pg="m"><div class="big">👦</div><b>אני ילד</b></button>
-      <button class="choice" data-pg="f"><div class="big">👧</div><b>אני ילדה</b></button>
-    </div>
-  </section>
+<div id="app">
+  <div id="hud">
+    <span class="ttl">🤖 הרובוט של הבית</span>
+    <span class="chip menuOnly" id="coinsChip">🪙 0</span>
+    <span class="chip play" id="tChip">⏱️ <span id="tTxt">0</span></span>
+    <span class="chip play" id="sChip">⭐ <span id="sTxt">0</span></span>
+    <span class="chip play" id="lChip">🧺 <span id="lTxt">0</span></span>
+    <span class="chip play" id="bChip" title="סוללה">🔋<span class="bat"><i id="bBar" style="width:100%"></i></span></span>
+    <span class="slots play hideS" id="slots"></span>
+    <button class="hb play" id="pauseBtn" title="הפסקה">⏸️</button>
+    <button class="hb" id="mute" title="צלילים">🔊</button>
+    <a class="hb" href="index.html" title="לכל המשחקים">←<span class="hideM"> משחקים</span></a>
+  </div>
+  <div id="wrap">
+    <canvas id="c"></canvas>
+    <div id="combo"></div>
+    <div id="toast"></div>
 
-  <section id="stepBot" hidden>
-    <h2 id="botTitle">בחר את הרובוט שלך</h2>
-    <p class="lead" id="botLead">מי יעזור לך לסדר את הבית?</p>
-    <div class="choices">
-      <button class="choice" data-rg="m"><svg viewBox="-50 -132 100 140" id="pickM"></svg><b>רובוט</b><small>בוטי</small></button>
-      <button class="choice" data-rg="f"><svg viewBox="-50 -132 100 140" id="pickF"></svg><b>רובוטית</b><small>רובי</small></button>
-    </div>
-  </section>
+    <section class="scr on" id="sKid"><div class="card">
+      <h2>מי משחק היום?</h2>
+      <p>קיבלת רובוט חדש שיודע לסדר את הבית, אבל רק אם תנהיג אותו!</p>
+      <div class="picks">
+        <button class="pick" data-pg="m"><canvas width="420" height="480" data-kid="m"></canvas><b>אני ילד</b></button>
+        <button class="pick" data-pg="f"><canvas width="420" height="480" data-kid="f"></canvas><b>אני ילדה</b></button>
+      </div>
+    </div></section>
 
-  <section id="stepName" hidden>
-    <h2 id="nameTitle">איך קוראים לרובוט?</h2>
-    <div class="center"><svg viewBox="-50 -132 100 140" id="nameBot" style="width:140px;height:165px"></svg></div>
-    <div class="nameRow"><label for="nameIn">השם:</label><input id="nameIn" maxlength="12" autocomplete="off"></div>
-    <div class="center" style="margin-top:14px"><button class="btn" id="goBtn">יאללה, לעבודה! ←</button></div>
-  </section>
+    <section class="scr" id="sBot"><div class="card">
+      <h2 id="botH">בחר את הרובוט שלך</h2>
+      <div class="picks">
+        <button class="pick" data-rg="m"><canvas width="420" height="480" data-bot="m"></canvas><b>רובוט: אטלס</b></button>
+        <button class="pick" data-rg="f"><canvas width="420" height="480" data-bot="f"></canvas><b>רובוטית: נובה</b></button>
+      </div>
+      <button class="btn d" id="backKid">→ חזרה</button>
+    </div></section>
 
-  <section id="play" hidden>
-    <div id="scene"></div>
-    <div id="talk"><svg viewBox="-50 -132 100 140" id="talkBot" aria-hidden="true"></svg><div id="say" aria-live="polite"></div></div>
-    <div id="lvl"><b id="lvlName"></b><div class="bar"><i id="lvlBar" style="width:0"></i></div><small id="lvlNext"></small></div>
-    <h3 class="bank">📋 בנק המשימות</h3>
-    <p class="bankLead" id="bankLead"></p>
-    <div class="tasks" id="tasks"></div>
-  </section>
-</main>
+    <section class="scr" id="sMap"><div class="card">
+      <h2 id="mapH">איזה יום מסדרים?</h2>
+      <p id="mapP"></p>
+      <div class="days" id="days"></div>
+      <div class="row">
+        <button class="btn g" id="shopBtn">🛠️ שדרוגים וצבעים</button>
+        <button class="btn d" id="chgBtn">👤 להחליף שחקן</button>
+      </div>
+    </div></section>
 
-<div class="ov" id="ov"><div class="box" id="box"></div></div>
-<div id="confetti"></div>
+    <section class="scr" id="sIntro"><div class="card">
+      <h2 id="introH"></h2>
+      <p id="introP"></p>
+      <div class="legend" id="legend"></div>
+      <div class="keys" id="keys"></div>
+      <button class="btn g" id="goBtn">יאללה! ▶</button>
+    </div></section>
+
+    <section class="scr" id="sShop"><div class="card">
+      <h2>🛠️ המוסך של הרובוט</h2>
+      <p>🪙 <b id="shopCoins">0</b> מטבעות · צבעים חדשים נפתחים עם כוכבים</p>
+      <div class="ups" id="ups"></div>
+      <div class="skins" id="skins"></div>
+      <button class="btn" id="shopBack">סיימתי ✓</button>
+    </div></section>
+
+    <section class="scr" id="sEnd"><div class="card">
+      <h2 id="endH"></h2>
+      <div class="big" id="endStars"></div>
+      <p id="endP"></p>
+      <div class="stats" id="endStats"></div>
+      <div class="row" id="endBtns"></div>
+    </div></section>
+
+    <section class="scr" id="sPause"><div class="card">
+      <h2>⏸️ הפסקה</h2>
+      <div class="row">
+        <button class="btn g" id="resBtn">להמשיך ▶</button>
+        <button class="btn d" id="quitBtn">🏠 לרשימת הימים</button>
+      </div>
+    </div></section>
+  </div>
+</div>
 
 <script>
 (function () {
 "use strict";
 var $ = function (s) { return document.querySelector(s); };
-function rnd(n) { return Math.floor(Math.random() * n); }
-function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+function rnd(a, b) { return a + Math.random() * (b - a); }
+function rint(n) { return Math.floor(Math.random() * n); }
+function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+function pickOne(a) { return a[rint(a.length)]; }
 
-// ===== שמירה =====
-var SAVE = "houseRobot.v1";
-var S = load();
-function load() { try { var v = JSON.parse(localStorage.getItem(SAVE)); if (v && v.done) return v; } catch (e) {} return { pg: null, rg: null, name: "", done: {} }; }
-function save() { try { localStorage.setItem(SAVE, JSON.stringify(S)); } catch (e) {} }
-
-// ===== טקסט לפי מין =====
-// {זכר|נקבה} = לפי הרובוט, [זכר|נקבה] = לפי השחקן, %N = שם הרובוט
-function T(s, raw) {
-  var r = S.rg === "f" ? 2 : 1, p = S.pg === "f" ? 2 : 1;
-  return s.replace(/\{([^|{}]*)\|([^|{}]*)\}/g, function (m, a, b) { return r === 2 ? b : a; })
-          .replace(/\[([^|\[\]]*)\|([^|\[\]]*)\]/g, function (m, a, b) { return p === 2 ? b : a; })
-          .replace(/%N/g, raw ? (S.name || "") : esc(S.name || ""));
+// ================== שמירה ==================
+var SAVE = "houseRobot.v2";
+var P = load();
+function load() {
+  try { var v = JSON.parse(localStorage.getItem(SAVE)); if (v && v.stars) return v; } catch (e) {}
+  return { pg: null, rg: null, skin: 0, stars: [0, 0, 0, 0, 0], best: [0, 0, 0, 0, 0], coins: 0, up: { speed: 0, cap: 0, mag: 0, bat: 0 } };
+}
+function save() { try { localStorage.setItem(SAVE, JSON.stringify(P)); } catch (e) {} }
+function totalStars() { return P.stars.reduce(function (a, b) { return a + b; }, 0); }
+// [זכר|נקבה] לפי השחקן, {זכר|נקבה} לפי הרובוט
+function T(s) {
+  return s.replace(/\[([^|\[\]]*)\|([^|\[\]]*)\]/g, function (m, a, b) { return P.pg === "f" ? b : a; })
+          .replace(/\{([^|{}]*)\|([^|{}]*)\}/g, function (m, a, b) { return P.rg === "f" ? b : a; })
+          .replace(/%R/g, P.rg === "f" ? "נובה" : "אטלס");
 }
 
-// ===== צלילים =====
+// ================== צלילים ==================
 var actx = null, muted = false;
-function tone(f, d, type, when, vol) {
+function tone(f, d, type, when, vol, f2) {
   if (muted) return;
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
     var t = actx.currentTime + (when || 0), o = actx.createOscillator(), g = actx.createGain();
     o.type = type || "sine"; o.frequency.setValueAtTime(f, t);
-    g.gain.setValueAtTime(vol || 0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(vol || 0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
     o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + d + 0.02);
   } catch (e) {}
 }
 var sfx = {
-  click: function () { tone(520, 0.08, "triangle"); },
-  beep: function () { tone(880, 0.07, "square", 0, 0.06); tone(660, 0.09, "square", 0.09, 0.06); },
-  walk: function (n) { for (var i = 0; i < n; i++) tone(i % 2 ? 300 : 360, 0.05, "square", i * 0.18, 0.04); },
-  bad: function () { tone(260, 0.18, "sawtooth", 0, 0.08); tone(180, 0.3, "sawtooth", 0.15, 0.08); },
-  ok: function () { [523, 659, 784].forEach(function (f, i) { tone(f, 0.18, "triangle", i * 0.1); }); },
-  up: function () { [392, 523, 659, 784, 1046].forEach(function (f, i) { tone(f, 0.16, "square", i * 0.09, 0.07); }); },
-  win: function () { [523, 659, 784, 1046, 784, 1046].forEach(function (f, i) { tone(f, 0.22, "triangle", i * 0.13); }); }
+  click: function () { tone(600, 0.06, "triangle", 0, 0.1); },
+  pick: function () { tone(520, 0.08, "sine", 0, 0.14, 900); },
+  full: function () { tone(220, 0.12, "square", 0, 0.05); },
+  drop: function (c) { var b = 523 * Math.pow(1.12, Math.min(c, 8)); tone(b, 0.1, "triangle", 0, 0.14); tone(b * 1.5, 0.14, "triangle", 0.07, 0.12); },
+  bonus: function () { [784, 988, 1175, 1568].forEach(function (f, i) { tone(f, 0.12, "triangle", i * 0.07, 0.12); }); },
+  bark: function () { tone(420, 0.07, "sawtooth", 0, 0.07, 260); tone(460, 0.08, "sawtooth", 0.12, 0.07, 280); },
+  low: function () { tone(330, 0.12, "square", 0, 0.05); tone(260, 0.14, "square", 0.14, 0.05); },
+  charge: function () { tone(880, 0.05, "sine", 0, 0.05, 1320); },
+  win: function () { [523, 659, 784, 1046, 784, 1046, 1318].forEach(function (f, i) { tone(f, 0.2, "triangle", i * 0.12, 0.13); }); },
+  lose: function () { [392, 330, 262, 196].forEach(function (f, i) { tone(f, 0.25, "triangle", i * 0.16, 0.12); }); },
+  slip: function () { tone(700, 0.25, "sine", 0, 0.08, 300); }
 };
 $("#mute").onclick = function () { muted = !muted; this.textContent = muted ? "🔇" : "🔊"; };
 
-// ===== דרגות =====
-var LV_AT = [0, 2, 5, 8, 11]; // כמה משימות צריך לכל דרגה
-var LV_NAME = ["{מתחיל|מתחילה}", "{לומד|לומדת}", "{עוזר|עוזרת} {טוב|טובה}", "{מומחה|מומחית} לסדר", "{רובוט|רובוטית}-על"];
-var LV_UP = [
-  "",
-  "💡 הנורה באנטנה נדלקה! %N כבר פחות {מבולבל|מבולבלת}.",
-  "🧠 %N {למד|למדה} לשאול שאלה כשמשהו לא ברור, ו{נוסע|נוסעת} מהר יותר.",
-  "⚡ חגורת זהב! %N {זריז|זריזה} ו{חכם|חכמה} מאוד עכשיו.",
-  "👑 כתר של {רובוט|רובוטית}-על! %N יודע{|ת} לעשות הכל."
+// ================== ציור: עזרים ==================
+function rr(c, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function lg(c, x1, y1, x2, y2, stops) { var g = c.createLinearGradient(x1, y1, x2, y2); stops.forEach(function (s, i) { g.addColorStop(i / (stops.length - 1), s); }); return g; }
+function shade(hex, k) { // k>0 בהיר, k<0 כהה
+  var r, g, b;
+  if (hex[0] === "#") { var n = parseInt(hex.slice(1), 16); r = n >> 16; g = (n >> 8) & 255; b = n & 255; }
+  else { var m = hex.match(/\d+(\.\d+)?/g); r = +m[0]; g = +m[1]; b = +m[2]; }
+  if (k > 0) { r += (255 - r) * k; g += (255 - g) * k; b += (255 - b) * k; } else { r *= 1 + k; g *= 1 + k; b *= 1 + k; }
+  return "rgb(" + (r | 0) + "," + (g | 0) + "," + (b | 0) + ")";
+}
+// איבר בצורת קפסולה עם הצללה תלת־ממדית
+function limb(c, x1, y1, x2, y2, w, col) {
+  var dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+  c.lineCap = "round"; c.lineWidth = w;
+  c.strokeStyle = lg(c, mx - nx * w / 2, my - ny * w / 2, mx + nx * w / 2, my + ny * w / 2, [shade(col, 0.55), col, shade(col, -0.35)]);
+  c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+}
+function ball(c, x, y, r, col) {
+  var g = c.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r);
+  g.addColorStop(0, shade(col, 0.5)); g.addColorStop(0.6, col); g.addColorStop(1, shade(col, -0.45));
+  c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+}
+function softShadow(c, x, y, rx, ry, a) {
+  var g = c.createRadialGradient(x, y, 0, x, y, rx);
+  g.addColorStop(0, "rgba(10,12,30," + (a || 0.35) + ")"); g.addColorStop(1, "rgba(10,12,30,0)");
+  c.save(); c.translate(x, y); c.scale(1, ry / rx); c.translate(-x, -y); c.fillStyle = g; c.beginPath(); c.arc(x, y, rx, 0, 7); c.fill(); c.restore();
+}
+
+// ================== הרובוט ההומנואיד ==================
+var SKINS = [
+  { name: "לבן", need: 0, shell: "#eef1f5", dark: "#23272f" },
+  { name: "גרפיט", need: 3, shell: "#7c8792", dark: "#14171b" },
+  { name: "זהב", need: 7, shell: "#e9bd4c", dark: "#2a2116" },
+  { name: "קרח", need: 11, shell: "#9fd6ff", dark: "#0f1d33" }
 ];
-var SPEED = [1.7, 1.35, 1.05, 0.8, 0.6];
-function doneCount(noBoss) { var n = 0; for (var k in S.done) if (S.done[k] && (!noBoss || k !== "house")) n++; return n; }
-function level() { var d = doneCount(), l = 1; for (var i = 0; i < LV_AT.length; i++) if (d >= LV_AT[i]) l = i + 1; return l; }
+function accentOf(g) { return g === "f" ? "#ff5fa2" : "#36a3ff"; }
 
-// ===== ציור הרובוט =====
-function robotSVG(g, lv, face) {
-  var c = g === "f" ? "#ff7ac0" : "#3d8bff", c2 = g === "f" ? "#c86bff" : "#2563d9";
-  var s = '<g stroke="#1d1b4b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">';
-  // גלגלים
-  s += '<circle cx="-17" cy="-8" r="8" fill="#555"/><circle cx="17" cy="-8" r="8" fill="#555"/><circle cx="-17" cy="-8" r="2.5" fill="#ccc"/><circle cx="17" cy="-8" r="2.5" fill="#ccc"/>';
-  // ידיים
-  s += '<path d="M-24 -52 L-38 -34" stroke-width="6"/><path d="M24 -52 L38 -34" stroke-width="6"/><circle cx="-39" cy="-32" r="5" fill="' + c2 + '"/><circle cx="39" cy="-32" r="5" fill="' + c2 + '"/>';
-  // גוף
-  if (g === "f") s += '<path d="M-20 -64 H20 L28 -14 H-28 Z" fill="' + c + '"/>';
-  else s += '<rect x="-26" y="-64" width="52" height="50" rx="8" fill="' + c + '"/>';
-  s += '<rect x="-13" y="-56" width="26" height="20" rx="4" fill="#bff3ff"/>';
-  if (lv >= 3) s += '<path d="M0 -40 C-9 -46 -8 -53 -3 -53 C-1 -53 0 -51 0 -50 C0 -51 1 -53 3 -53 C8 -53 9 -46 0 -40Z" fill="#ff4d6d" stroke-width="1.5"/>';
-  else s += '<text x="0" y="-40" font-size="15" text-anchor="middle" fill="#1d1b4b" stroke="none" font-weight="700">' + (lv === 1 ? "?" : "…") + '</text>';
-  if (lv >= 4) s += '<rect x="' + (g === "f" ? -26 : -26) + '" y="-24" width="52" height="6" fill="#ffd23f" stroke-width="2"/>';
-  // צוואר וראש
-  s += '<rect x="-5" y="-71" width="10" height="8" fill="#9aa3b5"/>';
-  s += '<path d="M0 -106 V-118" />';
-  s += '<circle cx="0" cy="-121" r="5" fill="' + (lv >= 2 ? "#ffd23f" : "#a9a9a9") + '"/>';
-  if (lv >= 2) s += '<circle cx="0" cy="-121" r="9" fill="#ffd23f" opacity=".35" stroke="none"/>';
-  if (g === "f") s += '<rect x="-25" y="-106" width="50" height="37" rx="17" fill="' + c + '"/>';
-  else s += '<rect x="-25" y="-106" width="50" height="37" rx="7" fill="' + c + '"/>';
-  // עיניים
-  var eyeY = -91;
-  if (g === "f") {
-    s += '<circle cx="-10" cy="' + eyeY + '" r="7" fill="#fff"/><circle cx="10" cy="' + eyeY + '" r="7" fill="#fff"/>';
-    s += '<path d="M-16 -99 l-3 -3 M-12 -100 l-1 -4 M16 -99 l3 -3 M12 -100 l1 -4" stroke-width="2"/>';
-  } else {
-    s += '<rect x="-17" y="-98" width="13" height="13" rx="2" fill="#fff"/><rect x="4" y="-98" width="13" height="13" rx="2" fill="#fff"/>';
-  }
-  if (lv === 1) s += '<circle cx="-11" cy="' + (eyeY + 1) + '" r="3" fill="#1d1b4b" stroke="none"/><circle cx="12" cy="' + (eyeY - 1) + '" r="2" fill="#1d1b4b" stroke="none"/>';
-  else s += '<circle cx="-10" cy="' + (eyeY + 1) + '" r="3" fill="#1d1b4b" stroke="none"/><circle cx="10" cy="' + (eyeY + 1) + '" r="3" fill="#1d1b4b" stroke="none"/>';
-  // פה
-  if (lv === 1) s += '<path d="M-9 -78 l4.5 -3 4.5 3 4.5 -3 4.5 3" fill="none" stroke-width="2.5"/>';
-  else if (lv === 2) s += '<path d="M-8 -79 H8" fill="none" stroke-width="3"/>';
-  else s += '<path d="M-10 -80 Q0 -71 10 -80" fill="none" stroke-width="3"/><circle cx="-18" cy="-80" r="3" fill="#ff9ab8" stroke="none"/><circle cx="18" cy="-80" r="3" fill="#ff9ab8" stroke="none"/>';
-  // פרטים
-  if (g === "f") s += '<path d="M14 -106 l-8 -9 v12 z M14 -106 l8 -9 v12 z" fill="#ffd23f" stroke-width="2"/><circle cx="14" cy="-106" r="3" fill="#ff4d6d" stroke-width="2"/>';
-  if (lv === 1) s += '<g transform="rotate(-25 -16 -103)"><rect x="-24" y="-107" width="16" height="7" rx="3" fill="#ffd9a0" stroke-width="2"/></g>';
-  if (lv >= 5) s += '<path d="M-17 -106 l-3 -13 9 7 4 -11 4 11 9 -7 -3 13z" fill="#ffd23f" stroke-width="2.5"/>';
-  s += "</g>";
-  if (lv >= 4 && !face) s += '<g fill="#ffd23f" stroke="#1d1b4b" stroke-width="1.5"><path d="M-44 -84l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M42 -100l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></g>';
-  return s;
-}
+// dir: 0 למטה, 1 למעלה, 2 שמאלה, 3 ימינה. ph = שלב הליכה, mv = 0..1 כמה הולך
+function drawRobot(c, x, y, s, dir, ph, mv, skinI, g, t) {
+  var sk = SKINS[skinI] || SKINS[0], sh = sk.shell, dk = sk.dark, ac = accentOf(g), f = g === "f";
+  c.save(); c.translate(x, y); c.scale(s, s);
+  softShadow(c, 0, 0, 22, 7, 0.4);
+  var sw = Math.sin(ph) * mv, bob = Math.abs(Math.cos(ph)) * mv * 2.2;
+  c.translate(0, -bob);
+  if (dir === 2 || dir === 3) { if (dir === 2) c.scale(-1, 1); sideView(); } else frontBack(dir === 1);
+  c.restore();
 
-// ===== הבית =====
-var ROOMS = {
-  living: { name: "סלון", x: 235, y: 270 },
-  kitchen: { name: "מטבח", x: 580, y: 270 },
-  bath: { name: "אמבטיה", x: 220, y: 452 },
-  kids: { name: "חדר ילדים", x: 560, y: 452 }
-};
-var HOME = { x: 300, y: 270 };
-
-// ===== בנק המשימות =====
-// k: 0 = הסבר מבולבל, 1 = הסבר חסר, 2 = ההסבר הכי טוב
-var TASKS = [
-  { id: "dishes", room: "kitchen", x: 520, icon: "🍽️", title: "לשטוף את הכלים",
-    mess: [["🍽️", 470, 214], ["🥣", 510, 214]],
-    opts: [
-      { k: 0, t: "{שטוף|שטפי} משהו.", e: "🐱", fail: "שטפתי משהו... את החתול! 🐱 הוא לא כל כך שמח." },
-      { k: 1, t: "{שטוף|שטפי} את הכלים.", e: "🫧", fail: "שטפתי את הכלים רק במים, בלי סבון. הם עדיין דביקים! 🍯" },
-      { k: 2, t: "{שטוף|שטפי} את הצלחות והקערות בכיור עם סבון, ו{שים|שימי} אותן לייבוש." }
-    ], why: "אמרת מה לשטוף, איפה, עם מה, ומה לעשות אחר כך." },
-  { id: "table", room: "kitchen", x: 640, icon: "🍕", title: "לנקות את השולחן אחרי האוכל",
-    mess: [["🍕", 618, 222], ["🥤", 660, 222]],
-    opts: [
-      { k: 0, t: "{נקה|נקי}.", e: "🌬️", fail: "ניקיתי... את האוויר! 🌬️ הוא עכשיו מאוד נקי." },
-      { k: 1, t: "{סדר|סדרי} את השולחן.", e: "🙃", fail: "סידרתי את השולחן... הפכתי אותו הפוך! 🙃 ככה יותר מסודר, לא?" },
-      { k: 2, t: "{הורד|הורידי} את הצלחות מהשולחן ו{נגב|נגבי} אותו עם מטלית רטובה." }
-    ], why: "אמרת מה להוריד, ממה, ואיך לנגב." },
-  { id: "fridge", room: "kitchen", x: 690, icon: "🛍️", title: "להכניס את הקניות למקרר",
-    mess: [["🛍️", 682, 262], ["🥛", 655, 262]],
-    opts: [
-      { k: 0, t: "{קח|קחי} את השקיות.", e: "🚶", fail: "לקחתי את השקיות... ויצאתי איתן לטיול. 🚶 לאן להביא אותן?" },
-      { k: 1, t: "{שים|שימי} את הדברים במקרר.", e: "👟", fail: "שמתי במקרר את הדברים... גם את הנעליים! 👟 ברררר." },
-      { k: 2, t: "{הוצא|הוציאי} את החלב, הגבינה והירקות מהשקיות ו{שים|שימי} אותם במקרר." }
-    ], why: "אמרת בדיוק אילו דברים להוציא, מאיפה, ולאן לשים." },
-  { id: "vacuum", room: "living", x: 150, icon: "🍿", title: "לשאוב את הפירורים בסלון",
-    mess: [["🍿", 110, 276], ["🍿", 250, 276]],
-    opts: [
-      { k: 0, t: "{תעשה|תעשי} רעש עם השואב.", e: "🔊", fail: "הדלקתי את השואב ועמדתי במקום. ווווווו! 🔊 עשיתי רעש, כמו שביקשת." },
-      { k: 1, t: "{שאב|שאבי} אבק.", e: "🪫", fail: "שאבתי אבק בנקודה אחת קטנה, עד שנגמרה לי הסוללה. 🪫" },
-      { k: 2, t: "{שאב|שאבי} את כל הפירורים מהשטיח בסלון, גם מתחת לספה." }
-    ], why: "אמרת מה לשאוב, איפה, ולא לשכוח מתחת לספה." },
-  { id: "laundry", room: "living", x: 130, icon: "👕", title: "לקפל את הכביסה",
-    mess: [["👕", 92, 236], ["👖", 168, 236]],
-    opts: [
-      { k: 0, t: "{תעשה|תעשי} משהו עם הבגדים.", e: "😎", fail: "לבשתי את כל הבגדים בבת אחת! 😎 איך אני {נראה|נראית}?" },
-      { k: 1, t: "{קפל|קפלי} את הכביסה.", e: "🧺", fail: "קיפלתי את כל הכביסה לכדור אחד ענק! 🧺 עכשיו היא קטנה." },
-      { k: 2, t: "{קפל|קפלי} כל בגד לריבוע ו{שים|שימי} אותם בערימה מסודרת על הספה." }
-    ], why: "אמרת איך לקפל כל בגד, ואיפה לשים." },
-  { id: "plants", room: "living", x: 345, icon: "🌱", title: "להשקות את העציץ",
-    mess: [["🥀", 383, 246, "🪴"]],
-    opts: [
-      { k: 0, t: "{תן|תני} לצמח לשתות.", e: "🧃", fail: "נתתי לצמח מיץ תפוזים עם קשית! 🧃 הוא לא שותה..." },
-      { k: 1, t: "{השקה|השקי} את העציץ.", e: "🌊", fail: "השקיתי את העציץ... עם כל המים בבית. יש בריכה בסלון! 🌊" },
-      { k: 2, t: "{מלא|מלאי} כוס אחת של מים ו{שפוך|שפכי} אותה לאט לתוך העציץ בסלון." }
-    ], why: "אמרת כמה מים, איך לשפוך, ולאיזה עציץ." },
-  { id: "toys", room: "kids", x: 560, icon: "🧸", title: "לאסוף את הצעצועים",
-    mess: [["🧸", 548, 458], ["🚗", 580, 458], ["🧩", 612, 458]],
-    opts: [
-      { k: 0, t: "{סדר|סדרי} את החדר.", e: "🛏️", fail: "סידרתי את החדר... שמתי הכל בשורה אחת ארוכה, גם את המיטה! 🛏️" },
-      { k: 1, t: "{הרם|הרימי} את הצעצועים.", e: "🙆", fail: "הרמתי את הצעצועים... ואני עדיין {מחזיק|מחזיקה} אותם באוויר. מה עכשיו? 🙆" },
-      { k: 2, t: "{אסוף|אספי} את כל הצעצועים מהרצפה ו{שים|שימי} אותם בתוך ארגז הצעצועים." }
-    ], why: "אמרת מאיפה לאסוף ולאן בדיוק לשים." },
-  { id: "bed", room: "kids", x: 650, icon: "🛏️", title: "לסדר את המיטה",
-    off: ["bedMessy"], on: ["bedNeat"],
-    opts: [
-      { k: 0, t: "{תעשה|תעשי} את המיטה.", e: "📦", fail: "עשיתי מיטה! בניתי מיטה חדשה מקרטונים. 📦 רצית אחרת?" },
-      { k: 1, t: "{סדר|סדרי} את השמיכה.", e: "🦢", fail: "קיפלתי את השמיכה לצורה של ברבור! 🦢 יפה, אבל הכרית עדיין על הרצפה." },
-      { k: 2, t: "{פרוש|פרשי} את השמיכה ישר על המיטה, ו{שים|שימי} את הכרית למעלה ליד הקיר." }
-    ], why: "אמרת מה לעשות עם השמיכה וגם עם הכרית, ואיפה בדיוק." },
-  { id: "books", room: "kids", x: 500, icon: "📚", title: "להחזיר ספרים למדף",
-    mess: [["📚", 478, 458], ["📕", 512, 458]], on: ["shelfBooks"],
-    opts: [
-      { k: 0, t: "{תסתדר|תסתדרי} עם הספרים.", e: "📖", fail: "ישבתי לקרוא את כל הספרים. 📖 עוד 47 ספרים ואני {מסיים|מסיימת}!" },
-      { k: 1, t: "{שים|שימי} את הספרים במדף.", e: "🙃", fail: "שמתי את הספרים במדף... כולם עומדים על הראש! 🙃" },
-      { k: 2, t: "{העמד|העמידי} את הספרים על המדף בשורה ישרה, מהגבוה לנמוך." }
-    ], why: "אמרת איפה, איך לעמוד ובאיזה סדר." },
-  { id: "towels", room: "bath", x: 270, icon: "🛁", title: "לתלות את המגבת",
-    off: ["towelFloor"], on: ["towelHook"],
-    opts: [
-      { k: 0, t: "{תטפל|תטפלי} במגבת.", e: "🎵", fail: "ליטפתי את המגבת ושרתי לה שיר ערש. 🎵 היא ישנה עכשיו." },
-      { k: 1, t: "{תלה|תלי} את המגבת.", e: "💡", fail: "תליתי את המגבת... על המנורה! 💡 עכשיו כל האור כחול." },
-      { k: 2, t: "{הרם|הרימי} את המגבת מהרצפה ו{תלה|תלי} אותה על הוו ליד המקלחת." }
-    ], why: "אמרת מאיפה להרים ועל איזה וו לתלות." },
-  { id: "sink", room: "bath", x: 335, icon: "🧽", title: "לנקות את הכיור",
-    off: ["sinkDirt"],
-    opts: [
-      { k: 0, t: "{תעשה|תעשי} שהכיור יהיה יפה.", e: "🌸", fail: "ציירתי על הכיור פרחים בטוש! 🌸 הוא יפה עכשיו, לא?" },
-      { k: 1, t: "{נקה|נקי} את הכיור.", e: "😬", fail: "ניקיתי את הכיור עם הגלגלים המלוכלכים שלי. 😬 אופס, עכשיו יש יותר בוץ." },
-      { k: 2, t: "{שפשף|שפשפי} את הכיור בספוג עם סבון, ואחר כך {שטוף|שטפי} אותו במים." }
-    ], why: "אמרת עם מה לשפשף, ומה לעשות אחרי." },
-  { id: "clothes", room: "bath", x: 170, icon: "🧦", title: "לאסוף בגדים מלוכלכים",
-    mess: [["🧦", 120, 458], ["👕", 165, 458]],
-    opts: [
-      { k: 0, t: "{תוריד|תורידי} את הבגדים.", e: "🚪", fail: "הורדתי את הבגדים... לקומה למטה, אצל השכנים! 🚪" },
-      { k: 1, t: "{שים|שימי} בגדים בסל.", e: "😅", fail: "שמתי בסל את כל הבגדים מהארון, גם את הנקיים! 😅" },
-      { k: 2, t: "{אסוף|אספי} את הבגדים המלוכלכים מרצפת האמבטיה ו{שים|שימי} אותם בסל הכביסה." }
-    ], why: "אמרת אילו בגדים, מאיפה, ולאיזה סל." },
-  { id: "house", room: "all", boss: true, icon: "🏠", title: "משימת־על: לנקות את כל הבית",
-    mess: [["🕸️", 46, 124], ["🕸️", 420, 124], ["🕸️", 48, 304], ["🕸️", 420, 304]],
-    opts: [
-      { k: 0, t: "{קח|קחי} מטאטא ו{תנקה|תנקי}.", e: "🧹", fail: "לקחתי מטאטא וניקיתי... את המטאטא! 🧹 הוא מבריק." },
-      { k: 1, t: "{נקה|נקי} את הבית.", e: "🏠", fail: "ניקיתי את הבית... מבחוץ! 🏠 הגג מבריק עכשיו." },
-      { k: 2, t: "{השתמש|השתמשי} במטאטא כדי לעבור על המטבח, הסלון, חדר הילדים והאמבטיה, ו{נקה|נקי} הכל חוץ מהחלונות." }
-    ], why: "אמרת עם מה, את כל החדרים אחד אחד, ומה לא לנקות." }
-];
-var BOSS_AT = 8;
-function task(id) { for (var i = 0; i < TASKS.length; i++) if (TASKS[i].id === id) return TASKS[i]; }
-
-function houseSVG() {
-  var s = '<svg viewBox="0 0 800 480" role="img" aria-label="הבית של הרובוט"><g stroke="#1d1b4b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">';
-  s += '<rect x="600" y="26" width="40" height="60" fill="#c0574a"/>';
-  s += '<path d="M8 104 L400 14 L792 104 Z" fill="#ff7a59"/>';
-  s += '<circle cx="400" cy="70" r="18" fill="#fff6b0"/><path d="M400 52v36M382 70h36" stroke-width="3"/>';
-  // חדרים
-  s += '<rect x="30" y="100" width="370" height="180" fill="#d9f7e3"/><rect x="400" y="100" width="370" height="180" fill="#fff1c2"/>';
-  s += '<rect x="30" y="280" width="370" height="182" fill="#d6f0ff"/><rect x="400" y="280" width="370" height="182" fill="#ffe0ef"/>';
-  s += '<g fill="#d8a56f"><rect x="30" y="264" width="740" height="16"/><rect x="30" y="446" width="740" height="16"/></g>';
-  s += '<g font-size="15" fill="#1d1b4b" stroke="none" font-weight="700" font-family="Rubik,Arial" text-anchor="start"><text x="388" y="120">🛋️ סלון</text><text x="758" y="120">🍳 מטבח</text><text x="388" y="300">🛁 אמבטיה</text><text x="758" y="300">🧸 חדר ילדים</text></g>';
-  // סלון
-  s += '<rect x="60" y="128" width="60" height="50" fill="#bfeaff"/><path d="M90 128v50M60 153h60" stroke-width="3"/>';
-  s += '<rect x="50" y="212" width="160" height="32" rx="10" fill="#7a5cff"/><rect x="58" y="236" width="144" height="28" rx="6" fill="#9b80ff"/><rect x="42" y="226" width="20" height="38" rx="7" fill="#7a5cff"/><rect x="198" y="226" width="20" height="38" rx="7" fill="#7a5cff"/>';
-  s += '<rect x="262" y="244" width="70" height="20" fill="#b8733f"/><rect x="258" y="168" width="78" height="54" rx="5" fill="#1d1b4b"/><rect x="265" y="175" width="64" height="40" rx="3" fill="#3a3a8a"/><path d="M297 222v22" />';
-  s += '<path d="M372 248h22l-4 16h-14z" fill="#e07a3f"/>';
-  // מטבח
-  s += '<rect x="470" y="124" width="60" height="50" fill="#bfeaff"/><path d="M500 124v50M470 149h60" stroke-width="3"/>';
-  s += '<rect x="420" y="218" width="140" height="46" fill="#fff"/><rect x="420" y="212" width="140" height="8" fill="#9aa3b5"/><path d="M490 212v-16h12" fill="none"/><path d="M440 232h20M520 232h20" stroke-width="3"/>';
-  s += '<rect x="590" y="226" width="96" height="8" fill="#b8733f"/><path d="M600 234v30M676 234v30" stroke-width="5"/>';
-  s += '<rect x="700" y="138" width="56" height="126" rx="6" fill="#e8f4ff"/><path d="M700 184h56M710 150v24M710 196v30" stroke-width="3"/>';
-  // אמבטיה
-  s += '<path d="M44 396h156v22a28 28 0 0 1-28 28H72a28 28 0 0 1-28-28z" fill="#fff"/><path d="M56 396v-60h18" fill="none"/><circle cx="80" cy="340" r="8" fill="#9aa3b5"/>';
-  s += '<circle cx="250" cy="332" r="5" fill="#9aa3b5"/>';
-  s += '<rect x="312" y="316" width="50" height="44" rx="8" fill="#bfeaff"/>';
-  s += '<path d="M300 380h72l-6 16h-60z" fill="#fff"/><rect x="326" y="396" width="20" height="50" fill="#fff"/><path d="M336 380v-10h8" fill="none" stroke-width="3"/>';
-  s += '<g id="sinkDirt" fill="#8a5a2b" stroke="none"><circle cx="318" cy="386" r="5"/><circle cx="340" cy="390" r="4"/><circle cx="356" cy="385" r="6"/><circle cx="330" cy="410" r="4"/></g>';
-  s += '<path d="M212 412h50l-5 34h-40z" fill="#f5d08a"/><path d="M216 424h42M218 436h38" stroke-width="2"/>';
-  s += '<path id="towelFloor" d="M268 446c4-12 20-14 28-8s16 2 18 8z" fill="#ff7ac0"/>';
-  s += '<g id="towelHook" class="hidden"><rect x="236" y="334" width="28" height="46" rx="4" fill="#ff7ac0"/><path d="M236 370h28" stroke-width="2"/></g>';
-  // חדר ילדים
-  s += '<rect x="660" y="312" width="58" height="44" fill="#bfeaff"/><path d="M689 312v44M660 334h58" stroke-width="3"/>';
-  s += '<rect x="630" y="414" width="130" height="32" fill="#b8733f"/><rect x="750" y="384" width="12" height="62" fill="#b8733f"/><rect x="634" y="404" width="116" height="14" rx="5" fill="#fff"/>';
-  s += '<g id="bedMessy"><path d="M640 412c12-18 30-4 44-14s28 8 40 -2 20 10 24 16v12h-108z" fill="#2fd1a0"/><ellipse cx="610" cy="440" rx="16" ry="7" fill="#fff"/></g>';
-  s += '<g id="bedNeat" class="hidden"><rect x="664" y="406" width="84" height="16" rx="4" fill="#2fd1a0"/><ellipse cx="740" cy="402" rx="14" ry="7" fill="#fff"/></g>';
-  s += '<path d="M466 362h96M476 362v8M552 362v8" stroke-width="5"/>';
-  s += '<g id="shelfBooks" class="hidden" stroke-width="2.5"><rect x="472" y="330" width="10" height="32" fill="#ff4d5e"/><rect x="484" y="334" width="10" height="28" fill="#3d8bff"/><rect x="496" y="338" width="10" height="24" fill="#ffd23f"/><rect x="508" y="342" width="10" height="20" fill="#34c759"/></g>';
-  s += '<rect x="410" y="412" width="46" height="34" rx="4" fill="#ffd23f"/><path d="M410 424h46" stroke-width="3"/>';
-  s += "</g>";
-  // לכלוך
-  s += '<g font-size="26" text-anchor="middle">';
-  TASKS.forEach(function (t) {
-    (t.mess || []).forEach(function (m, i) {
-      s += '<text class="mess" data-t="' + t.id + '" x="' + m[1] + '" y="' + m[2] + '">' + m[0] + "</text>";
-      if (m[3]) s += '<text class="mess hidden" data-fix="' + t.id + '" x="' + m[1] + '" y="' + m[2] + '">' + m[3] + "</text>";
-    });
-  });
-  s += "</g>";
-  s += '<g id="robot"><g id="robotIn"></g></g><g id="fx"></g></svg>';
-  return s;
-}
-
-// ===== מסכים =====
-function show(id) { ["stepKid", "stepBot", "stepName", "play"].forEach(function (k) { $("#" + k).hidden = k !== id; }); window.scrollTo(0, 0); }
-var playing = false;
-
-document.querySelectorAll("[data-pg]").forEach(function (b) {
-  b.onclick = function () { sfx.click(); S.pg = b.dataset.pg; goBot(); };
-});
-function goBot() {
-  $("#botTitle").textContent = T("[בחר|בחרי] את הרובוט שלך");
-  $("#botLead").textContent = T("מי יעזור לך לסדר את הבית?");
-  $("#pickM").innerHTML = robotSVG("m", 3); $("#pickF").innerHTML = robotSVG("f", 3);
-  show("stepBot");
-}
-document.querySelectorAll("[data-rg]").forEach(function (b) {
-  b.onclick = function () {
-    sfx.beep(); S.rg = b.dataset.rg;
-    $("#nameTitle").textContent = T("איך קוראים {לרובוט|לרובוטית} שלך?");
-    $("#nameIn").value = S.rg === "f" ? "רובי" : "בוטי";
-    $("#nameBot").innerHTML = robotSVG(S.rg, 1);
-    show("stepName");
-  };
-});
-$("#goBtn").onclick = function () {
-  S.name = ($("#nameIn").value || "").trim().slice(0, 12) || (S.rg === "f" ? "רובי" : "בוטי");
-  S.done = {}; save(); sfx.beep(); startPlay(true);
-};
-$("#nameIn").onkeydown = function (e) { if (e.key === "Enter") $("#goBtn").click(); };
-
-var robotPos = { x: HOME.x, y: HOME.y };
-function drawRobot() {
-  var lv = level();
-  $("#robotIn").innerHTML = robotSVG(S.rg, lv);
-  $("#talkBot").innerHTML = robotSVG(S.rg, lv, true);
-}
-function placeRobot(x, y, dur) {
-  var r = $("#robot");
-  r.style.transitionDuration = (dur || 0) + "s";
-  r.style.transform = "translate(" + x + "px," + y + "px) scale(.85)";
-  robotPos = { x: x, y: y };
-}
-function moveRobot(x, y, cb) {
-  var d = SPEED[level() - 1], dist = Math.abs(x - robotPos.x) + Math.abs(y - robotPos.y);
-  if (dist < 5) { if (cb) setTimeout(cb, 150); return; }
-  var dur = d * Math.min(1.4, Math.max(0.5, dist / 300));
-  // קודם עולים/יורדים קומה דרך המדרגות באמצע, אחר כך הולכים
-  if (Math.abs(y - robotPos.y) > 5) {
-    sfx.walk(5);
-    placeRobot(400, robotPos.y, dur / 2);
-    setTimeout(function () {
-      placeRobot(400, y, dur / 2);
-      setTimeout(function () { placeRobot(x, y, dur / 2); setTimeout(cb, dur * 500 + 60); }, dur * 500 + 40);
-    }, dur * 500 + 40);
-  } else {
-    sfx.walk(4);
-    placeRobot(x, y, dur);
-    setTimeout(cb, dur * 1000 + 60);
-  }
-}
-function anim(cls) {
-  var el = $("#robotIn"); el.classList.remove("wob", "jump", "shake"); void el.getBBox(); el.classList.add(cls);
-  setTimeout(function () { el.classList.remove(cls); }, 800);
-}
-function popAt(emoji, x, y, size) {
-  var t = document.createElementNS("http://www.w3.org/2000/svg", "text");
-  t.setAttribute("x", x); t.setAttribute("y", y); t.setAttribute("font-size", size || 40); t.setAttribute("text-anchor", "middle");
-  t.setAttribute("class", "pop"); t.textContent = emoji;
-  $("#fx").appendChild(t); setTimeout(function () { t.remove(); }, 1700);
-}
-function say(html) { var s = $("#say"); s.innerHTML = html; s.classList.remove("pop2"); void s.offsetWidth; s.classList.add("pop2"); }
-
-function hello() {
-  var lv = level(), d = doneCount();
-  var lines = [
-    "ביפ... בופ... אני %N, {רובוט|רובוטית} {חדש|חדשה}. אני עוד לא {יודע|יודעת} כלום! [תן|תני] לי משימה ו[תסביר|תסבירי] לי טוב 🙏",
-    "ביפ! אני כבר {מבין|מבינה} קצת יותר. [בחר|בחרי] לי עוד משימה!",
-    "אני {משתפר|משתפרת}! עכשיו אם משהו לא ברור, אני גם יודע{|ת} לשאול. 🧠",
-    "אני כבר {מומחה|מומחית}! ⚡ עוד קצת ואני {רובוט|רובוטית}-על.",
-    "👑 אני {רובוט|רובוטית}-על! תודה שלימדת אותי, [אלוף|אלופה]!"
-  ];
-  if (d >= TASKS.length) return say(T("✨ הבית מבריק! %N {מוכן|מוכנה} למשחק חדש מתי [שתרצה|שתרצי]."));
-  say(T(lines[lv - 1]));
-}
-
-function startPlay(fresh) {
-  if (!$("#scene").firstChild) $("#scene").innerHTML = houseSVG();
-  $("#robot").onclick = function () { if (playing) return; sfx.beep(); anim("jump"); };
-  $("#sStars").hidden = false; $("#resetBtn").hidden = false;
-  // מסדרים את הבית לפי מה שכבר נעשה
-  TASKS.forEach(function (t) { applyDone(t, !!S.done[t.id], true); });
-  drawRobot(); placeRobot(HOME.x, HOME.y, 0);
-  show("play"); renderTasks(); hello();
-  if (fresh) setTimeout(function () { anim("wob"); }, 400);
-}
-function applyDone(t, done, instant) {
-  document.querySelectorAll('[data-t="' + t.id + '"]').forEach(function (el) {
-    if (done) { el.classList.add("gone"); if (instant) el.classList.add("hidden"); else setTimeout(function () { el.classList.add("hidden"); }, 600); }
-    else el.classList.remove("gone", "hidden");
-  });
-  document.querySelectorAll('[data-fix="' + t.id + '"]').forEach(function (el) { el.classList.toggle("hidden", !done); });
-  (t.off || []).forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.toggle("hidden", done); });
-  (t.on || []).forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.toggle("hidden", !done); });
-}
-
-function starsTxt(n) { var s = ""; for (var i = 0; i < 3; i++) s += i < n ? "⭐" : "☆"; return s; }
-function renderTasks() {
-  var box = $("#tasks"), d = doneCount(true), html = "";
-  TASKS.forEach(function (t) {
-    var st = S.done[t.id] || 0, locked = t.boss && d < BOSS_AT;
-    html += '<button class="task' + (st ? " done" : "") + (t.boss ? " boss" : "") + '" data-id="' + t.id + '"' + (locked ? " disabled" : "") + ">" +
-      '<div class="em">' + (locked ? "🔒" : t.icon) + "</div><b>" + t.title + "</b><small>" +
-      (t.boss ? (locked ? "נפתחת אחרי " + BOSS_AT + " משימות (עוד " + (BOSS_AT - d) + ")" : "כל הבית") : ROOMS[t.room].name) +
-      '</small><div class="st">' + (st ? starsTxt(st) : "") + "</div></button>";
-  });
-  box.innerHTML = html;
-  box.querySelectorAll(".task").forEach(function (b) { b.onclick = function () { if (!playing) openTask(task(b.dataset.id)); }; });
-  var tot = 0; for (var k in S.done) tot += S.done[k] || 0;
-  $("#sStars").textContent = "⭐ " + tot;
-  $("#bankLead").textContent = T("[בחר|בחרי] משימה {לרובוט|לרובוטית}. משימה שכבר נעשתה אפשר לעשות שוב כדי לקבל יותר כוכבים.");
-  var lv = level(), dc = doneCount();
-  $("#lvlName").textContent = T("🤖 %N: " + LV_NAME[lv - 1], true);
-  var from = LV_AT[lv - 1], to = lv < 5 ? LV_AT[lv] : TASKS.length;
-  $("#lvlBar").style.width = (lv >= 5 && dc >= TASKS.length ? 100 : Math.round((dc - from) / (to - from) * 100)) + "%";
-  $("#lvlNext").textContent = lv < 5 ? "עוד " + (to - dc) + " משימות לדרגה הבאה" : (dc >= TASKS.length ? "כל המשימות הושלמו! 🏆" : "דרגה הכי גבוהה!");
-}
-
-// ===== משימה =====
-var cur = null;
-function openTask(t) {
-  sfx.click();
-  cur = { t: t, tries: 0, tried: {}, order: shuffle(t.opts) };
-  renderModal();
-}
-function renderModal() {
-  var t = cur.t, html = '<button class="x" id="mx" aria-label="סגירה">✕</button>';
-  html += "<h3>" + t.icon + " " + t.title + "</h3>";
-  html += "<p>" + T("[בחר|בחרי] את ההסבר הכי ברור {לרובוט|לרובוטית} %N:") + "</p>";
-  cur.order.forEach(function (o, i) {
-    html += '<button class="opt" data-i="' + i + '"' + (cur.tried[i] ? " disabled" : "") + '><span class="n">' + (i + 1) + "</span>" + (cur.tried[i] ? "❌ " : "") + "״" + T(o.t) + "״</button>";
-  });
-  html += '<div class="tip">💡 הסבר טוב אומר בדיוק <b>מה</b> לעשות, <b>איפה</b>, <b>עם מה</b>, ומתי זה נגמר.</div>';
-  $("#box").innerHTML = html; $("#ov").classList.add("on");
-  $("#mx").onclick = closeModal;
-  document.querySelectorAll(".opt").forEach(function (b) { b.onclick = function () { choose(+b.dataset.i); }; });
-}
-function closeModal() { $("#ov").classList.remove("on"); }
-$("#ov").addEventListener("click", function (e) { if (e.target.id === "ov" && !playing) closeModal(); });
-
-function spotOf(t) { return t.boss ? HOME : { x: t.x, y: ROOMS[t.room].y }; }
-function choose(i) {
-  var o = cur.order[i], t = cur.t, lv = level();
-  cur.tries++; closeModal(); playing = true;
-  var sc = $("#scene").getBoundingClientRect(); if (sc.top < 0 || sc.bottom > window.innerHeight) $("#scene").scrollIntoView({ behavior: "smooth", block: "start" });
-  say("<b>״" + T(o.t) + "״</b><br>" + T("ביפ! {יוצא|יוצאת} לדרך..."));
-  if (o.k === 2) return success(t);
-  cur.tried[i] = true;
-  var sp = spotOf(t);
-  var go = t.boss ? function (cb) { moveRobot(ROOMS.living.x, ROOMS.living.y, cb); } : function (cb) { moveRobot(sp.x, sp.y, cb); };
-  go(function () {
-    sfx.bad();
-    var smart = o.k === 1 && lv >= 3;
-    if (smart) {
-      anim("wob"); popAt("❓", robotPos.x, robotPos.y - 110);
-      say(T("רגע! 🧠 אני כבר {חכם|חכמה} מספיק כדי לשאול: מה <b>בדיוק</b> לעשות? איפה? עם מה? ההסבר הזה חסר לי פרטים.") + retryBtn());
-    } else {
-      anim("shake"); popAt(o.e || "😵", robotPos.x, robotPos.y - 110);
-      say(T(o.fail) + "<br>" + T(lv <= 1 ? "ביפ בופ... [תסביר|תסבירי] לי יותר טוב? 😵" : "אוי. אני עוד {לומד|לומדת}. [נסה|נסי] להסביר לי יותר מדויק!") + retryBtn());
+  function head(back) {
+    // צוואר
+    limb(c, 0, -80, 0, -86, 6, dk);
+    // ראש
+    var hy = -96, hw = f ? 10.5 : 11.5, hh = 12.5;
+    var gh = c.createRadialGradient(-4, hy - 6, 1, 0, hy, 15);
+    gh.addColorStop(0, shade(sh, 0.6)); gh.addColorStop(0.55, sh); gh.addColorStop(1, shade(sh, -0.38));
+    c.fillStyle = gh; c.beginPath(); c.ellipse(0, hy, hw, hh, 0, 0, 7); c.fill();
+    if (f) { // רכס אלגנטי
+      c.fillStyle = lg(c, 0, hy - 14, 0, hy + 8, [shade(ac, 0.3), ac]);
+      c.beginPath(); c.moveTo(-2.5, hy - 12); c.quadraticCurveTo(0, hy - 16, 2.5, hy - 12); c.lineTo(1.6, hy + 2); c.lineTo(-1.6, hy + 2); c.closePath();
+      if (back) c.fill();
     }
-    playing = false;
-    var rb = $("#retry"); if (rb) rb.onclick = function () { sfx.click(); renderModal(); };
-  });
-}
-function retryBtn() { return '<br><button class="btn pink" id="retry">' + T("🔁 [הסבר|הסבירי] שוב") + "</button>"; }
+    if (!back) {
+      // מסך פנים שחור מבריק
+      c.fillStyle = lg(c, 0, hy - 8, 0, hy + 8, ["#3a4150", "#07090d", "#151922"]);
+      rr(c, -hw + 2, hy - 7, (hw - 2) * 2, f ? 11 : 12, 5.5); c.fill();
+      c.fillStyle = "rgba(255,255,255,.35)"; c.beginPath(); c.ellipse(-3.5, hy - 4.2, 4.5, 1.6, -0.25, 0, 7); c.fill();
+      // עיניים זוהרות
+      var blink = (Math.sin((t || 0) * 0.9) > 0.985) ? 0.3 : 1;
+      c.fillStyle = ac; c.shadowColor = ac; c.shadowBlur = 6;
+      rr(c, -6.5, hy - 1.5, 4.2, 2.6 * blink, 1.2); c.fill(); rr(c, 2.3, hy - 1.5, 4.2, 2.6 * blink, 1.2); c.fill();
+      c.shadowBlur = 0;
+      if (f) { c.strokeStyle = ac; c.lineWidth = 0.9; rr(c, -hw + 1.6, hy - 7.4, (hw - 1.6) * 2, 11.8, 6); c.stroke(); }
+    } else {
+      c.strokeStyle = shade(sh, -0.3); c.lineWidth = 0.8; c.beginPath(); c.moveTo(-8, hy + 3); c.quadraticCurveTo(0, hy + 7, 8, hy + 3); c.stroke();
+    }
+    // אוזניות/חיישנים
+    ball(c, -hw + 0.3, hy + 1, 2.4, dk); ball(c, hw - 0.3, hy + 1, 2.4, dk);
+  }
 
-function success(t) {
-  var lvBefore = level();
-  var route = t.boss ? [ROOMS.kitchen, ROOMS.living, ROOMS.bath, ROOMS.kids] : [spotOf(t)];
-  var step = 0;
-  function next() {
-    if (step >= route.length) return finish();
-    var p = route[step++];
-    moveRobot(p.x, p.y, function () {
-      popAt(t.boss ? "🧹" : "✨", p.x, p.y - 112, 34);
-      tone(700 + step * 80, 0.1, "triangle");
-      setTimeout(next, 250);
+  function torso(back, wscale) {
+    // אגן
+    c.fillStyle = lg(c, -12, -50, 12, -50, [shade(dk, 0.35), dk, shade(dk, -0.2)]);
+    rr(c, -10 * wscale, -53, 20 * wscale, 9, 4); c.fill();
+    c.fillStyle = lg(c, -13, -48, 13, -40, [shade(sh, 0.4), sh, shade(sh, -0.35)]);
+    c.beginPath(); c.moveTo(-13 * wscale, -48); c.lineTo(13 * wscale, -48); c.lineTo(9 * wscale, -38); c.lineTo(0, -36); c.lineTo(-9 * wscale, -38); c.closePath(); c.fill();
+    // מותניים
+    c.fillStyle = dk; rr(c, -7 * wscale, -58, 14 * wscale, 7, 3); c.fill();
+    // חזה
+    var wt = f ? 6.5 : 8.5;
+    c.fillStyle = lg(c, -17, -80, 17, -56, [shade(sh, 0.55), sh, shade(sh, -0.4)]);
+    c.beginPath();
+    c.moveTo(-16 * wscale, -80); c.quadraticCurveTo(0, -84, 16 * wscale, -80);
+    c.quadraticCurveTo(17 * wscale, -70, wt * wscale + 2, -57); c.lineTo(-wt * wscale - 2, -57);
+    c.quadraticCurveTo(-17 * wscale, -70, -16 * wscale, -80); c.closePath(); c.fill();
+    c.strokeStyle = "rgba(0,0,0,.18)"; c.lineWidth = 0.8; c.stroke();
+    if (!back) {
+      c.strokeStyle = shade(sh, -0.25); c.lineWidth = 0.8;
+      c.beginPath(); c.moveTo(0, -81); c.lineTo(0, -60); c.stroke();
+      c.beginPath(); c.moveTo(-12 * wscale, -72); c.quadraticCurveTo(-6, -68, -2, -70); c.moveTo(12 * wscale, -72); c.quadraticCurveTo(6, -68, 2, -70); c.stroke();
+      // פס אור
+      c.fillStyle = ac; c.shadowColor = ac; c.shadowBlur = 5; rr(c, -5, -66, 10, 2.2, 1); c.fill(); c.shadowBlur = 0;
+    } else {
+      c.fillStyle = dk; rr(c, -6, -78, 12, 14, 3); c.fill();
+      c.fillStyle = ac; c.shadowColor = ac; c.shadowBlur = 5; c.beginPath(); c.arc(0, -71, 2, 0, 7); c.fill(); c.shadowBlur = 0;
+    }
+  }
+
+  function frontBack(back) {
+    var ws = f ? 0.92 : 1;
+    var la = sw * 3.5, lb = -sw * 3.5;
+    // רגליים
+    [[-7, la], [7, lb]].forEach(function (L) {
+      var lift = Math.max(0, L[1]) ;
+      limb(c, L[0] * ws, -42, L[0] * ws, -27 - lift * 0.6, 10.5, sh);
+      ball(c, L[0] * ws, -26 - lift * 0.6, 4.4, dk);
+      limb(c, L[0] * ws, -24 - lift * 0.6, L[0] * ws, -6 - lift, 8.5, sh);
+      c.fillStyle = lg(c, 0, -6, 0, 0, [shade(dk, 0.3), dk]);
+      rr(c, L[0] * ws - 6, -6 - lift, 12, 6, 3); c.fill();
+    });
+    torso(back, ws);
+    // ידיים
+    [[-1, -sw], [1, sw]].forEach(function (A) {
+      var sx = A[0] * 19 * ws, sy = -77, ex = A[0] * 22 * ws, ey = -63 + A[1] * 2, hx = A[0] * 21.5 * ws, hy = -48 + A[1] * 4;
+      ball(c, sx, sy, 5.8, sh);
+      limb(c, sx, sy + 2, ex, ey, 7.5, sh); ball(c, ex, ey, 3.6, dk);
+      limb(c, ex, ey + 1, hx, hy, 6.5, sh);
+      ball(c, hx, hy + 3, 4, dk);
+    });
+    head(back);
+  }
+
+  function sideView() {
+    var a = sw * 0.5;
+    function leg(an, far) {
+      c.save(); c.translate(0, -44); c.rotate(an);
+      var col = far ? shade(sh, -0.25) : sh;
+      limb(c, 0, 0, 0, 17, 10.5, col); ball(c, 0, 18, 4.3, dk);
+      c.translate(0, 18); c.rotate(Math.max(0, -an) * 0.9);
+      limb(c, 0, 1, 0, 19, 8.5, col);
+      c.fillStyle = dk; rr(c, -4, 18, 13, 6, 3); c.fill();
+      c.restore();
+    }
+    function arm(an, far) {
+      c.save(); c.translate(1, -77); c.rotate(an);
+      var col = far ? shade(sh, -0.25) : sh;
+      ball(c, 0, 0, 5.5, col);
+      limb(c, 0, 2, 0, 14, 7.5, col); ball(c, 0, 15, 3.5, dk);
+      c.translate(0, 15); c.rotate(-Math.abs(an) * 0.6 - 0.15);
+      limb(c, 0, 1, 0, 13, 6.5, col); ball(c, 0, 16, 4, dk);
+      c.restore();
+    }
+    arm(-a, true); leg(-a, true);
+    // גוף בפרופיל
+    c.fillStyle = dk; rr(c, -5, -58, 10, 8, 3); c.fill();
+    c.fillStyle = lg(c, -9, -48, 9, -40, [shade(sh, 0.4), sh, shade(sh, -0.35)]); rr(c, -8, -50, 16, 12, 5); c.fill();
+    c.fillStyle = lg(c, -10, -80, 10, -56, [shade(sh, -0.2), sh, shade(sh, 0.5)]);
+    c.beginPath(); c.moveTo(-8, -82); c.quadraticCurveTo(6, -84, 10, -76); c.quadraticCurveTo(11, -66, 6, -57); c.lineTo(-6, -57); c.quadraticCurveTo(-11, -70, -8, -82); c.closePath(); c.fill();
+    c.fillStyle = ac; c.shadowColor = ac; c.shadowBlur = 5; rr(c, 7, -70, 2.2, 6, 1); c.fill(); c.shadowBlur = 0;
+    leg(a, false);
+    limb(c, 0, -80, 1, -86, 6, dk);
+    // ראש בפרופיל
+    var hy = -96;
+    var gh = c.createRadialGradient(-2, hy - 6, 1, 0, hy, 15);
+    gh.addColorStop(0, shade(sh, 0.6)); gh.addColorStop(0.55, sh); gh.addColorStop(1, shade(sh, -0.38));
+    c.fillStyle = gh; c.beginPath(); c.ellipse(0, hy, 10.5, 12.5, 0, 0, 7); c.fill();
+    c.fillStyle = lg(c, 0, hy - 8, 0, hy + 8, ["#3a4150", "#07090d"]);
+    rr(c, 3, hy - 7, 8.5, 12, 5); c.fill();
+    c.fillStyle = ac; c.shadowColor = ac; c.shadowBlur = 6; rr(c, 6.5, hy - 1.5, 4, 2.6, 1.2); c.fill(); c.shadowBlur = 0;
+    if (f) { c.fillStyle = ac; c.beginPath(); c.moveTo(-3, hy - 12); c.quadraticCurveTo(-9, hy - 10, -10, hy + 2); c.lineTo(-7, hy + 1); c.quadraticCurveTo(-6, hy - 8, -1, hy - 11); c.fill(); }
+    ball(c, -3, hy + 1, 2.4, dk);
+    arm(a, false);
+  }
+}
+
+// ================== ילד / ילדה ==================
+function drawKid(c, x, y, s, g, t, happy) {
+  c.save(); c.translate(x, y); c.scale(s, s);
+  softShadow(c, 0, 0, 20, 6, 0.35);
+  var br = Math.sin((t || 0) * 2) * 0.8, skin = "#f2c3a0", skinD = "#d99a74";
+  var hair = g === "f" ? "#5a3a22" : "#3b2a1c", shirt = g === "f" ? "#ff6fa8" : "#3d8bff", pants = g === "f" ? "#7b5cff" : "#2f3e66";
+  // רגליים ונעליים
+  limb(c, -5, -30, -5, -6, 7, skin); limb(c, 5, -30, 5, -6, 7, skin);
+  c.fillStyle = "#fff"; rr(c, -11, -7, 10, 7, 3); c.fill(); rr(c, 1, -7, 10, 7, 3); c.fill();
+  c.fillStyle = shirt; rr(c, -11, -3, 10, 3, 1.5); c.fill(); rr(c, 1, -3, 10, 3, 1.5); c.fill();
+  // מכנסיים / חצאית
+  c.fillStyle = lg(c, -12, 0, 12, 0, [shade(pants, 0.25), pants, shade(pants, -0.3)]);
+  if (g === "f") { c.beginPath(); c.moveTo(-10, -42); c.lineTo(10, -42); c.lineTo(15, -26); c.lineTo(-15, -26); c.closePath(); c.fill(); }
+  else { rr(c, -11, -42, 22, 12, 3); c.fill(); rr(c, -11, -34, 10, 9, 2); c.fill(); rr(c, 1, -34, 10, 9, 2); c.fill(); }
+  // חולצה
+  c.fillStyle = lg(c, -13, 0, 13, 0, [shade(shirt, 0.3), shirt, shade(shirt, -0.3)]);
+  rr(c, -12, -66 + br, 24, 27 - br, 7); c.fill();
+  c.fillStyle = "rgba(255,255,255,.85)"; c.font = "bold 10px Rubik,Arial"; c.textAlign = "center"; c.fillText(g === "f" ? "★" : "⚡", 0, -50 + br);
+  // ידיים
+  var wave = happy ? Math.sin((t || 0) * 12) * 0.5 : 0;
+  limb(c, -12, -61 + br, -16, -44, 6.5, shirt); limb(c, -16, -46, -17, -36, 5.5, skin);
+  if (happy) { limb(c, 12, -61 + br, 19, -72, 6.5, shirt); limb(c, 19, -72, 22 + wave * 6, -84, 5.5, skin); ball(c, 22 + wave * 6, -86, 3.2, skin); }
+  else { limb(c, 12, -61 + br, 16, -44, 6.5, shirt); limb(c, 16, -46, 17, -36, 5.5, skin); ball(c, 17, -34, 3.2, skin); }
+  ball(c, -17, -34, 3.2, skin);
+  // צוואר וראש
+  c.fillStyle = skinD; rr(c, -3.5, -70 + br, 7, 6, 2); c.fill();
+  var hy = -83 + br;
+  if (g === "f") { // שיער ארוך מאחור
+    c.fillStyle = lg(c, 0, hy - 10, 0, hy + 24, [shade(hair, 0.15), hair]);
+    c.beginPath(); c.moveTo(-13, hy - 6); c.quadraticCurveTo(-17, hy + 14, -14, hy + 24); c.lineTo(-7, hy + 22); c.quadraticCurveTo(-9, hy + 8, -9, hy); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(13, hy - 6); c.quadraticCurveTo(17, hy + 14, 14, hy + 24); c.lineTo(7, hy + 22); c.quadraticCurveTo(9, hy + 8, 9, hy); c.closePath(); c.fill();
+  }
+  var gh = c.createRadialGradient(-4, hy - 5, 2, 0, hy, 16);
+  gh.addColorStop(0, "#ffe0c8"); gh.addColorStop(0.7, skin); gh.addColorStop(1, skinD);
+  c.fillStyle = gh; c.beginPath(); c.ellipse(0, hy, 12.5, 13.5, 0, 0, 7); c.fill();
+  ball(c, -12.5, hy + 1, 2.8, skin); ball(c, 12.5, hy + 1, 2.8, skin);
+  // שיער מלמעלה
+  c.fillStyle = lg(c, 0, hy - 16, 0, hy, [shade(hair, 0.25), hair]);
+  c.beginPath();
+  if (g === "f") {
+    c.moveTo(-13.5, hy + 2); c.quadraticCurveTo(-15, hy - 16, 0, hy - 15.5); c.quadraticCurveTo(15, hy - 16, 13.5, hy + 2);
+    c.quadraticCurveTo(9, hy - 8, 1, hy - 9); c.quadraticCurveTo(-8, hy - 8, -13.5, hy + 2); c.fill();
+    ball(c, 11, hy - 11, 3.2, "#ff5fa2");
+  } else {
+    c.moveTo(-13, hy - 1); c.quadraticCurveTo(-14, hy - 16, 0, hy - 15.5); c.quadraticCurveTo(14, hy - 16, 13, hy - 1);
+    c.lineTo(9, hy - 7); c.lineTo(5, hy - 4); c.lineTo(1, hy - 8); c.lineTo(-4, hy - 5); c.lineTo(-8, hy - 8); c.closePath(); c.fill();
+  }
+  // פנים
+  var bl = Math.sin((t || 0) * 0.7 + 1) > 0.985 ? 0.2 : 1;
+  c.fillStyle = "#fff"; c.beginPath(); c.ellipse(-4.6, hy + 1, 3, 3.4 * bl, 0, 0, 7); c.ellipse(4.6, hy + 1, 3, 3.4 * bl, 0, 0, 7); c.fill();
+  c.fillStyle = "#3a2516"; c.beginPath(); c.arc(-4.3, hy + 1.4, 2 * bl, 0, 7); c.arc(4.9, hy + 1.4, 2 * bl, 0, 7); c.fill();
+  c.fillStyle = "#fff"; c.beginPath(); c.arc(-3.6, hy + 0.6, 0.7, 0, 7); c.arc(5.6, hy + 0.6, 0.7, 0, 7); c.fill();
+  c.strokeStyle = hair; c.lineWidth = 1.2; c.beginPath(); c.moveTo(-7, hy - 4); c.lineTo(-2.5, hy - 4.6); c.moveTo(7, hy - 4); c.lineTo(2.5, hy - 4.6); c.stroke();
+  c.fillStyle = "rgba(255,120,120,.35)"; c.beginPath(); c.ellipse(-8, hy + 5.5, 2.6, 1.6, 0, 0, 7); c.ellipse(8, hy + 5.5, 2.6, 1.6, 0, 0, 7); c.fill();
+  c.strokeStyle = "#a3533a"; c.lineWidth = 1.3; c.beginPath();
+  if (happy) { c.fillStyle = "#a3533a"; c.moveTo(-3.5, hy + 6.5); c.quadraticCurveTo(0, hy + 11, 3.5, hy + 6.5); c.closePath(); c.fill(); }
+  else { c.arc(0, hy + 5.5, 3.2, 0.3, Math.PI - 0.3); c.stroke(); }
+  c.restore();
+}
+
+// ================== כלב ==================
+function drawDog(c, x, y, s, faceL, ph, t) {
+  c.save(); c.translate(x, y); c.scale(faceL ? -s : s, s);
+  softShadow(c, 0, 0, 20, 6, 0.35);
+  var lg1 = Math.sin(ph) * 4, wag = Math.sin(t * 18) * 0.5;
+  var brn = "#b8742f", wht = "#fff4e6";
+  limb(c, -9, -10, -9 + lg1, -1, 4.5, brn); limb(c, 9, -10, 9 - lg1, -1, 4.5, brn);
+  c.save(); c.translate(-15, -17); c.rotate(-0.9 + wag); limb(c, 0, 0, 0, -10, 3.5, brn); c.restore();
+  var gb = c.createRadialGradient(-2, -20, 2, 0, -15, 17);
+  gb.addColorStop(0, shade(brn, 0.35)); gb.addColorStop(1, shade(brn, -0.2));
+  c.fillStyle = gb; c.beginPath(); c.ellipse(0, -15, 16, 8.5, 0, 0, 7); c.fill();
+  c.fillStyle = wht; c.beginPath(); c.ellipse(3, -11, 9, 4, 0, 0, 7); c.fill();
+  limb(c, -5, -10, -5 - lg1, -1, 4.5, shade(brn, 0.1)); limb(c, 6, -10, 6 + lg1, -1, 4.5, shade(brn, 0.1));
+  // ראש
+  var gh = c.createRadialGradient(13, -28, 1, 15, -25, 11);
+  gh.addColorStop(0, shade(brn, 0.4)); gh.addColorStop(1, brn);
+  c.fillStyle = gh; c.beginPath(); c.ellipse(15, -25, 9, 8, 0, 0, 7); c.fill();
+  c.fillStyle = wht; c.beginPath(); c.ellipse(21, -22, 6, 4.5, 0, 0, 7); c.fill();
+  c.fillStyle = "#2a1a10"; c.beginPath(); c.arc(26, -23.5, 2.2, 0, 7); c.fill();
+  c.beginPath(); c.arc(16.5, -27, 1.6, 0, 7); c.fill();
+  c.fillStyle = shade(brn, -0.35); c.beginPath(); c.ellipse(10, -24, 3.5, 7.5, 0.3, 0, 7); c.fill();
+  c.fillStyle = "#ff6b8a"; c.beginPath(); c.ellipse(23, -17.5, 2, 2.6, 0, 0, 7); c.fill();
+  c.restore();
+}
+
+// ================== העולם ==================
+var WW = 1600, WH = 1000, WTOP = -96;
+var ROOMS = [
+  { n: "kitchen", x: 30, y: 30, w: 600, h: 430, floor: "tile", wall: "#e9e2d0", name: "מטבח" },
+  { n: "living", x: 650, y: 30, w: 920, h: 430, floor: "wood", wall: "#d7e6df", name: "סלון" },
+  { n: "bath", x: 30, y: 480, w: 480, h: 490, floor: "tile2", wall: "#cfe6f2", name: "אמבטיה" },
+  { n: "kids", x: 530, y: 480, w: 520, h: 490, floor: "wood2", wall: "#f6dbe6", name: "חדר ילדים" },
+  { n: "bed", x: 1070, y: 480, w: 500, h: 490, floor: "wood3", wall: "#e6e0f3", name: "חדר שינה" }
+];
+var walls = [];
+function wall(x, y, w, h, ht) { walls.push({ type: "wall", x: x, y: y, w: w, d: h, h: ht, solid: true }); }
+wall(0, 0, WW, 30, 96);
+wall(0, 970, WW, 30, 14); wall(0, 0, 30, WH, 14); wall(WW - 30, 0, 30, WH, 14);
+[[30, 300], [420, 740], [860, 1100], [1230, 1570]].forEach(function (s) { wall(s[0], 460, s[1] - s[0], 20, 22); });
+wall(630, 30, 20, 150, 22); wall(630, 330, 20, 130, 22);
+wall(510, 480, 20, 220, 22); wall(510, 820, 20, 150, 22);
+wall(1050, 480, 20, 240, 22); wall(1050, 840, 20, 130, 22);
+
+var CATS = {
+  toys: { e: ["🧸", "🚗", "🧩", "⚽", "🦖", "🪀"], to: "toybox", name: "צעצועים" },
+  clothes: { e: ["🧦", "👕", "👖", "👗"], to: "basket", name: "בגדים" },
+  dishes: { e: ["🍽️", "🥣", "☕", "🍴"], to: "sink", name: "כלים" },
+  books: { e: ["📚", "📕", "📗", "📘"], to: "shelf", name: "ספרים" },
+  trash: { e: ["🍌", "🥤", "📰", "🧃"], to: "bin", name: "זבל" },
+  food: { e: ["🥛", "🧀", "🍎", "🥚"], to: "fridge", name: "אוכל" }
+};
+var DEST = { toybox: { cat: "toys", e: "🧸", name: "ארגז צעצועים" }, basket: { cat: "clothes", e: "🧺", name: "סל כביסה" }, sink: { cat: "dishes", e: "🚰", name: "כיור" }, shelf: { cat: "books", e: "📚", name: "מדף ספרים" }, bin: { cat: "trash", e: "🗑️", name: "פח" }, fridge: { cat: "food", e: "🧊", name: "מקרר" } };
+
+// רהיטים: x,y,w,d = שטח על הרצפה, h = גובה
+var FURN = [
+  { k: "counter", x: 40, y: 30, w: 400, d: 62, h: 46, dest: "sink" },
+  { k: "fridge", x: 470, y: 30, w: 92, d: 72, h: 120, dest: "fridge" },
+  { k: "bin", x: 572, y: 396, w: 44, d: 44, h: 46, dest: "bin" },
+  { k: "table", x: 170, y: 220, w: 240, d: 110, h: 38 },
+  { k: "shelf", x: 690, y: 30, w: 190, d: 46, h: 128, dest: "shelf" },
+  { k: "tv", x: 1170, y: 30, w: 260, d: 44, h: 36 },
+  { k: "plant", x: 1500, y: 40, w: 50, d: 44, h: 34 },
+  { k: "sofa", x: 1150, y: 330, w: 290, d: 86, h: 30 },
+  { k: "ctable", x: 1225, y: 200, w: 140, d: 66, h: 20 },
+  { k: "tub", x: 44, y: 486, w: 220, d: 110, h: 42 },
+  { k: "toilet", x: 420, y: 486, w: 70, d: 82, h: 40 },
+  { k: "vanity", x: 38, y: 720, w: 90, d: 140, h: 46 },
+  { k: "basket", x: 380, y: 880, w: 80, d: 70, h: 50, dest: "basket" },
+  { k: "kbed", x: 870, y: 490, w: 170, d: 150, h: 30 },
+  { k: "toybox", x: 560, y: 878, w: 130, d: 76, h: 46, dest: "toybox" },
+  { k: "desk", x: 560, y: 488, w: 160, d: 64, h: 42 },
+  { k: "bbed", x: 1250, y: 490, w: 250, d: 210, h: 32 },
+  { k: "wardrobe", x: 1080, y: 892, w: 130, d: 70, h: 110 },
+  { k: "nstand", x: 1505, y: 492, w: 50, d: 46, h: 30 }
+];
+FURN.forEach(function (f) { f.type = "furn"; f.solid = true; });
+var DOCK = { x: 905, y: 360, w: 90, d: 70 };
+var KID = { x: 1110, y: 262, r: 18 };
+var START = { x: 950, y: 330 };
+var SOLIDS = walls.concat(FURN);
+
+// ================== רצפה (שכבה סטטית) ==================
+var bg = document.createElement("canvas"), bgScale = 0;
+function seeded(n) { var x = Math.sin(n * 999.13) * 43758.5453; return x - Math.floor(x); }
+function paintFloor(c) {
+  c.fillStyle = "#1a1d33"; c.fillRect(0, WTOP, WW, WH - WTOP);
+  ROOMS.forEach(function (R, ri) {
+    c.save(); c.beginPath(); c.rect(R.x, R.y, R.w, R.h); c.clip();
+    if (R.floor === "tile" || R.floor === "tile2") {
+      var t = 44, a = R.floor === "tile" ? ["#f4efe4", "#e6ddcc"] : ["#e8f4fb", "#d3e7f3"];
+      for (var yy = R.y; yy < R.y + R.h; yy += t) for (var xx = R.x; xx < R.x + R.w; xx += t) {
+        c.fillStyle = (((xx - R.x) / t + (yy - R.y) / t) & 1) ? a[0] : a[1]; c.fillRect(xx, yy, t, t);
+        c.fillStyle = "rgba(255,255,255,.35)"; c.fillRect(xx + 2, yy + 2, t - 6, 3);
+      }
+      c.strokeStyle = "rgba(120,110,90,.25)"; c.lineWidth = 1.5;
+      for (yy = R.y; yy < R.y + R.h; yy += t) { c.beginPath(); c.moveTo(R.x, yy); c.lineTo(R.x + R.w, yy); c.stroke(); }
+      for (xx = R.x; xx < R.x + R.w; xx += t) { c.beginPath(); c.moveTo(xx, R.y); c.lineTo(xx, R.y + R.h); c.stroke(); }
+    } else {
+      var base = R.floor === "wood" ? "#c8925a" : R.floor === "wood2" ? "#dcb486" : "#a8774c", ph = 26;
+      for (var py = R.y, row = 0; py < R.y + R.h; py += ph, row++) {
+        var off = (row * 137) % 200;
+        for (var px = R.x - off; px < R.x + R.w; px += 200) {
+          var k = seeded(row * 31 + px + ri * 7) * 0.16 - 0.08;
+          c.fillStyle = shade(base, k); c.fillRect(px, py, 200, ph);
+          c.fillStyle = "rgba(255,255,255,.07)"; c.fillRect(px, py + 2, 200, 4);
+          c.strokeStyle = "rgba(60,30,10,.28)"; c.lineWidth = 1.2; c.strokeRect(px, py, 200, ph);
+          c.strokeStyle = "rgba(60,30,10,.08)"; c.beginPath(); c.moveTo(px + 20, py + ph * 0.6); c.bezierCurveTo(px + 70, py + ph * 0.3, px + 120, py + ph * 0.8, px + 180, py + ph * 0.5); c.stroke();
+        }
+      }
+    }
+    // אור חלון רך
+    var gl = c.createRadialGradient(R.x + R.w * 0.5, R.y, 10, R.x + R.w * 0.5, R.y + R.h * 0.4, R.w * 0.7);
+    gl.addColorStop(0, "rgba(255,245,210,.22)"); gl.addColorStop(1, "rgba(255,245,210,0)");
+    c.fillStyle = gl; c.fillRect(R.x, R.y, R.w, R.h);
+    // צל בפינות
+    var vg = c.createLinearGradient(0, R.y, 0, R.y + 40); vg.addColorStop(0, "rgba(0,0,0,.22)"); vg.addColorStop(1, "rgba(0,0,0,0)");
+    c.fillStyle = vg; c.fillRect(R.x, R.y, R.w, 40);
+    c.restore();
+  });
+  // מפתנים בפתחים
+  c.fillStyle = "#b9895a";
+  [[300, 420], [740, 860], [1100, 1230]].forEach(function (g) { c.fillRect(g[0], 460, g[1] - g[0], 20); });
+  c.fillRect(630, 180, 20, 150); c.fillRect(510, 700, 20, 120); c.fillRect(1050, 720, 20, 120);
+  // שטיחים
+  rug(c, 1100, 170, 400, 150, "#7b5cff", "#a48cff", 18);
+  rug(c, 600, 640, 300, 180, "#2fd1a0", "#8ff0cf", 90);
+  rug(c, 1220, 720, 300, 150, "#e2a85b", "#f6d5a5", 14);
+  rug(c, 170, 640, 190, 90, "#5fa8d8", "#bfe6fb", 40);
+  // עמדת טעינה
+  var d = DOCK;
+  c.fillStyle = "rgba(0,0,0,.25)"; rr(c, d.x + 3, d.y + 4, d.w, d.d, 16); c.fill();
+  c.fillStyle = lg(c, 0, d.y, 0, d.y + d.d, ["#3a4466", "#1f2540"]); rr(c, d.x, d.y, d.w, d.d, 16); c.fill();
+  c.strokeStyle = "#36e0ff"; c.lineWidth = 3; rr(c, d.x + 6, d.y + 6, d.w - 12, d.d - 12, 12); c.stroke();
+  c.fillStyle = "#ffd23f"; c.fillStyle = "#000"; c.font = "34px serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("⚡", d.x + d.w / 2, d.y + d.d / 2 + 2);
+}
+function rug(c, x, y, w, h, a, b, r) {
+  c.fillStyle = "rgba(0,0,0,.15)"; rr(c, x + 3, y + 4, w, h, r); c.fill();
+  c.fillStyle = a; rr(c, x, y, w, h, r); c.fill();
+  c.strokeStyle = b; c.lineWidth = 6; rr(c, x + 12, y + 12, w - 24, h - 24, Math.max(4, r - 10)); c.stroke();
+  c.lineWidth = 2; rr(c, x + 24, y + 24, w - 48, h - 48, Math.max(3, r - 18)); c.stroke();
+}
+
+// ================== רהיטים: ציור ==================
+function box(c, x, y, w, d, h, top, front, r) {
+  r = r == null ? 6 : r;
+  softShadow(c, x + w / 2, y + d - 2, w * 0.62, Math.max(10, d * 0.35), 0.28);
+  c.fillStyle = lg(c, 0, y + d - h, 0, y + d, [shade(front, 0.08), shade(front, -0.22)]);
+  rr(c, x, y + d - h, w, h, r); c.fill();
+  c.fillStyle = lg(c, x, y - h, x + w * 0.3, y - h + d, [shade(top, 0.25), top]);
+  rr(c, x, y - h, w, d, r); c.fill();
+  c.strokeStyle = "rgba(0,0,0,.18)"; c.lineWidth = 1.2; rr(c, x, y - h, w, d, r); c.stroke();
+}
+function drawWall(c, o) {
+  var x = o.x, y = o.y, w = o.w, d = o.d, h = o.h;
+  if (h > 50) { // הקיר העליון: מראים את הקירות של החדרים עם חלונות
+    ROOMS.forEach(function (R) {
+      if (R.y > 40) return;
+      var fx = R.x, fw = R.w, fy = y + d - h, fh = h;
+      c.fillStyle = lg(c, 0, fy, 0, fy + fh, [shade(R.wall, 0.1), shade(R.wall, -0.1)]); c.fillRect(fx, fy, fw, fh);
+      c.fillStyle = shade(R.wall, -0.25); c.fillRect(fx, fy + fh - 8, fw, 8);
+      var nW = R.n === "kitchen" ? 1 : 2;
+      for (var i = 0; i < nW; i++) {
+        var wx = R.n === "kitchen" ? fx + 120 : fx + 260 + i * 420, wy = fy + 8, ww = 120, wh = 52;
+        if (R.n === "kitchen") { wx = fx + 140; }
+        c.fillStyle = "#fff"; rr(c, wx - 4, wy - 4, ww + 8, wh + 8, 4); c.fill();
+        c.fillStyle = lg(c, 0, wy, 0, wy + wh, ["#8fd3ff", "#d8f1ff"]); c.fillRect(wx, wy, ww, wh);
+        c.fillStyle = "rgba(255,255,255,.55)"; c.beginPath(); c.moveTo(wx + 10, wy + wh); c.lineTo(wx + 40, wy); c.lineTo(wx + 55, wy); c.lineTo(wx + 25, wy + wh); c.fill();
+        c.fillStyle = "#fff"; c.fillRect(wx + ww / 2 - 2, wy, 4, wh); c.fillRect(wx, wy + wh / 2 - 2, ww, 4);
+      }
+      if (R.n === "living") { // תמונה
+        c.fillStyle = "#6b4a2f"; c.fillRect(fx + 535, fy + 12, 70, 46);
+        c.fillStyle = lg(c, 0, fy + 16, 0, fy + 54, ["#ffb36b", "#ff6f91"]); c.fillRect(fx + 540, fy + 17, 60, 36);
+        c.fillStyle = "#3e8e5a"; c.beginPath(); c.moveTo(fx + 540, fy + 53); c.lineTo(fx + 565, fy + 33); c.lineTo(fx + 600, fy + 53); c.fill();
+      }
+    });
+    c.fillStyle = lg(c, 0, y - h, 0, y - h + d, ["#4a4560", "#38344c"]); c.fillRect(x, y - h, w, d);
+    return;
+  }
+  c.fillStyle = lg(c, 0, y + d - h, 0, y + d, ["#d9d4cf", "#b8b1aa"]); c.fillRect(x, y + d - h, w, h);
+  c.fillStyle = lg(c, x, y - h, x, y - h + d, ["#5b5672", "#46415b"]); c.fillRect(x, y - h, w, d);
+  c.strokeStyle = "rgba(0,0,0,.25)"; c.lineWidth = 1; c.strokeRect(x + 0.5, y - h + 0.5, w - 1, d - 1);
+}
+function drawFurn(c, f, t) {
+  var x = f.x, y = f.y, w = f.w, d = f.d, h = f.h, ty = y - h;
+  switch (f.k) {
+    case "counter":
+      box(c, x, y, w, d, h, "#f3eee6", "#7b5a43", 4);
+      for (var i = 0; i < 5; i++) { c.strokeStyle = "rgba(0,0,0,.25)"; c.lineWidth = 1.2; c.strokeRect(x + 6 + i * 79, y + d - h + 8, 72, h - 14); c.fillStyle = "#d9d0c4"; c.fillRect(x + 36 + i * 79, y + d - h + 14, 12, 3); }
+      // כיור
+      c.fillStyle = lg(c, 0, ty + 10, 0, ty + 50, ["#9aa6b2", "#dfe6ec"]); rr(c, x + 150, ty + 12, 100, 40, 10); c.fill();
+      c.strokeStyle = "#7d8893"; c.lineWidth = 2; rr(c, x + 150, ty + 12, 100, 40, 10); c.stroke();
+      limb(c, x + 200, ty + 6, x + 200, ty - 10, 5, "#c7d0d8"); limb(c, x + 200, ty - 10, x + 214, ty - 2, 4, "#c7d0d8");
+      // כיריים
+      c.fillStyle = "#1c1f26"; rr(c, x + 290, ty + 8, 100, 48, 6); c.fill();
+      [[310, 20], [350, 20], [310, 42], [350, 42]].forEach(function (p) { c.strokeStyle = "#555c68"; c.lineWidth = 2; c.beginPath(); c.arc(x + p[0] + 10, ty + p[1], 8, 0, 7); c.stroke(); });
+      // קומקום ועציץ תבלינים
+      ball(c, x + 60, ty + 22, 12, "#ff6b6b"); c.fillStyle = "#333"; rr(c, x + 55, ty + 8, 10, 4, 2); c.fill();
+      break;
+    case "fridge":
+      box(c, x, y, w, d, h, "#e9eef2", "#c9d2da", 8);
+      c.strokeStyle = "rgba(0,0,0,.25)"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x + 2, y + d - h + 42); c.lineTo(x + w - 2, y + d - h + 42); c.stroke();
+      limb(c, x + 14, y + d - h + 14, x + 14, y + d - h + 34, 4, "#9aa5ae"); limb(c, x + 14, y + d - h + 52, x + 14, y + d - h + 90, 4, "#9aa5ae");
+      c.fillStyle = "#000"; c.font = "15px serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("🍓", x + 60, y + d - h + 64); c.fillText("⭐", x + 44, y + d - h + 84);
+      break;
+    case "bin":
+      softShadow(c, x + w / 2, y + d - 2, 30, 12, 0.3);
+      c.fillStyle = lg(c, x, 0, x + w, 0, ["#7f8b96", "#d8dee4", "#8d98a2"]); rr(c, x + 2, y + d - h, w - 4, h, 6); c.fill();
+      c.fillStyle = lg(c, x, 0, x + w, 0, ["#5d6872", "#b9c2ca", "#66717b"]); c.beginPath(); c.ellipse(x + w / 2, y + d - h, w / 2, 9, 0, 0, 7); c.fill();
+      c.fillStyle = "#3d454d"; rr(c, x + w / 2 - 7, y + d - 5, 14, 5, 2); c.fill();
+      break;
+    case "table":
+      softShadow(c, x + w / 2, y + d, w * 0.6, 30, 0.25);
+      // כיסאות
+      [[x + 30, y - 26], [x + 150, y - 26], [x + 30, y + d - 4], [x + 150, y + d - 4]].forEach(function (p) { box(c, p[0], p[1], 56, 30, 22, "#b77b47", "#8a5a31", 6); });
+      c.fillStyle = "#6e4526"; [[x + 10, 0], [x + w - 18, 0]].forEach(function (p) { c.fillRect(p[0], y + d - h + 10, 8, h - 10); });
+      c.fillStyle = lg(c, x, ty, x + w, ty + d, ["#d9a066", "#b8793f"]); rr(c, x, ty, w, d, 10); c.fill();
+      c.fillStyle = "#8f5a2b"; c.fillRect(x + 4, ty + d - 2, w - 8, 10);
+      c.fillStyle = "rgba(255,255,255,.75)"; c.beginPath(); c.ellipse(x + w / 2, ty + d / 2, 34, 18, 0, 0, 7); c.fill();
+      c.fillStyle = "#000"; c.font = "22px serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("🍎", x + w / 2 - 8, ty + d / 2 - 2); c.fillText("🍐", x + w / 2 + 12, ty + d / 2);
+      break;
+    case "shelf":
+      box(c, x, y, w, d, h, "#9b6a3f", "#7a4f2c", 4);
+      for (var s = 0; s < 3; s++) {
+        var sy = y + d - h + 10 + s * 38;
+        c.fillStyle = "#5c3a1d"; c.fillRect(x + 8, sy, w - 16, 30);
+        var bx = x + 12, n = 0, cols = ["#ff5468", "#4da3ff", "#ffd23f", "#2fd1a0", "#9b6bff", "#ff8b3d"];
+        var extra = Math.min(12, game ? game.shelfBooks : 0);
+        while (bx < x + w - 22) {
+          var hide = s === 2 && n >= extra; if (!hide) { var bw = 8 + (seeded(s * 17 + n) * 6 | 0); c.fillStyle = cols[(s * 3 + n) % 6]; c.fillRect(bx, sy + 4 + (seeded(n + s) * 6 | 0), bw, 26 - (seeded(n + s) * 6 | 0)); bx += bw + 2; } else bx += 12;
+          n++;
+        }
+        c.fillStyle = "#8a5b33"; c.fillRect(x + 6, sy + 30, w - 12, 5);
+      }
+      break;
+    case "tv":
+      box(c, x, y, w, d, h, "#3c3f4a", "#2a2d36", 6);
+      c.fillStyle = "#0c0e14"; rr(c, x + 20, ty - 94, w - 40, 100, 6); c.fill();
+      var tg = lg(c, x, ty - 90, x + w, ty, ["#173a6b", "#2a6fb3", "#8a5cff"]); c.fillStyle = tg; rr(c, x + 26, ty - 88, w - 52, 86, 3); c.fill();
+      c.fillStyle = "rgba(255,255,255,.12)"; c.beginPath(); c.moveTo(x + 26, ty - 88); c.lineTo(x + 120, ty - 88); c.lineTo(x + 60, ty - 2); c.lineTo(x + 26, ty - 2); c.fill();
+      c.fillStyle = "#000"; c.font = "30px serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(Math.sin(t * 0.6) > 0 ? "🦖" : "🚀", x + w / 2 + 30, ty - 44);
+      break;
+    case "plant":
+      softShadow(c, x + w / 2, y + d, 30, 10, 0.3);
+      c.fillStyle = lg(c, x, 0, x + w, 0, ["#b5532a", "#e07a45", "#a94a24"]); c.beginPath(); c.moveTo(x + 6, ty + 10); c.lineTo(x + w - 6, ty + 10); c.lineTo(x + w - 12, y + d); c.lineTo(x + 12, y + d); c.closePath(); c.fill();
+      [[0, -40, 22], [-16, -22, 17], [16, -24, 17], [-8, -55, 14], [10, -50, 15]].forEach(function (l) { ball(c, x + w / 2 + l[0], ty + 10 + l[1], l[2], "#3fae5e"); });
+      break;
+    case "sofa":
+      softShadow(c, x + w / 2, y + d, w * 0.6, 26, 0.3);
+      var sc = "#4f63d6";
+      box(c, x, y, w, d, h, shade(sc, 0.1), shade(sc, -0.2), 12);
+      for (var k = 0; k < 3; k++) { c.fillStyle = lg(c, 0, ty, 0, ty + 50, [shade(sc, 0.35), shade(sc, 0.05)]); rr(c, x + 24 + k * 82, ty + 4, 78, 48, 10); c.fill(); }
+      box(c, x, y + d - 24, w, 24, h + 30, shade(sc, 0.05), shade(sc, -0.08), 10);
+      box(c, x - 6, y, 26, d, h + 14, shade(sc, 0.05), shade(sc, -0.25), 10);
+      box(c, x + w - 20, y, 26, d, h + 14, shade(sc, 0.05), shade(sc, -0.25), 10);
+      c.fillStyle = "#ffd23f"; rr(c, x + 34, ty + 2, 34, 26, 8); c.fill(); c.fillStyle = "#ff8fb8"; rr(c, x + w - 70, ty + 2, 34, 26, 8); c.fill();
+      break;
+    case "ctable":
+      softShadow(c, x + w / 2, y + d, w * 0.6, 18, 0.25);
+      c.fillStyle = "#3a2c22"; c.fillRect(x + 8, y + d - h, 6, h); c.fillRect(x + w - 14, y + d - h, 6, h);
+      c.fillStyle = "rgba(190,230,255,.55)"; rr(c, x, ty, w, d, 10); c.fill(); c.strokeStyle = "rgba(255,255,255,.8)"; c.lineWidth = 2; rr(c, x, ty, w, d, 10); c.stroke();
+      c.fillStyle = "#000"; c.font = "20px serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("🎮", x + 40, ty + 30); c.fillText("🌷", x + 100, ty + 26);
+      break;
+    case "tub":
+      box(c, x, y, w, d, h, "#ffffff", "#e3e9ee", 22);
+      c.fillStyle = lg(c, 0, ty + 12, 0, ty + d - 12, ["#8fd4f5", "#c9ecfb"]); rr(c, x + 14, ty + 12, w - 28, d - 24, 18); c.fill();
+      c.fillStyle = "rgba(255,255,255,.8)"; [[60, 30, 9], [80, 40, 6], [150, 60, 8], [170, 50, 5]].forEach(function (b) { c.beginPath(); c.arc(x + b[0], ty + b[1], b[2], 0, 7); c.fill(); });
+      c.fillStyle = "#000"; c.font = "22px serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("🦆", x + 120 + Math.sin(t) * 10, ty + 50);
+      limb(c, x + 20, ty + 8, x + 20, ty - 14, 5, "#c7d0d8");
+      break;
+    case "toilet":
+      box(c, x + 8, y, w - 16, 26, h + 22, "#ffffff", "#e6ecf0", 8);
+      softShadow(c, x + w / 2, y + d, 36, 12, 0.25);
+      c.fillStyle = lg(c, x, 0, x + w, 0, ["#e1e7ec", "#ffffff", "#d6dde3"]); c.beginPath(); c.ellipse(x + w / 2, ty + 48, 30, 26, 0, 0, 7); c.fill();
+      c.fillStyle = "#cfe8f6"; c.beginPath(); c.ellipse(x + w / 2, ty + 48, 18, 15, 0, 0, 7); c.fill();
+      break;
+    case "vanity":
+      box(c, x, y, w, d, h, "#ffffff", "#9db7c9", 6);
+      c.fillStyle = lg(c, 0, ty + 30, 0, ty + 90, ["#b8c6d2", "#eef3f7"]); rr(c, x + 18, ty + 30, w - 36, 70, 18); c.fill();
+      c.fillStyle = "#000"; c.font = "20px serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("🧴", x + 45, ty + 16); c.fillText("🪥", x + 45, ty + 122);
+      break;
+    case "basket":
+      softShadow(c, x + w / 2, y + d, 50, 16, 0.3);
+      c.fillStyle = lg(c, x, 0, x + w, 0, ["#b98c52", "#e8c58f", "#a8783e"]); c.beginPath(); c.moveTo(x + 4, ty + 14); c.lineTo(x + w - 4, ty + 14); c.lineTo(x + w - 10, y + d); c.lineTo(x + 10, y + d); c.closePath(); c.fill();
+      c.strokeStyle = "rgba(90,55,20,.45)"; c.lineWidth = 1.5; for (var q = 0; q < 6; q++) { c.beginPath(); c.moveTo(x + 6 + q, ty + 22 + q * 9); c.lineTo(x + w - 6 - q, ty + 22 + q * 9); c.stroke(); }
+      c.fillStyle = "#7a5530"; c.beginPath(); c.ellipse(x + w / 2, ty + 14, w / 2 - 4, 12, 0, 0, 7); c.fill();
+      c.fillStyle = "#4da3ff"; c.beginPath(); c.ellipse(x + w / 2 - 8, ty + 12, 16, 7, 0.3, 0, 7); c.fill(); c.fillStyle = "#ff8fb8"; c.beginPath(); c.ellipse(x + w / 2 + 12, ty + 14, 12, 6, -0.4, 0, 7); c.fill();
+      break;
+    case "kbed": case "bbed":
+      var big = f.k === "bbed", duv = big ? "#7da2c9" : "#ff8fb8";
+      box(c, x, y, w, d, h, "#ffffff", "#9c6b42", 10);
+      box(c, x - 4, y - 4, w + 8, 20, h + 34, "#b07a4a", "#8a5a33", 8);
+      c.fillStyle = lg(c, 0, ty + 40, 0, ty + d, [shade(duv, 0.2), duv]); rr(c, x + 4, ty + 46, w - 8, d - 44, 10); c.fill();
+      if (!big) { c.fillStyle = "rgba(255,255,255,.6)"; for (var z = 0; z < 6; z++) { c.beginPath(); c.arc(x + 30 + (z % 3) * 52, ty + 76 + (z / 3 | 0) * 40, 6, 0, 7); c.fill(); } }
+      else { c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = 3; c.beginPath(); c.moveTo(x + 8, ty + 70); c.lineTo(x + w - 8, ty + 70); c.stroke(); }
+      c.fillStyle = "#fff"; if (big) { rr(c, x + 20, ty + 10, 96, 34, 12); c.fill(); rr(c, x + w - 116, ty + 10, 96, 34, 12); c.fill(); } else { rr(c, x + 30, ty + 10, w - 60, 32, 12); c.fill(); }
+      if (!big) { c.fillStyle = "#000"; c.font = "26px serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("🐻", x + 40, ty + 32); }
+      break;
+    case "toybox":
+      box(c, x, y, w, d, h, "#ffcf3f", "#ff6b4a", 10);
+      c.fillStyle = "#ff8a3d"; rr(c, x - 3, ty - 4, w + 6, 16, 6); c.fill();
+      c.fillStyle = "#000"; c.font = "24px serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("⭐", x + w / 2, y + d - h / 2 + 2);
+      c.font = "20px serif"; c.fillText("🪁", x + 30, ty + 30); c.fillText("🎈", x + 96, ty + 24);
+      break;
+    case "desk":
+      box(c, x, y, w, d, h, "#f4e1c1", "#c49a63", 6);
+      c.fillStyle = "#fff"; c.save(); c.translate(x + 60, ty + 30); c.rotate(-0.15); c.fillRect(-20, -14, 40, 28); c.restore();
+      c.fillStyle = "#000"; c.font = "26px serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("💡", x + 130, ty + 12); c.fillText("🖍️", x + 100, ty + 36);
+      break;
+    case "wardrobe":
+      box(c, x, y, w, d, h, "#c79363", "#a06b3e", 6);
+      c.strokeStyle = "rgba(0,0,0,.3)"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x + w / 2, y + d - h + 6); c.lineTo(x + w / 2, y + d - 6); c.stroke();
+      limb(c, x + w / 2 - 8, y + d - h / 2 - 10, x + w / 2 - 8, y + d - h / 2 + 10, 3, "#e8d1a8"); limb(c, x + w / 2 + 8, y + d - h / 2 - 10, x + w / 2 + 8, y + d - h / 2 + 10, 3, "#e8d1a8");
+      break;
+    case "nstand":
+      box(c, x, y, w, d, h, "#c79363", "#a06b3e", 5);
+      c.fillStyle = "#000"; c.font = "22px serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("⏰", x + w / 2, ty + 14);
+      break;
+  }
+}
+
+// ================== מצב משחק ==================
+var LEVELS = [
+  { name: "יום ראשון", em: "🌤️", cats: ["toys", "clothes"], n: 8, time: 75, dog: 0, pud: 0 },
+  { name: "יום שני", em: "🌈", cats: ["toys", "clothes", "dishes"], n: 11, time: 85, dog: 0, pud: 0 },
+  { name: "יום שלישי", em: "🐶", cats: ["toys", "clothes", "dishes", "books"], n: 13, time: 90, dog: 14, pud: 0 },
+  { name: "יום רביעי", em: "💧", cats: ["toys", "clothes", "dishes", "books", "trash"], n: 15, time: 95, dog: 12, pud: 3 },
+  { name: "יום המסיבה", em: "🎉", cats: ["toys", "clothes", "dishes", "books", "trash", "food"], n: 19, time: 105, dog: 9, pud: 4 }
+];
+var UPS = [
+  { k: "speed", ic: "⚡", name: "מנועים מהירים", d: "הרובוט נוסע מהר יותר", max: 3 },
+  { k: "cap", ic: "🦾", name: "ידיים חזקות", d: "סוחב עוד חפץ בכל פעם", max: 3 },
+  { k: "mag", ic: "🧲", name: "מגנט", d: "אוסף חפצים מרחוק", max: 2 },
+  { k: "bat", ic: "🔋", name: "סוללה ענקית", d: "הסוללה נגמרת לאט יותר", max: 3 }
+];
+var COST = [40, 90, 160];
+var PUDDLES = [[300, 400], [250, 760], [420, 700], [800, 250], [1200, 600]];
+
+var game = null, state = "menu";
+function newGame(li) {
+  var L = LEVELS[li];
+  game = {
+    li: li, L: L, t: 0, left: L.time, score: 0, combo: 0, comboT: 0, best: 0,
+    r: { x: START.x, y: START.y, vx: 0, vy: 0, dir: 0, ph: 0, mv: 0, bat: 100, carry: [], pickCd: 0, dropCd: 0, slip: false, lowT: 0 },
+    items: [], floats: [], parts: [], shelfBooks: 0,
+    dog: L.dog ? { x: 1400, y: 800, a: 3, turn: 1, vx: 0, vy: 0, ph: 0, cd: L.dog, faceL: true, say: 0 } : null,
+    puddles: PUDDLES.slice(0, L.pud).map(function (p) { return { x: p[0], y: p[1], r: 42 }; }),
+    req: null, reqCd: 10, kidHappy: 0, total: L.n, done: 0
+  };
+  for (var i = 0; i < L.n; i++) spawnItem(pickOne(L.cats));
+  bgScale = 0;
+}
+function freeSpot(x, y, pad) {
+  for (var i = 0; i < SOLIDS.length; i++) { var o = SOLIDS[i]; if (x > o.x - pad && x < o.x + o.w + pad && y > o.y - pad && y < o.y + o.d + pad) return false; }
+  if (Math.hypot(x - KID.x, y - KID.y) < 50) return false;
+  if (x > DOCK.x - 20 && x < DOCK.x + DOCK.w + 20 && y > DOCK.y - 20 && y < DOCK.y + DOCK.d + 20) return false;
+  return true;
+}
+function spawnItem(cat, nx, ny) {
+  var x, y, tries = 0;
+  if (nx != null) { x = nx; y = ny; for (var a = 0; a < 20 && !freeSpot(x, y, 14); a++) { x = nx + rnd(-60, 60); y = ny + rnd(-60, 60); } }
+  else do { var R = pickOne(ROOMS); x = rnd(R.x + 30, R.x + R.w - 30); y = rnd(R.y + 40, R.y + R.h - 25); tries++; } while ((!freeSpot(x, y, 18) || Math.hypot(x - START.x, y - START.y) < 90 || tooClose(x, y)) && tries < 300);
+  game.items.push({ x: x, y: y, cat: cat, e: pickOne(CATS[cat].e), id: Math.random(), born: game.t });
+}
+function tooClose(x, y) { for (var i = 0; i < game.items.length; i++) if (Math.hypot(game.items[i].x - x, game.items[i].y - y) < 46) return true; return false; }
+function capOf() { return 2 + P.up.cap; }
+function remaining() { return game.items.length + game.r.carry.length; }
+
+// ================== קלט ==================
+var keys = {};
+addEventListener("keydown", function (e) {
+  var k = e.key.toLowerCase();
+  if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].indexOf(k) >= 0) e.preventDefault();
+  keys[k] = true;
+  if ((k === "p" || k === "escape") && state === "play") pause(); else if ((k === "p" || k === "escape") && state === "pause") resume();
+});
+addEventListener("keyup", function (e) { keys[e.key.toLowerCase()] = false; });
+addEventListener("blur", function () { keys = {}; joy.on = false; if (state === "play") pause(); });
+var joy = { on: false, id: null, ox: 0, oy: 0, x: 0, y: 0 }, touchUsed = false;
+var cv = $("#c"), ctx = cv.getContext("2d");
+cv.addEventListener("pointerdown", function (e) {
+  if (state !== "play") return;
+  if (e.pointerType !== "mouse") touchUsed = true;
+  joy.on = true; joy.id = e.pointerId; joy.ox = joy.x = e.offsetX; joy.oy = joy.y = e.offsetY;
+  try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+});
+cv.addEventListener("pointermove", function (e) { if (joy.on && e.pointerId === joy.id) { joy.x = e.offsetX; joy.y = e.offsetY; } });
+["pointerup", "pointercancel"].forEach(function (n) { cv.addEventListener(n, function (e) { if (e.pointerId === joy.id) joy.on = false; }); });
+function inputVec() {
+  var x = 0, y = 0;
+  if (keys.arrowleft || keys.a) x -= 1; if (keys.arrowright || keys.d) x += 1;
+  if (keys.arrowup || keys.w) y -= 1; if (keys.arrowdown || keys.s) y += 1;
+  if (joy.on) { var dx = joy.x - joy.ox, dy = joy.y - joy.oy, L = Math.hypot(dx, dy); if (L > 8) { var m = Math.min(1, L / 50); x = dx / L * m; y = dy / L * m; } }
+  if (window.__HRinput) { x = window.__HRinput[0]; y = window.__HRinput[1]; }
+  var l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; }
+  return [x, y];
+}
+
+// ================== עדכון ==================
+function collide(o, r) {
+  for (var i = 0; i < SOLIDS.length; i++) {
+    var s = SOLIDS[i], cx = clamp(o.x, s.x, s.x + s.w), cy = clamp(o.y, s.y, s.y + s.d), dx = o.x - cx, dy = o.y - cy, d2 = dx * dx + dy * dy;
+    if (d2 < r * r) {
+      if (d2 > 0.0001) { var d = Math.sqrt(d2), p = (r - d); o.x += dx / d * p; o.y += dy / d * p; if (Math.abs(dx) > Math.abs(dy)) o.vx = 0; else o.vy = 0; }
+      else { // בתוך המלבן
+        var l = o.x - s.x, rgt = s.x + s.w - o.x, t = o.y - s.y, b = s.y + s.d - o.y, m = Math.min(l, rgt, t, b);
+        if (m === l) o.x = s.x - r; else if (m === rgt) o.x = s.x + s.w + r; else if (m === t) o.y = s.y - r; else o.y = s.y + s.d + r;
+      }
+    }
+  }
+  var kd = Math.hypot(o.x - KID.x, o.y - KID.y), kr = r + KID.r;
+  if (kd < kr && kd > 0) { o.x = KID.x + (o.x - KID.x) / kd * kr; o.y = KID.y + (o.y - KID.y) / kd * kr; }
+}
+function distRect(x, y, s) { var cx = clamp(x, s.x, s.x + s.w), cy = clamp(y, s.y, s.y + s.d); return Math.hypot(x - cx, y - cy); }
+function floatTxt(x, y, s, col, big) { game.floats.push({ x: x, y: y, s: s, col: col || "#fff", t: 0, big: big }); }
+function sparkle(x, y, col, n) { for (var i = 0; i < (n || 10); i++) game.parts.push({ x: x, y: y, vx: rnd(-120, 120), vy: rnd(-220, -60), t: 0, col: col || pickOne(["#ffd23f", "#4da3ff", "#ff5fa2", "#2fe0a8"]) }); }
+var toastT = 0;
+function toast(s, dur) { var el = $("#toast"); el.textContent = s; el.style.opacity = 1; toastT = dur || 2.2; }
+
+function update(dt) {
+  var g = game, r = g.r;
+  g.t += dt; g.left -= dt;
+  // תנועה
+  var iv = inputVec(), spd = 250 * (1 + 0.15 * P.up.speed);
+  if (r.bat <= 0) spd *= 0.38;
+  var onP = false; g.puddles.forEach(function (p) { if (Math.hypot(r.x - p.x, r.y - p.y) < p.r) onP = true; });
+  if (onP && !r.slip) sfx.slip(); r.slip = onP;
+  var k = onP ? 1.4 : 14;
+  r.vx += (iv[0] * spd - r.vx) * Math.min(1, k * dt); r.vy += (iv[1] * spd - r.vy) * Math.min(1, k * dt);
+  r.x += r.vx * dt; r.y += r.vy * dt; collide(r, 20);
+  var sp = Math.hypot(r.vx, r.vy);
+  r.mv = Math.min(1, sp / 160); r.ph += sp * dt * 0.06;
+  if (sp > 25) { if (Math.abs(r.vx) > Math.abs(r.vy) * 1.1) r.dir = r.vx < 0 ? 2 : 3; else r.dir = r.vy < 0 ? 1 : 0; }
+  // סוללה
+  var onDock = r.x > DOCK.x && r.x < DOCK.x + DOCK.w && r.y > DOCK.y && r.y < DOCK.y + DOCK.d;
+  if (onDock) { if (r.bat < 100) { r.bat = Math.min(100, r.bat + 45 * dt); if (Math.random() < dt * 8) { sfx.charge(); g.parts.push({ x: r.x + rnd(-14, 14), y: r.y - rnd(20, 90), vx: 0, vy: -60, t: 0, col: "#36e0ff" }); } } }
+  else if (sp > 30) r.bat = Math.max(0, r.bat - 3.1 * (1 - 0.22 * P.up.bat) * dt);
+  r.lowT -= dt; if (r.bat < 20 && !onDock && r.lowT <= 0) { sfx.low(); r.lowT = 2.5; if (r.bat <= 0) toast("🔋 הסוללה נגמרה! סעו לעמדת הטעינה ⚡"); else toast("🔋 הסוללה חלשה, סעו לטעון ⚡"); }
+  // איסוף
+  var pr = 46 + 34 * P.up.mag;
+  r.pickCd -= dt;
+  if (r.pickCd <= 0) {
+    var best = null, bd = 1e9;
+    g.items.forEach(function (it) { var d = Math.hypot(it.x - r.x, it.y - r.y); if (d < pr && d < bd && g.t - it.born > 0.5) { bd = d; best = it; } });
+    if (best) {
+      if (r.carry.length < capOf()) {
+        g.items.splice(g.items.indexOf(best), 1); r.carry.push(best); sfx.pick(); r.pickCd = 0.12;
+        sparkle(best.x, best.y - 10, "#fff", 5);
+        if (r.carry.length === capOf()) toast("🦾 הידיים מלאות! תחזירו כל דבר למקום שלו", 1.6);
+      } else if (!r.fullWarn) { sfx.full(); r.fullWarn = 1; floatTxt(r.x, r.y - 120, "מלא!", "#ff8b8b"); }
+    } else r.fullWarn = 0;
+  }
+  // מסירה
+  r.dropCd -= dt;
+  if (r.dropCd <= 0 && r.carry.length) {
+    // לילד
+    if (g.req && Math.hypot(r.x - KID.x, r.y - KID.y) < 70) {
+      var ri = r.carry.indexOf(g.req.it);
+      if (ri >= 0) { r.carry.splice(ri, 1); deliver(KID.x, KID.y - 60, true); g.req = null; g.reqCd = rnd(12, 18); g.kidHappy = 2.5; r.dropCd = 0.18; }
+    }
+    if (r.dropCd <= 0) FURN.forEach(function (f) {
+      if (!f.dest || r.dropCd > 0) return;
+      if (distRect(r.x, r.y, f) < 42) {
+        var cat = DEST[f.dest].cat;
+        for (var i = 0; i < r.carry.length; i++) if (r.carry[i].cat === cat) {
+          var it = r.carry.splice(i, 1)[0];
+          if (g.req && g.req.it === it) { g.req = null; g.reqCd = rnd(10, 16); }
+          if (cat === "books") g.shelfBooks++;
+          deliver(f.x + f.w / 2, f.y - f.h - 10, false); r.dropCd = 0.16; break;
+        }
+      }
     });
   }
-  function finish() {
-    var clumsy = lvBefore <= 2;
-    if (clumsy) anim("wob"); else anim("jump");
-    setTimeout(function () {
-      applyDone(t, true);
-      popAt("✨", robotPos.x, robotPos.y - 60, 46);
-      sfx.ok();
-      var st = cur.tries === 1 ? 3 : cur.tries === 2 ? 2 : 1;
-      var had = S.done[t.id] || 0;
-      if (st > had) S.done[t.id] = st; else if (!had) S.done[t.id] = st;
-      save();
-      var lvAfter = level();
-      drawRobot(); anim("jump");
-      var msg = (clumsy ? T("אופס, כמעט נפלתי! 😅 אבל ") : "") + T("הצלחתי! עשיתי בדיוק מה שביקשת. ") + starsTxt(st) +
-        '<span class="why">✔ ' + T(t.why) + "</span>";
-      say(msg);
-      renderTasks();
-      setTimeout(function () {
-        if (lvAfter > lvBefore) levelUp(lvAfter, t.boss);
-        else if (t.boss) bigWin();
-        else moveRobot(HOME.x, HOME.y, function () { playing = false; });
-        if (lvAfter > lvBefore || t.boss) playing = false;
-      }, 1300);
-    }, clumsy ? 700 : 300);
+  g.comboT -= dt; if (g.comboT <= 0 && g.combo) { g.combo = 0; }
+  // בקשה של הילד
+  if (!g.req) { g.reqCd -= dt; if (g.reqCd <= 0 && g.items.length) { var it2 = pickOne(g.items); g.req = { it: it2, t: 16 }; toast(T("💬 ") + (P.pg === "f" ? "הילדה" : "הילד") + " רוצה את ה" + it2.e + "! הביאו לספה בשביל בונוס", 2.8); } }
+  else { g.req.t -= dt; if (g.req.t <= 0 || (g.items.indexOf(g.req.it) < 0 && r.carry.indexOf(g.req.it) < 0)) { g.req = null; g.reqCd = rnd(8, 14); } }
+  g.kidHappy -= dt;
+  // כלב
+  var D = g.dog;
+  if (D) {
+    var rd = Math.hypot(r.x - D.x, r.y - D.y), flee = rd < 90;
+    D.turn -= dt;
+    if (flee) D.a = Math.atan2(D.y - r.y, D.x - r.x) + rnd(-0.4, 0.4);
+    else if (D.turn <= 0) { D.a = rnd(0, Math.PI * 2); D.turn = rnd(1, 2.6); }
+    var ds = flee ? 210 : 115, ox = D.x, oy = D.y;
+    D.vx = Math.cos(D.a) * ds; D.vy = Math.sin(D.a) * ds;
+    D.x += D.vx * dt; D.y += D.vy * dt; collide(D, 14);
+    D.x = clamp(D.x, 46, WW - 46); D.y = clamp(D.y, 50, WH - 46);
+    if (Math.hypot(D.x - ox, D.y - oy) < ds * dt * 0.4) { D.a += Math.PI * rnd(0.5, 1.5); D.turn = rnd(0.6, 1.6); }
+    D.ph += dt * 14; if (Math.abs(D.vx) > 5) D.faceL = D.vx < 0;
+    D.cd -= dt; D.say -= dt;
+    if (D.cd <= 0 && remaining() > 0) {
+      D.cd = g.L.dog; spawnItem(pickOne(["toys", "clothes"]), D.x, D.y); g.items[g.items.length - 1].born = g.t; g.total++;
+      sfx.bark(); D.say = 1.2; toast("🐶 הכלב בלגן! עוד משהו על הרצפה", 1.8);
+    }
   }
-  next();
+  // אפקטים
+  g.floats.forEach(function (f) { f.t += dt; f.y -= 40 * dt; }); g.floats = g.floats.filter(function (f) { return f.t < 1.1; });
+  g.parts.forEach(function (p) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 420 * dt; }); g.parts = g.parts.filter(function (p) { return p.t < 0.9; });
+  if (toastT > 0) { toastT -= dt; if (toastT <= 0) $("#toast").style.opacity = 0; }
+  // סוף
+  if (remaining() === 0) return endLevel(true);
+  if (g.left <= 0) { g.left = 0; return endLevel(false); }
+}
+function deliver(x, y, bonus) {
+  var g = game;
+  g.combo = g.comboT > 0 ? g.combo + 1 : 1; g.comboT = 4; g.best = Math.max(g.best, g.combo);
+  var mult = Math.min(g.combo, 5), pts = 10 * mult + (bonus ? 50 : 0);
+  g.score += pts; g.done++;
+  floatTxt(x, y, "+" + pts + (mult > 1 ? "  ×" + mult : ""), bonus ? "#ffd23f" : "#7dffcf", bonus);
+  sparkle(x, y + 10, null, bonus ? 24 : 12);
+  if (bonus) { sfx.bonus(); toast("🎉 בונוס! " + (P.pg === "f" ? "הילדה" : "הילד") + " " + (P.pg === "f" ? "מאושרת" : "מאושר"), 1.8); } else sfx.drop(g.combo);
+  if (g.combo >= 2) { var el = $("#combo"); el.textContent = "🔥 קומבו פי " + mult + "!"; el.style.opacity = 1; clearTimeout(el._t); el._t = setTimeout(function () { el.style.opacity = 0; }, 900); }
 }
 
-function levelUp(lv, thenWin) {
-  sfx.up(); confetti(40);
-  var html = "<h3>" + T("⬆️ %N {עלה|עלתה} דרגה!") + '</h3><svg class="bigbot" viewBox="-50 -132 100 140">' + robotSVG(S.rg, lv) + "</svg>";
-  html += "<p><b>" + T(LV_NAME[lv - 1]) + "</b></p><ul class=\"ups\"><li>" + T(LV_UP[lv - 1]) + "</li></ul>";
-  html += '<p class="small">' + T("כי [הסברת|הסברת] {לו|לה} טוב, %N {למד|למדה} ו{השתפר|השתפרה}.") + "</p>";
-  html += '<div><button class="btn" id="lvOk">' + (thenWin ? "המשך ←" : "יופי! ←") + "</button></div>";
-  $("#box").innerHTML = html; $("#ov").classList.add("on");
-  $("#lvOk").onclick = function () { closeModal(); if (thenWin) bigWin(); else { moveRobot(HOME.x, HOME.y, function () {}); hello(); } };
+// ================== ציור ==================
+var view = { s: 1, ox: 0, oy: 0, cw: 0, ch: 0, dpr: 1 };
+function resize() {
+  var w = $("#wrap"), cw = w.clientWidth, ch = w.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+  view.cw = cw; view.ch = ch; view.dpr = dpr;
+  var fit = Math.min(cw / WW, ch / (WH - WTOP));
+  view.s = fit >= 0.42 ? fit : clamp(Math.min(cw, ch) / 520, 0.5, 0.9);
+  bgScale = 0;
 }
-
-function bigWin() {
-  sfx.win(); confetti(90);
-  var tot = 0; for (var k in S.done) tot += S.done[k] || 0;
-  var html = "<h3>" + T("🏆 הבית מבריק!") + '</h3><svg class="bigbot" viewBox="-50 -132 100 140">' + robotSVG(S.rg, level()) + "</svg>";
-  html += "<p>" + T("[לימדת|לימדת] את %N לסדר את כל הבית! מ{רובוט|רובוטית} {מבולבל|מבולבלת}, {הוא|היא} {הפך|הפכה} ל{רובוט|רובוטית}-על. 👑") + "</p>";
-  html += "<p>אספת <b>" + tot + "</b> כוכבים מתוך " + TASKS.length * 3 + ".</p>";
-  if (doneCount() < TASKS.length) html += '<p class="small">' + T("נשארו עוד משימות בבנק, [רוצה|רוצה] לסיים גם אותן?") + "</p>";
-  html += '<div><button class="btn" id="wStay">🏠 לבית</button><button class="btn alt" id="wNew">🔄 משחק חדש</button></div>';
-  $("#box").innerHTML = html; $("#ov").classList.add("on");
-  $("#wStay").onclick = function () { closeModal(); moveRobot(HOME.x, HOME.y, function () {}); hello(); };
-  $("#wNew").onclick = function () { closeModal(); resetAll(); };
+addEventListener("resize", resize);
+function camera() {
+  var s = view.s, ww = WW * s, wh = (WH - WTOP) * s, rx = game ? game.r.x : WW / 2, ry = game ? game.r.y : WH / 2;
+  view.ox = ww <= view.cw ? (view.cw - ww) / 2 : clamp(view.cw / 2 - rx * s, view.cw - ww, 0);
+  view.oy = wh <= view.ch ? (view.ch - wh) / 2 - WTOP * s : clamp(view.ch / 2 - ry * s, view.ch - wh, 0) - WTOP * s;
 }
-
-function resetAll() { S = { pg: null, rg: null, name: "", done: {} }; save(); $("#scene").innerHTML = ""; $("#sStars").hidden = true; $("#resetBtn").hidden = true; show("stepKid"); }
-$("#resetBtn").onclick = function () {
-  if (playing) return;
-  $("#box").innerHTML = "<h3>להתחיל מחדש?</h3><p>" + T("%N {ישכח|תשכח} את כל מה {שלמד|שלמדה}, והבית יתבלגן שוב.") + '</p><div><button class="btn pink" id="rYes">כן, מחדש</button><button class="btn alt" id="rNo">לא</button></div>';
-  $("#ov").classList.add("on");
-  $("#rYes").onclick = function () { closeModal(); resetAll(); };
-  $("#rNo").onclick = closeModal;
-};
-
-function confetti(n) {
-  var box = $("#confetti"), cols = ["#ff4d5e", "#ffd23f", "#34c759", "#3d8bff", "#9b5cff", "#ff7ac0"];
-  for (var i = 0; i < n; i++) {
-    var c = document.createElement("i");
-    c.style.left = Math.random() * 100 + "vw"; c.style.background = cols[rnd(cols.length)];
-    c.style.animationDuration = (1.8 + Math.random() * 1.8) + "s"; c.style.animationDelay = Math.random() * 0.6 + "s";
-    box.appendChild(c);
+function buildBg() {
+  var s = view.s * view.dpr;
+  bg.width = Math.ceil(WW * s); bg.height = Math.ceil((WH - WTOP) * s);
+  var c = bg.getContext("2d"); c.setTransform(s, 0, 0, s, 0, -WTOP * s); paintFloor(c);
+  bgScale = s;
+}
+function draw() {
+  var c = ctx, s = view.s, dpr = view.dpr;
+  if (!bgScale || Math.abs(bgScale - s * dpr) > 0.001) buildBg();
+  camera();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.fillStyle = "#0d1024"; c.fillRect(0, 0, cv.width, cv.height);
+  c.drawImage(bg, Math.round(view.ox * dpr), Math.round((view.oy + WTOP * s) * dpr));
+  c.setTransform(s * dpr, 0, 0, s * dpr, view.ox * dpr, view.oy * dpr);
+  var g = game, t = g ? g.t : performance.now() / 1000;
+  // שלוליות
+  if (g) g.puddles.forEach(function (p) {
+    var gr = c.createRadialGradient(p.x - 10, p.y - 6, 4, p.x, p.y, p.r);
+    gr.addColorStop(0, "rgba(220,245,255,.85)"); gr.addColorStop(1, "rgba(120,190,240,.45)");
+    c.fillStyle = gr; c.beginPath(); c.ellipse(p.x, p.y, p.r, p.r * 0.62, 0, 0, 7); c.fill();
+    c.strokeStyle = "rgba(255,255,255,.7)"; c.lineWidth = 2; c.beginPath(); c.ellipse(p.x, p.y, p.r * (0.5 + 0.4 * ((t * 0.7) % 1)), p.r * 0.62 * (0.5 + 0.4 * ((t * 0.7) % 1)), 0, 0, 7); c.stroke();
+  });
+  // הילוה לעמדת טעינה
+  var pulse = 0.5 + 0.5 * Math.sin(t * 4);
+  c.strokeStyle = "rgba(54,224,255," + (0.25 + 0.35 * pulse) + ")"; c.lineWidth = 4; rr(c, DOCK.x - 3, DOCK.y - 3, DOCK.w + 6, DOCK.d + 6, 18); c.stroke();
+  // אובייקטים לפי עומק
+  var list = [];
+  walls.forEach(function (w) { list.push({ y: w.y + w.d, f: function () { drawWall(c, w); } }); });
+  FURN.forEach(function (f) { list.push({ y: f.y + f.d, f: function () { drawFurn(c, f, t); } }); });
+  if (g) {
+    g.items.forEach(function (it) { list.push({ y: it.y, f: function () { drawItem(c, it, t); } }); });
+    var r = g.r;
+    list.push({ y: r.y, f: function () {
+      drawRobot(c, r.x, r.y, 1.32, r.dir, r.ph, r.mv, P.skin, P.rg, t);
+      c.fillStyle = "#000"; r.carry.forEach(function (it, i) { var yy = r.y - 156 - i * 30 + Math.sin(t * 6 + i) * 1.5; c.fillStyle = "#000"; c.font = "32px serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(it.e, r.x + (i % 2 ? 6 : -6), yy); });
+      if (r.bat < 20) { c.fillStyle = "#000"; c.font = "20px serif"; c.textAlign = "center"; c.globalAlpha = 0.5 + 0.5 * Math.sin(t * 10); c.fillText("🪫", r.x + 30, r.y - 132); c.globalAlpha = 1; }
+    } });
+    if (g.dog) { var D = g.dog; list.push({ y: D.y, f: function () { drawDog(c, D.x, D.y, 1.45, D.faceL, D.ph, t); if (D.say > 0) bubble(c, D.x, D.y - 58, "וואף!", 0.9); } }); }
   }
-  setTimeout(function () { box.innerHTML = ""; }, 4500);
+  list.push({ y: KID.y, f: function () {
+    drawKid(c, KID.x, KID.y, 1.35, P.pg || "m", t, g && g.kidHappy > 0);
+    if (g && g.req) { bubble(c, KID.x, KID.y - 142, g.req.it.e, 1.15, g.req.t / 16); }
+  } });
+  list.sort(function (a, b) { return a.y - b.y; });
+  list.forEach(function (o) { o.f(); });
+  // תגיות יעד
+  if (g) {
+    var carryCats = {}; g.r.carry.forEach(function (it) { carryCats[it.cat] = 1; });
+    FURN.forEach(function (f) {
+      if (!f.dest) return; var cat = DEST[f.dest].cat; if (g.L.cats.indexOf(cat) < 0) return;
+      var on = carryCats[cat], bx = f.x + f.w / 2, by = f.y - f.h - (f.k === "fridge" || f.k === "shelf" ? 20 : 34) + (on ? Math.sin(t * 6) * 4 : 0);
+      c.globalAlpha = 1;
+      c.fillStyle = on ? "rgba(47,224,168,.97)" : "rgba(255,255,255,.92)"; c.beginPath(); c.arc(bx, by, on ? 25 : 19, 0, 7); c.fill();
+      c.strokeStyle = on ? "#fff" : "rgba(20,22,43,.35)"; c.lineWidth = 3; c.stroke();
+      c.font = (on ? 28 : 22) + "px serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(CATS[cat].e[0], bx, by + 1);
+      if (on) { c.beginPath(); c.moveTo(bx - 7, by + 20); c.lineTo(bx + 7, by + 20); c.lineTo(bx, by + 30); c.fillStyle = "rgba(47,224,168,.95)"; c.fill(); }
+      c.globalAlpha = 1;
+    });
+    g.parts.forEach(function (p) { c.globalAlpha = 1 - p.t / 0.9; c.fillStyle = p.col; c.beginPath(); c.arc(p.x, p.y, 4, 0, 7); c.fill(); });
+    c.globalAlpha = 1;
+    g.floats.forEach(function (f) {
+      c.globalAlpha = 1 - Math.max(0, f.t - 0.6) / 0.5;
+      c.font = "800 " + (f.big ? 34 : 26) + "px Rubik,Arial"; c.direction = "ltr"; c.textAlign = "center"; c.textBaseline = "middle";
+      c.lineWidth = 6; c.strokeStyle = "rgba(10,12,30,.8)"; c.strokeText(f.s, f.x, f.y); c.fillStyle = f.col; c.fillText(f.s, f.x, f.y); c.direction = "inherit";
+    });
+    c.globalAlpha = 1;
+  }
+  // ג'ויסטיק
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (joy.on && state === "play") {
+    c.fillStyle = "rgba(255,255,255,.12)"; c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = 3;
+    c.beginPath(); c.arc(joy.ox, joy.oy, 50, 0, 7); c.fill(); c.stroke();
+    var dx = joy.x - joy.ox, dy = joy.y - joy.oy, L = Math.hypot(dx, dy), m = Math.min(L, 50);
+    var kx = joy.ox + (L ? dx / L * m : 0), ky = joy.oy + (L ? dy / L * m : 0);
+    var gr2 = c.createRadialGradient(kx - 6, ky - 6, 2, kx, ky, 24); gr2.addColorStop(0, "#9fd0ff"); gr2.addColorStop(1, "#2f74e8");
+    c.fillStyle = gr2; c.beginPath(); c.arc(kx, ky, 24, 0, 7); c.fill();
+  }
+}
+function drawItem(c, it, t) {
+  var req = game.req && game.req.it === it, b = Math.sin(t * 3 + it.id * 10) * 2;
+  softShadow(c, it.x, it.y, 20, 6, 0.38);
+  if (req) { c.strokeStyle = "rgba(255,210,63," + (0.6 + 0.4 * Math.sin(t * 8)) + ")"; c.lineWidth = 4; c.beginPath(); c.ellipse(it.x, it.y, 32, 12, 0, 0, 7); c.stroke(); }
+  var age = game.t - it.born, sc = age < 0.4 ? 0.3 + age / 0.4 * 0.7 : 1;
+  c.save(); c.translate(it.x, it.y - 18 + b); c.scale(sc, sc);
+  c.font = "40px serif"; c.fillStyle = "#000"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(it.e, 0, 0);
+  c.restore();
+}
+function bubble(c, x, y, s, sc, frac) {
+  c.save(); c.translate(x, y); c.scale(sc, sc);
+  c.fillStyle = "#fff"; c.strokeStyle = "rgba(20,22,43,.25)"; c.lineWidth = 2;
+  rr(c, -30, -24, 60, 42, 16); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(-6, 17); c.lineTo(0, 28); c.lineTo(7, 17); c.fill();
+  if (frac != null) { c.strokeStyle = "#ffb020"; c.lineWidth = 4; c.beginPath(); c.arc(0, -3, 24, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac); c.stroke(); }
+  c.fillStyle = "#14162b"; c.font = (s.length > 3 ? "bold 16px Rubik,Arial" : "26px serif"); c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(s, 0, -3);
+  c.restore();
 }
 
-window.houseRobotState = function () { return { S: S, level: level(), playing: playing }; }; // לבדיקות
-if (S.pg && S.rg && S.name) startPlay(false); else show("stepKid");
+// ================== HUD ==================
+function hud() {
+  if (!game) return;
+  var g = game, r = g.r;
+  $("#tTxt").textContent = Math.ceil(g.left);
+  $("#tChip").classList.toggle("warn", g.left < 10);
+  $("#sTxt").textContent = g.score;
+  $("#lTxt").textContent = remaining();
+  var b = $("#bBar"); b.style.width = r.bat + "%"; b.style.background = r.bat < 20 ? "var(--red)" : r.bat < 45 ? "var(--sun)" : "var(--mint)";
+  $("#bChip").classList.toggle("warn", r.bat < 20);
+  var sl = "", cap = capOf();
+  for (var i = 0; i < cap; i++) sl += '<span class="' + (r.carry[i] ? "f" : "") + '">' + (r.carry[i] ? r.carry[i].e : "") + "</span>";
+  var el = $("#slots"); if (el._h !== sl) { el.innerHTML = sl; el._h = sl; }
+}
+
+// ================== לולאה ==================
+var last = 0;
+function loop(ts) {
+  var dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts;
+  if (state === "play") { update(dt); hud(); }
+  draw();
+  requestAnimationFrame(loop);
+}
+
+// ================== מסכים ==================
+function screen(id) { $$(".scr").forEach(function (s) { s.classList.toggle("on", s.id === id); }); $("#hud").classList.toggle("in", !id || id === "sPause"); }
+function coinsChip() { $("#coinsChip").textContent = "🪙 " + P.coins + "  ⭐ " + totalStars(); }
+function drawPreviews() {
+  $$("canvas[data-kid]").forEach(function (cc) { var c = cc.getContext("2d"); c.clearRect(0, 0, cc.width, cc.height); drawKid(c, cc.width / 2, cc.height - 30, 4.1, cc.dataset.kid, performance.now() / 1000, true); });
+  $$("canvas[data-bot]").forEach(function (cc) { var c = cc.getContext("2d"); c.clearRect(0, 0, cc.width, cc.height); var tt = performance.now() / 1000; drawRobot(c, cc.width / 2, cc.height - 24, 3.6, 0, tt * 6, 0.25, P.skin, cc.dataset.bot, tt); });
+}
+var prevTimer = setInterval(function () { if ($("#sKid").classList.contains("on") || $("#sBot").classList.contains("on")) drawPreviews(); }, 50);
+
+$$("[data-pg]").forEach(function (b) { b.onclick = function () { sfx.click(); P.pg = b.dataset.pg; save(); $("#botH").textContent = T("[בחר|בחרי] את הרובוט שלך"); screen("sBot"); }; });
+$$("[data-rg]").forEach(function (b) { b.onclick = function () { sfx.click(); P.rg = b.dataset.rg; save(); showMap(); }; });
+$("#backKid").onclick = function () { screen("sKid"); };
+$("#chgBtn").onclick = function () { sfx.click(); screen("sKid"); };
+
+function showMap() {
+  state = "menu"; game = null; coinsChip();
+  $("#mapH").textContent = T("איזה יום %R {מסדר|מסדרת}?");
+  $("#mapP").textContent = T("[נהג|נהגי] את %R בבית, [אסוף|אספי] את הבלגן והחזר כל דבר למקום שלו לפני שנגמר הזמן.").replace("והחזר", P.pg === "f" ? "והחזירי" : "והחזר");
+  var h = "";
+  LEVELS.forEach(function (L, i) {
+    var open = i === 0 || P.stars[i - 1] > 0;
+    h += '<button class="day" data-li="' + i + '"' + (open ? "" : " disabled") + '><div class="em">' + (open ? L.em : "🔒") + "</div><b>" + L.name + '</b><div class="st">' + (P.stars[i] ? "⭐".repeat(P.stars[i]) + "☆".repeat(3 - P.stars[i]) : open ? "☆☆☆" : "") + "</div></button>";
+  });
+  $("#days").innerHTML = h;
+  $$(".day").forEach(function (b) { b.onclick = function () { sfx.click(); showIntro(+b.dataset.li); }; });
+  screen("sMap");
+}
+var pendingLi = 0;
+function showIntro(li) {
+  pendingLi = li; var L = LEVELS[li];
+  newGame(li); state = "intro";
+  $("#introH").textContent = L.em + " " + L.name + ": " + L.n + " דברים לסדר";
+  var extra = li === 2 ? " 🐶 זהירות: הכלב מבלגן!" : li === 3 ? " 💧 יש שלוליות שמחליקים עליהן, והכלב עדיין פה." : li === 4 ? " 🎉 מסיבה! הרבה בלגן, כל הדברים." : "";
+  $("#introP").textContent = T("[סע|סעי] עם %R, [אסוף|אספי] חפצים והביאו כל אחד למקום שלו. כמה מסירות מהר אחת אחרי השנייה = קומבו!") + extra;
+  var lg2 = "";
+  L.cats.forEach(function (k) { var C = CATS[k], D = DEST[C.to]; lg2 += "<span>" + C.e.slice(0, 2).join("") + " ← " + D.name + "</span>"; });
+  $("#legend").innerHTML = lg2;
+  var touch = touchUsed || matchMedia("(pointer:coarse)").matches;
+  $("#keys").innerHTML = (touch ? "<span>👆 גוררים על המסך כדי לנסוע</span>" : "<span>⬆️⬇️⬅️➡️ או WASD לנסיעה</span><span>P הפסקה</span>") + "<span>⚡ עמדת טעינה בסלון</span><span>💬 בונוס: מה שהילד מבקש</span>";
+  screen("sIntro");
+}
+$("#goBtn").onclick = function () { sfx.click(); screen(null); state = "play"; last = performance.now(); try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} };
+function pause() { if (state !== "play") return; state = "pause"; screen("sPause"); }
+function resume() { state = "play"; last = performance.now(); screen(null); }
+$("#pauseBtn").onclick = function () { if (state === "play") pause(); };
+$("#resBtn").onclick = resume;
+$("#quitBtn").onclick = function () { showMap(); };
+
+function endLevel(win) {
+  var g = game, li = g.li; state = "end";
+  var st = 0;
+  if (win) { var f = g.left / g.L.time; st = f > 0.35 ? 3 : f > 0.15 ? 2 : 1; }
+  var coins = win ? Math.round(g.score / 4) + st * 10 : Math.round(g.score / 8);
+  P.coins += coins;
+  if (st > P.stars[li]) P.stars[li] = st;
+  if (g.score > (P.best[li] || 0)) P.best[li] = g.score;
+  save(); coinsChip();
+  if (win) { sfx.win(); } else sfx.lose();
+  $("#endH").textContent = win ? (li === LEVELS.length - 1 ? "🏆 הבית מבריק! סיימת את כל הימים!" : "🎉 הבית מסודר!") : "⏰ נגמר הזמן...";
+  $("#endStars").innerHTML = win ? [0, 1, 2].map(function (i) { return '<span class="' + (i < st ? "" : "off") + '">⭐</span>'; }).join("") : "😅";
+  $("#endP").textContent = win ? (st < 3 ? "כדי לקבל 3 כוכבים צריך לסיים מהר יותר. שדרוגים במוסך עוזרים!" : T("מהיר כמו ברק! %R {גאה|גאה} בך.")) : "נשארו " + remaining() + " דברים. נסו שוב, ואפשר לשדרג את הרובוט במוסך!";
+  $("#endStats").innerHTML = '<span class="chip">⭐ ' + g.score + ' נקודות</span><span class="chip">🔥 קומבו הכי גדול: פי ' + Math.min(5, g.best) + '</span><span class="chip">🪙 +' + coins + "</span>";
+  var b = "";
+  if (win && li < LEVELS.length - 1) b += '<button class="btn g" id="eNext">ליום הבא ▶</button>';
+  b += '<button class="btn' + (win ? " d" : " g") + '" id="eAgain">🔄 שוב</button><button class="btn p" id="eShop">🛠️ מוסך</button><button class="btn d" id="eMap">🏠 ימים</button>';
+  $("#endBtns").innerHTML = b;
+  if ($("#eNext")) $("#eNext").onclick = function () { showIntro(li + 1); };
+  $("#eAgain").onclick = function () { showIntro(li); };
+  $("#eShop").onclick = function () { openShop("end"); };
+  $("#eMap").onclick = showMap;
+  setTimeout(function () { screen("sEnd"); }, win ? 500 : 200);
+}
+
+var shopFrom = "map";
+function openShop(from) { shopFrom = from || "map"; renderShop(); screen("sShop"); }
+function renderShop() {
+  $("#shopCoins").textContent = P.coins;
+  var h = "";
+  UPS.forEach(function (u) {
+    var lv = P.up[u.k], maxed = lv >= u.max, cost = COST[lv];
+    h += '<div class="up"><span class="ic">' + u.ic + "</span><div><b>" + u.name + "</b><small>" + u.d + '</small><div class="dots">' + "●".repeat(lv) + "○".repeat(u.max - lv) + '</div></div><button class="btn g" data-up="' + u.k + '"' + (maxed || P.coins < cost ? " disabled" : "") + ">" + (maxed ? "מקסימום" : "🪙 " + cost) + "</button></div>";
+  });
+  $("#ups").innerHTML = h;
+  $$("[data-up]").forEach(function (b) { b.onclick = function () { var k = b.dataset.up, lv = P.up[k]; if (P.coins >= COST[lv]) { P.coins -= COST[lv]; P.up[k]++; save(); sfx.bonus(); renderShop(); coinsChip(); } }; });
+  var sk = "", ts = totalStars();
+  SKINS.forEach(function (S, i) {
+    sk += '<button class="skin' + (P.skin === i ? " sel" : "") + '" data-skin="' + i + '" title="' + S.name + '"><canvas width="160" height="184"></canvas>' + (ts < S.need ? '<span class="lock">🔒<span>⭐ ' + S.need + "</span></span>" : "") + "</button>";
+  });
+  $("#skins").innerHTML = sk;
+  $$("[data-skin]").forEach(function (b) {
+    var i = +b.dataset.skin, cc = b.querySelector("canvas"), c = cc.getContext("2d");
+    drawRobot(c, 80, 176, 1.55, 0, 0, 0, i, P.rg, 0);
+    b.onclick = function () { if (totalStars() >= SKINS[i].need) { P.skin = i; save(); sfx.click(); renderShop(); } };
+  });
+}
+$("#shopBtn").onclick = function () { sfx.click(); openShop("map"); };
+$("#shopBack").onclick = function () { sfx.click(); if (shopFrom === "end") screen("sEnd"); else showMap(); };
+
+// בדיקות
+window.HR = { get game() { return game; }, get state() { return state; }, P: function () { return P; }, start: function (li) { showIntro(li); $("#goBtn").click(); }, tp: function (x, y) { game.r.x = x; game.r.y = y; }, FURN: FURN };
+
+resize();
+if (P.pg && P.rg) showMap(); else screen("sKid");
+requestAnimationFrame(loop);
 })();
 </script>
 </body>
