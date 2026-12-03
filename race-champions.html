@@ -309,7 +309,7 @@ catch (e) {
   $('panel').innerHTML = '<h2>אופס</h2><p>המשחק לא הצליח להיפתח בדפדפן הזה. כדאי לנסות דפדפן אחר או לטעון את הדף מחדש.</p>';
   throw e;
 }
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
 const camera = new THREE.PerspectiveCamera(62, 1, .5, 1400);
 
@@ -621,36 +621,54 @@ function addInstanced(scene, parts, places, glow) {
 
 // עץ גלדיציה אמיתי (מקובץ race-champions-tree.js) עם קליפה ועלים שקופים
 let gleditsiaParts = null;
+// מחזיר פונקציית עדכון: עצים קרובים מפורטים, רחוקים פשוטים, ורק הקרובים מאוד מטילים צל
 function addGleditsia(scene, places) {
   if (!gleditsiaParts) {
     const b64 = (s, T) => { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new T(u.buffer); };
-    gleditsiaParts = Object.keys(window.GLEDITSIA).map(k => {
+    gleditsiaParts = {};
+    Object.keys(window.GLEDITSIA).forEach(k => {
       const d = window.GLEDITSIA[k], g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(b64(d.p, Float32Array), 3));
       g.setAttribute('uv', new THREE.BufferAttribute(b64(d.u, Float32Array), 2));
       g.setIndex(new THREE.BufferAttribute(b64(d.i, Uint16Array), 1));
       g.computeVertexNormals();
-      const t = new THREE.TextureLoader().load(d.tex); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
-      const leaf = k === 'leaf';
-      const m = new THREE.MeshLambertMaterial(leaf ? { map: t, alphaTest: .45, side: THREE.DoubleSide, color: 0xcfe8b0 } : { map: t, side: THREE.DoubleSide });
-      return { g, m, leaf, t };
+      gleditsiaParts[k] = { g, d };
     });
+    const mk = src => { const t = new THREE.TextureLoader().load(src); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; };
+    const leafTex = mk(window.GLEDITSIA.leaf.tex);
+    const P = gleditsiaParts;
+    P.leaf.t = P.leafLo.t = leafTex;
+    P.leaf.m = P.leafLo.m = new THREE.MeshLambertMaterial({ map: leafTex, alphaTest: .45, side: THREE.DoubleSide, color: 0xcfe8b0 });
+    P.bark6.t = mk(window.GLEDITSIA.bark6.tex); P.bark5.t = mk(window.GLEDITSIA.bark5.tex);
+    P.bark6.m = new THREE.MeshLambertMaterial({ map: P.bark6.t, side: THREE.DoubleSide }); P.bark5.m = new THREE.MeshLambertMaterial({ map: P.bark5.t, side: THREE.DoubleSide });
+    P.depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: leafTex, alphaTest: .45, side: THREE.DoubleSide });
+    P.ghost = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   }
-  const mm = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
-  gleditsiaParts.forEach(({ g, m, leaf, t }) => {
-    const im = new THREE.InstancedMesh(g, m, places.length);
-    places.forEach((pl, i) => { q.setFromAxisAngle(up, pl.rot); mm.compose(new THREE.Vector3(pl.x, 0, pl.z), q, new THREE.Vector3(pl.s, pl.s, pl.s)); im.setMatrixAt(i, mm); });
-    im.frustumCulled = false; scene.add(im);
-    if (!leaf) { im.castShadow = true; return; }
-    // צל העלים: עותק בלתי נראה עם חלק מהעלים בלבד (חוסך עבודה), עם חיתוך שקוף לפי תמונת העלה
-    const pg = new THREE.BufferGeometry();
-    for (const k in g.attributes) pg.setAttribute(k, g.attributes[k]);
-    pg.setIndex(g.index); pg.setDrawRange(0, Math.floor(g.index.count * .5 / 3) * 3);
-    const sp = new THREE.InstancedMesh(pg, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), places.length);
-    sp.instanceMatrix = im.instanceMatrix; sp.frustumCulled = false; sp.castShadow = true;
-    sp.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: .45, side: THREE.DoubleSide });
-    scene.add(sp);
-  });
+  const P = gleditsiaParts, n = places.length, q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
+  const mats = places.map(pl => { q.setFromAxisAngle(up, pl.rot); return new THREE.Matrix4().compose(new THREE.Vector3(pl.x, 0, pl.z), q, new THREE.Vector3(pl.s, pl.s, pl.s)); });
+  const inst = (g, m, cast, shadowMat) => { const im = new THREE.InstancedMesh(g, m, n); im.frustumCulled = false; im.count = 0; im.castShadow = cast; if (shadowMat) im.customDepthMaterial = shadowMat; scene.add(im); return im; };
+  const part = (g, frac) => { // עותק קל של הגאומטריה לצל (חלק מהמשולשים)
+    const pg = new THREE.BufferGeometry(); for (const k in g.attributes) pg.setAttribute(k, g.attributes[k]);
+    pg.setIndex(g.index); pg.setDrawRange(0, Math.floor(g.index.count * frac / 3) * 3); return pg;
+  };
+  const all = [inst(P.bark6.g, P.bark6.m), inst(P.bark5.g, P.bark5.m)];
+  const hi = inst(P.leaf.g, P.leaf.m), lo = inst(P.leafLo.g, P.leafLo.m);
+  const near = [inst(P.bark6.g, P.ghost, true), inst(P.bark5.g, P.ghost, true), inst(part(P.leaf.g, .5), P.ghost, true, P.depth)];
+  const HI2 = 80 * 80, BARK2 = 210 * 210, FAR2 = 400 * 400, SH2 = 85 * 85;
+  let tick = 0;
+  return (px, pz, force) => {
+    if (!force && ++tick % 8) return;
+    let na = 0, nh = 0, nl = 0, nn = 0;
+    for (let i = 0; i < n; i++) {
+      const dx = places[i].x - px, dz = places[i].z - pz, d2 = dx * dx + dz * dz;
+      if (d2 > FAR2) continue;
+      const m = mats[i];
+      if (d2 < BARK2) { all[0].setMatrixAt(na, m); all[1].setMatrixAt(na, m); na++; }
+      if (d2 < HI2) hi.setMatrixAt(nh++, m); else lo.setMatrixAt(nl++, m);
+      if (d2 < SH2) { near[0].setMatrixAt(nn, m); near[1].setMatrixAt(nn, m); near[2].setMatrixAt(nn, m); nn++; }
+    }
+    [[all[0], na], [all[1], na], [hi, nh], [lo, nl], [near[0], nn], [near[1], nn], [near[2], nn]].forEach(([o, c]) => { o.count = c; o.instanceMatrix.needsUpdate = true; });
+  };
 }
 // דשא בלי חזרתיות: כל משבצת מסתובבת לכיוון אקראי, והמשבצות השכנות מתערבבות בצורה חלקה
 function antiTile(material, mean) {
@@ -688,7 +706,7 @@ function shadowCar(g) {
     if (!o.isMesh) return;
     const m = o.material;
     if (m && m.isMeshBasicMaterial && m.transparent && m.color.getHex() === 0) o.visible = false; // הצל הישן הצבוע
-    else { o.castShadow = true; o.receiveShadow = true; }
+    else o.castShadow = true;
   });
 }
 function buildWorld(def, opts) {
@@ -698,8 +716,8 @@ function buildWorld(def, opts) {
   scene.fog = new THREE.Fog(photo ? 0xa3d5ef : def.sky, 160, 560);
   scene.add(new THREE.HemisphereLight(0xffffff, def.night ? 0x333366 : 0x777766, def.night ? .7 : .85));
   const sun = new THREE.DirectionalLight(def.night ? 0xaab4ff : 0xfff3dd, def.night ? .4 : 1.0); sun.position.set(60, 100, 30); scene.add(sun); scene.add(sun.target);
-  sun.castShadow = true; sun.shadow.mapSize.set(isTouch ? 2048 : 4096, isTouch ? 2048 : 4096);
-  Object.assign(sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 10, far: 400 }); sun.shadow.camera.updateProjectionMatrix();
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -50, right: 50, top: 50, bottom: -50, near: 20, far: 260 }); sun.shadow.camera.updateProjectionMatrix();
   sun.shadow.bias = -.0004; sun.shadow.normalBias = .3;
   scene.children[0].intensity = def.night ? .7 : .6;
   let groundMat = mat(def.ground);
@@ -770,7 +788,8 @@ function buildWorld(def, opts) {
     if (farFromRoad(x, z, need) && places.every(o => (o.x - x) ** 2 + (o.z - z) ** 2 > (def.night ? 110 : 36)))
       places.push({ x, z, rot: def.night ? 0 : rand() * TAU, s: .75 + rand() * .65 });
   }
-  if (def.deco === 'tree' && window.GLEDITSIA) addGleditsia(scene, places.slice(0, 45).map(p => Object.assign({}, p, { s: p.s * 1.5 })));
+  let trees = null;
+  if (def.deco === 'tree' && window.GLEDITSIA) { trees = addGleditsia(scene, places.slice(0, 130).map(p => Object.assign({}, p, { s: p.s * 1.9 }))); trees(0, 0, true); }
   else addInstanced(scene, DECO[def.deco], places, def.night);
 
   // קו סיום ושער
@@ -841,7 +860,7 @@ function buildWorld(def, opts) {
     const m = new THREE.Mesh(pg, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
     m.visible = false; scene.add(m); parts.push({ m, life: 0 });
   }
-  return { tr, scene, items, parts, sun };
+  return { tr, scene, items, parts, sun, trees };
 }
 
 /* ───────── מרוץ ───────── */
@@ -887,7 +906,7 @@ function startRace(trackIdx, challenge) {
   keys.clear(); resize(); updateCamera(1);
   if (!isTouch) toast('חץ למעלה: גז · חצים: היגוי · רווח: ניטרו · H: מצלמה', 4);
 }
-let toastT = 0;
+let toastT = 0, shadowFrame = 0;
 function toast(text, secs = 1.4) { $('toast').textContent = text; $('toast').style.opacity = 1; toastT = secs; }
 
 function placeCar(c) {
@@ -1243,6 +1262,7 @@ function updateCamera(k) {
   camera.lookAt(...at(to));
   { const t = R.sun.target.position, sx = Math.round(me.x / 8) * 8, sz = Math.round(me.z / 8) * 8; // קפיצות גסות מונעות רעידות של הצל
     t.set(sx, 0, sz); R.sun.position.set(sx + 60, 100, sz + 30); R.sun.target.updateMatrixWorld(); }
+  if (R.trees) R.trees(me.x, me.z);
   me.mesh.visible = S.cam !== 3; // במושב הנהג המכונית שלנו לא מסתירה את הכביש
   const fov = (tall ? 74 : 62) + (R.nitroOn || me.boost > 0 ? 11 : 0);
   camera.fov = lerp(camera.fov, fov, Math.min(1, k * .8)); camera.updateProjectionMatrix();
@@ -1366,6 +1386,7 @@ function frame(now) {
       sfx.engine(Math.abs(race.me.speed), race.state === 'run', race.nitroOn);
     }
     updateHud();
+    renderer.shadowMap.needsUpdate = (shadowFrame++ & 1) === 0; // צל מתעדכן כל פריים שני - חוסך חצי מהעבודה בלי הבדל לעין
     renderer.render(race.scene, camera);
   } else {
     showCar.rotation.y += dt * .5;
