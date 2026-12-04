@@ -173,6 +173,7 @@ h2{font-family:var(--display);font-weight:400;font-size:1.7rem;margin:0}
 <script src="race-champions-bugatti.js"></script>
 <script src="race-champions-tree.js"></script>
 <script src="race-champions-hills.js"></script>
+<script src="race-champions-gas.js"></script>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -734,6 +735,19 @@ function shadowCar(g) {
     else o.castShadow = true;
   });
 }
+// מיכל דלק אמיתי לבלוני הניטרו (מקובץ race-champions-gas.js)
+const gasMat = new THREE.MeshPhongMaterial({ color: 0xe85a0c, shininess: 60, specular: 0x886644, emissive: 0x3a1400 });
+let gasGeo = null;
+function gasGeometry() {
+  if (gasGeo) return gasGeo;
+  const d = window.GAS_CAN, bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(new Int16Array(bytes(d.p)), v => v / d.q), 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(bytes(d.n)), 3, true));
+  g.setIndex(new THREE.BufferAttribute(new Uint16Array(bytes(d.i)), 1));
+  g.userData.shared = true;
+  return gasGeo = g;
+}
 function buildWorld(def, opts) {
   const tr = buildTrackPath(def), scene = new THREE.Scene(), rand = rng(7 + TRACKS.indexOf(def) * 91);
   const photo = def.id === 'park';
@@ -859,9 +873,12 @@ function buildWorld(def, opts) {
   }
   for (let g = 0; g < 4; g++) {
     const o = new THREE.Group();
-    mesh(o, geoCyl, mat(0x2fd1a0, { emissive: 0x0a5540 }), 0, 0, 0).scale.set(.75, 1.8, .75);
-    mesh(o, geoCyl, mat(0xffffff), 0, 1.1, 0).scale.set(.35, .4, .35);
-    box(o, 1.6, .5, 1.6, mat(0xff5fa2, { emissive: 0x551030 }), 0, 0, 0);
+    if (window.GAS_CAN) mesh(o, gasGeometry(), gasMat, 0, -.4, 0);
+    else {
+      mesh(o, geoCyl, mat(0x2fd1a0, { emissive: 0x0a5540 }), 0, 0, 0).scale.set(.75, 1.8, .75);
+      mesh(o, geoCyl, mat(0xffffff), 0, 1.1, 0).scale.set(.35, .4, .35);
+      box(o, 1.6, .5, 1.6, mat(0xff5fa2, { emissive: 0x551030 }), 0, 0, 0);
+    }
     o.position.y = 1.5; add('can', tr.len * (g + .8) / 4, lanes[Math.floor(rand() * 3)], o);
   }
   const hazard = (type, count, offset, make) => {
@@ -1330,6 +1347,7 @@ function show(v) {
     P.appendChild(el('p', 'help', isTouch ? 'בטלפון המכונית נוסעת לבד. לוחצים על החצים כדי לפנות.' : 'חץ למעלה: גז · חץ למטה: בלם · חצים לצדדים: היגוי<br>רווח: ניטרו · P: הפסקה · H: זווית צפייה'));
     // קרדיט למעצב המודל: חובה לפי הרישיון
     Object.values(MODELS).forEach(m => { if (m.data) P.appendChild(el('p', 'credit', m.credit)); });
+    P.appendChild(el('p', 'credit', `Nitro can: free "Gas gallon" 3D model from ${link('https://www.cgtrader.com/', 'CGTrader')}. Modified for this game.`));
   } else if (v === 'tracks') {
     head('בחירת מסלול');
     TRACKS.forEach((t, i) => {
