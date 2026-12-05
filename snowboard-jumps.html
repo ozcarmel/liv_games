@@ -78,6 +78,7 @@
     padding: .2em .8em; font-weight: 700; box-shadow: 2px 2px 0 var(--ink); white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
+  .hud .mute { pointer-events: auto; cursor: pointer; font-family: inherit; font-size: inherit; color: inherit; margin-inline-start: auto; }
   .chip.score { background: var(--sun); font-family: var(--display); font-weight: 400; }
 
   .trick {
@@ -145,6 +146,7 @@
     <span class="chip" id="hMeters">0 מ׳</span>
     <span class="chip" id="hLives">❤️❤️❤️</span>
     <span class="chip" id="hBest">שיא: 0</span>
+    <button class="chip mute" id="hMute" type="button" tabindex="-1" aria-label="הפעלה והשתקה של הצלילים">🔊</button>
   </div>
   <div class="trick" id="trick" aria-live="polite"></div>
 
@@ -156,6 +158,7 @@
         <div><kbd>רווח</kbd> / <kbd>↑</kbd> קפיצה (גם מעל מכשולים)</div>
         <div><kbd>←</kbd> סלטה אחורה &nbsp; <kbd>→</kbd> סלטה קדימה</div>
         <div>בטלפון: הכפתורים שמתחת למסך</div>
+        <div><kbd>M</kbd> או 🔊 למעלה: השתקה</div>
       </div>
       <p>אל תתנגשו בסלעים ובאנשי השלג, ותנחתו עם הלוח ישר על ההר. יש לכם 3 חיים ❤️</p>
       <button class="big" id="startBtn" type="button">יוצאים לדרך!</button>
@@ -239,6 +242,80 @@
     for (var i = 0; i < n; i++) parts.push({ x: x, y: y, vx: -rnd(0.5, 3) - (up ? 0 : 0), vy: -rnd(0.5, up ? 4.5 : 2.5), life: rnd(14, 28) });
   }
 
+
+  // ===== צלילים בסגנון מחשבי פעם: גלי ריבוע, מדרגות בגובה הצליל, חריקות ורעש חד־ביט =====
+  var Snd = (function () {
+    var ac = null, master, noiseBuf, scrapeGain, muted = false;
+    try { muted = localStorage.getItem("snowboardMute") === "1"; } catch (e) {}
+    function init() {
+      if (ac) { if (ac.state === "suspended") ac.resume(); return; }
+      var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+      try { ac = new C(); } catch (e) { ac = null; return; }
+      master = ac.createGain(); master.gain.value = muted ? 0 : 0.45; master.connect(ac.destination);
+      // רעש "קראנצ'י": ערך אקראי של ‎+1/-1‎ שמוחזק כמה דגימות, כמו דגימה בקצב נמוך
+      var len = ac.sampleRate * 2, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+      var hold = 1, stepN = Math.max(1, Math.floor(ac.sampleRate / 5000));
+      for (var i = 0; i < len; i++) { if (i % stepN === 0) hold = Math.random() < 0.5 ? -1 : 1; d[i] = hold; }
+      noiseBuf = buf;
+      // חריקת הלוח על השלג: רעש מתמשך שעוצמתו תלויה במהירות
+      var src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
+      var bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1900; bp.Q.value = 0.9;
+      scrapeGain = ac.createGain(); scrapeGain.gain.value = 0;
+      src.connect(bp); bp.connect(scrapeGain); scrapeGain.connect(master); src.start();
+    }
+    // צליל ריבועי שגובהו יורד/עולה במדרגות (כמו רמקול של מחשב), עם רעד אקראי לחריקה
+    function tone(type, f0, f1, dur, vol, delay, jit) {
+      if (!ac || muted) return;
+      var t = ac.currentTime + (delay || 0), o = ac.createOscillator(), g = ac.createGain();
+      o.type = type;
+      var steps = Math.max(2, Math.round(dur * 28));
+      for (var i = 0; i < steps; i++) {
+        var f = f0 + (f1 - f0) * i / (steps - 1);
+        if (jit) f *= 1 + (Math.random() - 0.5) * jit / 100;
+        o.frequency.setValueAtTime(f, t + dur * i / steps);
+      }
+      g.gain.setValueAtTime(vol, t); g.gain.setValueAtTime(vol, t + dur * 0.75); g.gain.linearRampToValueAtTime(0, t + dur);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.03);
+    }
+    function noise(dur, vol, freq, delay) {
+      if (!ac || muted) return;
+      var t = ac.currentTime + (delay || 0), s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+      s.buffer = noiseBuf; f.type = "bandpass"; f.frequency.value = freq; f.Q.value = 0.7;
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random()); s.stop(t + dur + 0.02);
+    }
+    function melody(notes, dur, vol, type) { notes.forEach(function (n, i) { tone(type || "square", n, n, dur, vol, i * dur * 0.95); }); }
+    return {
+      init: init,
+      get muted() { return muted; },
+      toggle: function () {
+        muted = !muted; try { localStorage.setItem("snowboardMute", muted ? "1" : "0"); } catch (e) {}
+        init(); if (master) master.gain.value = muted ? 0 : 0.45;
+        if (!muted) tone("square", 600, 900, 0.08, 0.15);
+        return muted;
+      },
+      hop: function () { tone("square", 240, 760, 0.16, 0.16, 0, 25); noise(0.06, 0.1, 2500); },
+      launch: function () { tone("square", 180, 950, 0.32, 0.18, 0, 40); tone("square", 90, 470, 0.32, 0.1, 0, 40); noise(0.14, 0.14, 1200); },
+      twirl: function (acc) { tone("square", 420 + Math.min(900, Math.abs(acc) * 110), 380 + Math.min(900, Math.abs(acc) * 110), 0.05, 0.07); },
+      land: function (big) { noise(big ? 0.22 : 0.12, big ? 0.4 : 0.25, 500); tone("square", 150, 55, 0.14, 0.22); },
+      trick: function (flips, perfect) {
+        var n = [523, 659, 784, 1047, 1319]; n = n.slice(0, Math.min(5, flips + 2));
+        if (perfect) n.push(1568);
+        melody(n, 0.075, 0.14);
+      },
+      crash: function () {
+        tone("sawtooth", 520, 45, 0.7, 0.22, 0, 120); tone("square", 300, 60, 0.6, 0.12, 0.05, 80);
+        noise(0.55, 0.4, 700); noise(0.3, 0.3, 300, 0.25);
+      },
+      start: function () { melody([392, 523, 659, 784, 1047], 0.09, 0.14); },
+      over: function () { melody([523, 466, 392, 330, 262], 0.2, 0.16, "square"); tone("sawtooth", 130, 50, 0.6, 0.15, 1.0, 60); },
+      scrape: function (on, speed) {
+        if (!ac || !scrapeGain) return;
+        scrapeGain.gain.setTargetAtTime(on && !muted ? 0.035 + speed * 0.006 : 0, ac.currentTime, 0.04);
+      }
+    };
+  })();
+
   // ===== הודעות טריק =====
   var trickEl = document.getElementById("trick");
   function say(main, sub) {
@@ -251,7 +328,7 @@
   // ===== עדכון =====
   function crash() {
     p.crash = 1; p.air = false; p.vx *= 0.85; p.spin = 0.35 * (p.rotAcc < 0 ? -1 : 1);
-    lives--; combo = 0; spray(p.x, p.y, 18, true);
+    lives--; combo = 0; spray(p.x, p.y, 18, true); Snd.crash();
     say("אוי! נפלנו 💫");
   }
 
@@ -260,17 +337,18 @@
     if (Math.abs(diff) >= 0.85 && p.airT >= 8) { p.y = ground; crash(); return; }
     var flips = Math.floor(Math.abs(p.rotAcc) / TAU + 0.2), back = p.rotAcc < 0;
     p.air = false; p.y = ground; p.rot = a; p.ld = ground - h(p.x - p.vx);
-    if (p.airT >= 8) spray(p.x, p.y, 10, true);
+    if (p.airT >= 8) { spray(p.x, p.y, 10, true); Snd.land(p.airT > 30); }
     if (p.airT >= 24 || flips > 0) {
       var perfect = Math.abs(diff) < 0.25, pts = flips * 100 + Math.floor(p.airT / 10) * 5 + (perfect ? 50 : 0);
       if (flips > 0) combo++;
       var mult = flips > 0 ? Math.min(3, 1 + 0.5 * (combo - 1)) : 1;
       pts = Math.round(pts * mult); trickScore += pts;
       if (flips > 0) {
-        p.vx += 0.8 + flips * 0.4;
+        p.vx += 0.8 + flips * 0.4; Snd.trick(flips, perfect);
         var names = ["", back ? "סלטה אחורה!" : "סלטה קדימה!", "דאבל סלטה!", "טריפל סלטה!!!"];
         say(names[Math.min(3, flips)], "+" + pts + (mult > 1 ? "  ·  ×" + mult : "") + (perfect ? "  ·  נחיתה מושלמת" : ""));
       } else if (pts > 0) {
+        Snd.trick(0, perfect);
         say(perfect ? "נחיתה מושלמת!" : "קפיצה יפה!", "+" + pts);
       }
     }
@@ -304,10 +382,10 @@
 
       if (!p.air) {
         p.vx += (tgt - p.vx) * 0.02;
-        if (jumpBuf > 0) { jumpBuf = 0; p.air = true; p.vy = p.ld - 6.6; p.rotAcc = 0; p.airT = 0; spray(p.x, p.y, 5, true); }
+        if (jumpBuf > 0) { jumpBuf = 0; p.air = true; p.vy = p.ld - 6.6; p.rotAcc = 0; p.airT = 0; spray(p.x, p.y, 5, true); Snd.hop(); }
         else {
           var nx = p.x + p.vx, ty = h(nx), d = ty - p.y;
-          if (d - p.ld > 7) { p.air = true; p.vy = p.ld; p.x = nx; p.y += p.vy; p.rotAcc = 0; p.airT = 0; }
+          if (d - p.ld > 7) { p.air = true; p.vy = p.ld; p.x = nx; p.y += p.vy; p.rotAcc = 0; p.airT = 0; Snd.launch(); }
           else { p.x = nx; p.y = ty; p.ld = d; }
           p.rot += (slopeAt(p.x) - p.rot) * 0.35;
           if (frame % 2 === 0) spray(p.x - 12, p.y - 1, 1, false);
@@ -316,7 +394,7 @@
       if (p.air) {
         if (jumpBuf > 0) jumpBuf--;
         p.airT++; p.vy += G; p.x += p.vx; p.y += p.vy;
-        if (rin) { p.rot += rin * ROT; p.rotAcc += rin * ROT; }
+        if (rin) { p.rot += rin * ROT; p.rotAcc += rin * ROT; if (p.airT % 4 === 0) Snd.twirl(p.rotAcc); }
         else if (Math.abs(p.rotAcc) < 2) p.rot += wrap(LAND_A - p.rot) * 0.06; // עזרה קלה להתיישר לנחיתה
         var g = h(p.x);
         if (p.y >= g) land(g);
@@ -330,6 +408,7 @@
       }
     }
 
+    Snd.scrape(!p.air && !p.crash, p.vx);
     score = meters + trickScore;
     camX = p.x - 280;
     camY += (p.y - 300 - camY) * 0.12;
@@ -337,7 +416,7 @@
   }
 
   function gameOver() {
-    state = "over";
+    state = "over"; Snd.scrape(false, 0); Snd.over();
     var isBest = score > best;
     if (isBest) { best = score; try { localStorage.setItem("snowboardBest", String(best)); } catch (e) {} }
     document.getElementById("fScore").textContent = score.toLocaleString("he-IL");
@@ -493,7 +572,7 @@
   // ===== קלט =====
   var startBox = document.getElementById("startBox"), overBox = document.getElementById("overBox");
   function begin() {
-    reset(); state = "play"; startBox.hidden = true; overBox.hidden = true; trickEl.classList.remove("show"); last = {}; hud();
+    Snd.init(); Snd.start(); reset(); state = "play"; startBox.hidden = true; overBox.hidden = true; trickEl.classList.remove("show"); last = {}; hud();
   }
   document.getElementById("startBtn").addEventListener("click", begin);
   document.getElementById("againBtn").addEventListener("click", begin);
@@ -501,12 +580,13 @@
   window.addEventListener("keydown", function (e) {
     var k = e.key;
     if ([" ", "ArrowUp", "ArrowLeft", "ArrowRight", "ArrowDown"].indexOf(k) >= 0) e.preventDefault();
+    if (k === "m" || k === "M") { Snd.toggle(); showMute(); return; }
     if (k === "Enter" && state !== "play" && e.target.tagName !== "BUTTON") { begin(); return; }
     if (k === " " || k === "ArrowUp" || k === "w") { if (!e.repeat && state === "play") jumpEdge(); return; }
     keys[k] = true;
   });
   window.addEventListener("keyup", function (e) { keys[e.key] = false; });
-  window.addEventListener("blur", function () { keys = {}; pad.back = pad.fwd = false; setPads(); });
+  window.addEventListener("blur", function () { Snd.scrape(false, 0); keys = {}; pad.back = pad.fwd = false; setPads(); });
 
   var btns = document.querySelectorAll(".ctl");
   function setPads() { btns.forEach(function (b) { var a = b.dataset.act; b.classList.toggle("on", (a === "back" && pad.back) || (a === "fwd" && pad.fwd)); }); }
@@ -522,6 +602,11 @@
   });
   // נגיעה בהר עצמו = קפיצה
   cv.addEventListener("pointerdown", function (e) { e.preventDefault(); if (state === "play") jumpEdge(); });
+
+  var muteBtn = document.getElementById("hMute");
+  function showMute() { muteBtn.textContent = Snd.muted ? "🔇" : "🔊"; }
+  muteBtn.addEventListener("click", function () { Snd.toggle(); showMute(); muteBtn.blur(); });
+  showMute();
 
   // ===== לולאה =====
   for (var n = 0; n < 60; n++) flakes.push({ x: Math.random() * W, y: Math.random() * H, v: rnd(0.6, 2), r: rnd(1, 2.6) });
