@@ -2,7 +2,7 @@
 <html lang="he" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>מירוץ האלפים – משחק סקי תלת־ממד</title>
+<title>אלפיין ראן – משחק סקי תלת־ממד</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -683,7 +683,7 @@ function icon(v){
 }
 function showMenu(){
   state='menu';hud.style.display='none';ovl.classList.remove('hide');vig.style.opacity=0;
-  let h='<div class="eyebrow">סקי תלת־ממד</div><h1>מירוץ<em>האלפים</em></h1><div class="sub">בחרו מסלול – מעבירים עכבר לתצוגה מקדימה, לוחצים כדי לצלול פנימה</div><div class="cards">';
+  let h='<div class="eyebrow">סקי תלת־ממד</div><h1>אלפיין<em>ראן</em></h1><div class="sub">בחרו מסלול – מעבירים עכבר לתצוגה מקדימה, לוחצים כדי לצלול פנימה</div><div class="cards">';
   for(const k of Object.keys(LEVELS)){const v=LEVELS[k],b=best(k);
     h+=`<div class="card glass" data-k="${k}" style="--c:${v.hex}">${icon(v)}<h3>${v.name}</h3><div style="font-size:12px;letter-spacing:1px;opacity:.9">${v.tag}</div>
     <div class="d">${v.desc}<br>${v.len} מ׳ · שיפוע ${Math.round(v.slope*100)}% · רוחב ${v.hw*2} מ׳</div><div class="b">${b?'שיא: '+fmt(b):'עוד אין זמן'}</div></div>`;}

@@ -1,0 +1,3 @@
+מדביקים את השורה הזו ב-index.html, מיד אחרי השורה var games = [  (לפני השורה של "ממלכת הפרווה"):
+
+    { key: "alpine-run", name: "אלפיין ראן", creator: "גילי", image: "alpine-run-upload/alpine-run.jpg", url: "alpine-run-upload/alpine-run.html" },
