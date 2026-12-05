@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Alpine Run – 3D Ski Prototype</title>
+<title>מירוץ האלפים – משחק סקי תלת־ממד</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -89,6 +89,13 @@
   #help kbd{padding:0 4px;font-size:9px}
   #chg{bottom:44px;width:120px;height:5px}
   #vig{background:radial-gradient(ellipse at center,transparent 55%,rgba(220,235,255,.3) 100%)}
+  html[lang=he] *{letter-spacing:0!important}
+  #ovl,#help,.res,.keys,.card,.tod,#off,#score,#badge{direction:rtl}
+  h1 em{margin-left:0;margin-right:18px}
+  h1{font-weight:700;font-size:72px}
+  .sub{max-width:760px;text-align:center}
+  kbd{direction:ltr;display:inline-block}
+  #score b{margin-left:0;margin-right:6px}
 </style>
 </head>
 <body>
@@ -97,14 +104,14 @@
 <div id="hud">
   <div id="badge" class="glass"><i id="bdot"></i><span id="bname"></span></div>
   <div id="tm" class="glass">00:00.0</div>
-  <div id="score" class="glass">TRICKS <b id="scv">0</b></div>
+  <div id="score" class="glass">טריקים <b id="scv">0</b></div>
   <div id="chg"><i id="chgf"></i></div>
   <div id="mapw" class="glass"><canvas id="mini" width="90" height="240"></canvas><span id="pct">0%</span></div>
-  <div id="spd" class="glass"><b id="spdv">0</b><small>KM/H</small><div class="gauge"><i id="gfill"></i></div></div>
-  <div id="off">OFF PISTE – deep snow!</div>
+  <div id="spd" class="glass"><b id="spdv">0</b><small>קמ״ש</small><div class="gauge"><i id="gfill"></i></div></div>
+  <div id="off">מחוץ למסלול – שלג עמוק!</div>
   <div id="toast"></div>
   <div id="count"></div>
-  <div id="help" class="glass"><kbd>A</kbd><kbd>D</kbd> steer · <kbd>S</kbd> brake · <kbd>W</kbd> tuck · <kbd>Space</kbd> hop · in air <kbd>A</kbd>/<kbd>D</kbd> flip · <kbd>F</kbd> view · <kbd>T</kbd> time · <kbd>R</kbd> restart · <kbd>M</kbd> sound · <kbd>Esc</kbd> menu</div>
+  <div id="help" class="glass"><kbd>A</kbd><kbd>D</kbd> סיבוב · <kbd>S</kbd> בלימה · <kbd>W</kbd> התכווצות · <kbd>רווח</kbd> קפיצה · באוויר <kbd>A</kbd>/<kbd>D</kbd> סלטה · <kbd>F</kbd> מצלמה · <kbd>T</kbd> שעה ביום · <kbd>R</kbd> התחלה מחדש · <kbd>M</kbd> צליל · <kbd>Esc</kbd> תפריט</div>
 </div>
 <div id="ovl"></div>
 
@@ -119,7 +126,7 @@
    ===================================================================== */
 const canvas=document.getElementById('gl');
 const gl=canvas.getContext('webgl2',{antialias:false,powerPreference:'high-performance',depth:true});
-if(!gl){document.body.innerHTML='<h2 style="padding:40px">This game needs WebGL2 – please use a recent Chrome / Edge / Firefox.</h2>';throw new Error('no webgl2');}
+if(!gl){document.body.innerHTML='<h2 style="padding:40px">המשחק צריך WebGL2 – אפשר להשתמש בדפדפן עדכני כמו Chrome, Edge או Firefox.</h2>';throw new Error('no webgl2');}
 
 /* ---------- math ---------- */
 const M={
@@ -355,11 +362,11 @@ void main(){
 
 /* ---------- levels ---------- */
 const LEVELS={
-  green:{name:'Meadow Glide',tag:'GREEN · Easy',hex:'#2fc74d',col:[.18,.78,.30],slope:.13,hw:15,len:1100,A1:16,A2:3,mog:0,rockGap:0,kick:[],seed:11,desc:'Wide, gentle, groomed.'},
-  blue:{name:'Crystal Cruise',tag:'BLUE · Intermediate',hex:'#2f7be8',col:[.18,.45,.92],slope:.20,hw:12,len:1250,A1:22,A2:6,mog:.10,rockGap:85,kick:[300,720,1020],seed:23,desc:'Rolling turns, a few rocks and kickers.'},
-  red:{name:'Eagle Run',tag:'RED · Advanced',hex:'#e5322d',col:[.90,.17,.14],slope:.30,hw:9.5,len:1350,A1:28,A2:8,mog:.26,rockGap:45,kick:[220,520,820,1120],seed:37,desc:'Steep, narrow and bumpy.'},
-  black:{name:'Devil\'s Drop',tag:'BLACK · Expert',hex:'#15151a',col:[.06,.06,.08],slope:.43,hw:7.5,len:1450,A1:34,A2:11,mog:.5,rockGap:24,kick:[200,430,660,920,1210],seed:53,desc:'Brutal drops, moguls and boulders.'},
-  summit:{name:'Summit Couloir',tag:'DOUBLE BLACK · Extreme',hex:'#a855f7',col:[.66,.33,.97],slope:.52,hw:8,len:1500,A1:30,A2:12,mog:.38,rockGap:18,kick:[250,520,800,1100,1350],seed:71,alpine:true,desc:'High above the treeline: sheer, icy, rock spires.'}
+  green:{name:'גלישת האחו',tag:'ירוק · קל',hex:'#2fc74d',col:[.18,.78,.30],slope:.13,hw:15,len:1100,A1:16,A2:3,mog:0,rockGap:0,kick:[],seed:11,desc:'רחב, מתון ומסודר.'},
+  blue:{name:'שיוט הקריסטל',tag:'כחול · בינוני',hex:'#2f7be8',col:[.18,.45,.92],slope:.20,hw:12,len:1250,A1:22,A2:6,mog:.10,rockGap:85,kick:[300,720,1020],seed:23,desc:'עיקולים, כמה סלעים ומקפצות.'},
+  red:{name:'מסלול הנשר',tag:'אדום · מתקדם',hex:'#e5322d',col:[.90,.17,.14],slope:.30,hw:9.5,len:1350,A1:28,A2:8,mog:.26,rockGap:45,kick:[220,520,820,1120],seed:37,desc:'תלול, צר ומלא מהמורות.'},
+  black:{name:'צניחת השטן',tag:'שחור · מומחים',hex:'#15151a',col:[.06,.06,.08],slope:.43,hw:7.5,len:1450,A1:34,A2:11,mog:.5,rockGap:24,kick:[200,430,660,920,1210],seed:53,desc:'צניחות חדות, מהמורות וסלעים גדולים.'},
+  summit:{name:'ערוץ הפסגה',tag:'שחור כפול · אקסטרים',hex:'#a855f7',col:[.66,.33,.97],slope:.52,hw:8,len:1500,A1:30,A2:12,mog:.38,rockGap:18,kick:[250,520,800,1100,1350],seed:71,alpine:true,desc:'גבוה מעל קו העצים: תלול, קפוא וצוקי סלע.'}
 };
 let L=null;
 const cx=t=>L.A1*Math.sin(t/75)+L.A2*Math.sin(t/29+1.3);
@@ -676,11 +683,11 @@ function icon(v){
 }
 function showMenu(){
   state='menu';hud.style.display='none';ovl.classList.remove('hide');vig.style.opacity=0;
-  let h='<div class="eyebrow">3D SKI · PROTOTYPE</div><h1>ALPINE<em>RUN</em></h1><div class="sub">Choose a piste — hover to preview, click to drop in</div><div class="cards">';
+  let h='<div class="eyebrow">סקי תלת־ממד</div><h1>מירוץ<em>האלפים</em></h1><div class="sub">בחרו מסלול – מעבירים עכבר לתצוגה מקדימה, לוחצים כדי לצלול פנימה</div><div class="cards">';
   for(const k of Object.keys(LEVELS)){const v=LEVELS[k],b=best(k);
     h+=`<div class="card glass" data-k="${k}" style="--c:${v.hex}">${icon(v)}<h3>${v.name}</h3><div style="font-size:12px;letter-spacing:1px;opacity:.9">${v.tag}</div>
-    <div class="d">${v.desc}<br>${v.len} m · ${Math.round(v.slope*100)}% avg · ${v.hw*2} m wide</div><div class="b">${b?'Best '+fmt(b):'No time yet'}</div></div>`;}
-  h+='</div><div class="tod"><span>TIME</span>'+Object.keys(TODS).map(k=>`<button class="chip${k===todKey?' on':''}" data-t="${k}">${TODS[k].name}</button>`).join('')+'</div><div class="keys"><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> steer &nbsp; <kbd>S</kbd>/<kbd>↓</kbd> brake &nbsp; <kbd>W</kbd>/<kbd>↑</kbd> tuck (faster) &nbsp; <kbd>Space</kbd> hop &nbsp; in air: <kbd>A</kbd>/<kbd>D</kbd> back/front flip &nbsp; <kbd>F</kbd> camera (chase / close / first person)<br>Stay on the coloured piste – deep snow slows you, trees &amp; rocks make you crash.</div>';
+    <div class="d">${v.desc}<br>${v.len} מ׳ · שיפוע ${Math.round(v.slope*100)}% · רוחב ${v.hw*2} מ׳</div><div class="b">${b?'שיא: '+fmt(b):'עוד אין זמן'}</div></div>`;}
+  h+='</div><div class="tod"><span>שעה ביום</span>'+Object.keys(TODS).map(k=>`<button class="chip${k===todKey?' on':''}" data-t="${k}">${TODS[k].name}</button>`).join('')+'</div><div class="keys"><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> סיבוב &nbsp; <kbd>S</kbd>/<kbd>↓</kbd> בלימה &nbsp; <kbd>W</kbd>/<kbd>↑</kbd> התכווצות (מהר יותר) &nbsp; <kbd>רווח</kbd> קפיצה &nbsp; באוויר: <kbd>A</kbd>/<kbd>D</kbd> סלטה אחורה/קדימה &nbsp; <kbd>F</kbd> מצלמה (מאחור / קרובה / גוף ראשון) &nbsp; <kbd>T</kbd> שעה ביום<br>הישארו על המסלול הצבעוני – שלג עמוק מאט אתכם, ועצים וסלעים גורמים לנפילה.</div>';
   ovl.innerHTML=h;
   ovl.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{setTod(b.dataset.t);ovl.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));});
   let hv=null;
@@ -691,9 +698,9 @@ function showMenu(){
 }
 function showResult(t,isBest){
   ovl.classList.remove('hide');
-  ovl.innerHTML=`<div class="res glass"><div style="letter-spacing:3px;opacity:.85">${L.name.toUpperCase()} · FINISH</div><div class="big">${fmt(t)}</div>
-  <div>${isBest?'🏆 New best time!':'Best '+fmt(best(levelKey))}</div><div style="margin:8px 0 16px;opacity:.9">Crashes: ${P.crashes} · Trick points: ${trickScore}</div>
-  <button class="btn" id="b1">Run again</button><button class="btn" id="b2">Menu</button></div>`;
+  ovl.innerHTML=`<div class="res glass"><div style="letter-spacing:3px;opacity:.85">${L.name} · סיום</div><div class="big">${fmt(t)}</div>
+  <div>${isBest?'🏆 שיא חדש!':'שיא: '+fmt(best(levelKey))}</div><div style="margin:8px 0 16px;opacity:.9">נפילות: ${P.crashes} · נקודות טריקים: ${trickScore}</div>
+  <button class="btn" id="b1">עוד פעם</button><button class="btn" id="b2">תפריט</button></div>`;
   $('b1').onclick=()=>resetRun();$('b2').onclick=showMenu;
 }
 
@@ -705,9 +712,9 @@ addEventListener('keydown',e=>{
   if(e.code==='Space')jumpBuf=.18;
   if(e.code==='KeyR'&&state!=='menu')resetRun();
   if(e.code==='Escape'&&state!=='menu')showMenu();
-  if(e.code==='KeyF'&&state!=='menu'){camMode=(camMode+1)%3;toast(['Chase view','Close view','First person'][camMode],'#fff',.9);}
+  if(e.code==='KeyF'&&state!=='menu'){camMode=(camMode+1)%3;toast(['מצלמה מאחור','מצלמה קרובה','גוף ראשון'][camMode],'#fff',.9);}
   if(e.code==='KeyT'){const ks=Object.keys(TODS);setTod(ks[(ks.indexOf(todKey)+1)%ks.length]);}
-  if(e.code==='KeyM'){const m=Snd.toggle();toast(m?'Sound off':'Sound on','#fff',.8);}
+  if(e.code==='KeyM'){const m=Snd.toggle();toast(m?'צליל כבוי':'צליל פועל','#fff',.8);}
 });
 addEventListener('keyup',e=>{keys[e.code]=false;});
 addEventListener('blur',()=>{keys={};touch={l:false,r:false,b:false};});
@@ -797,7 +804,7 @@ function physics(dt){
   // finish
   if(state==='run'&&P.t>=L.len){
     state='finished';const b=best(levelKey),isB=!b||runTime<b;if(isB)localStorage.setItem('alpinerun-best-'+levelKey,runTime.toFixed(2));
-    Snd.fanfare();toast('FINISH!','#ffe08a',2);setTimeout(()=>{if(state==='finished')showResult(runTime,isB);},1800);
+    Snd.fanfare();toast('סיום!','#ffe08a',2);setTimeout(()=>{if(state==='finished')showResult(runTime,isB);},1800);
   }
   // spray + tracks
   if(run&&!P.air&&P.crashT<=0){
@@ -824,8 +831,8 @@ function landTrick(gh){
     if(flips>0)combo++;
     const mult=flips>0?Math.min(3,1+.5*(combo-1)):1;pts=Math.round(pts*mult);trickScore+=pts;
     if(flips>0){const sp=Math.hypot(P.vx,P.vt)||1,k=1+(1.5+flips*.8)/sp;P.vx*=k;P.vt*=k;Snd.chime();
-      toast((['',back?'BACKFLIP!':'FRONTFLIP!','DOUBLE FLIP!','TRIPLE FLIP!!!'][Math.min(3,flips)])+'  +'+pts+(mult>1?'  ×'+mult:'')+(perfect?'  · PERFECT':''),'#ffe08a',1.6);}
-    else toast((perfect?'PERFECT LANDING':'NICE AIR')+'  +'+pts,'#ffe08a',1.2);
+      toast((['',back?'סלטה אחורה!':'סלטה קדימה!','סלטה כפולה!','סלטה משולשת!!!'][Math.min(3,flips)])+'  +'+pts+(mult>1?'  ×'+mult:'')+(perfect?'  · מושלם':''),'#ffe08a',1.6);}
+    else toast((perfect?'נחיתה מושלמת':'קפיצה יפה')+'  +'+pts,'#ffe08a',1.2);
   }
   flipRot=0;rotAcc=0;
 }
@@ -847,7 +854,7 @@ function update(dt){
   if(state==='countdown'){
     cd-=dt;const n=Math.ceil(cd-.4);
     if(n!==lastCount){lastCount=n;if(n>0){Snd.beep(660,.15);countEl.textContent=n;}}
-    if(cd<=.4&&state==='countdown'){state='run';runTime=0;Snd.beep(1100,.45);countEl.textContent='GO!';setTimeout(()=>{if(countEl.textContent==='GO!')countEl.textContent='';},800);}
+    if(cd<=.4&&state==='countdown'){state='run';runTime=0;Snd.beep(1100,.45);countEl.textContent='צאו!';setTimeout(()=>{if(countEl.textContent==='צאו!')countEl.textContent='';},800);}
   }else if(state==='run')runTime+=dt;
   physics(dt);
   camPhi+=(P.phi-camPhi)*Math.min(1,dt*2.6);
@@ -885,10 +892,10 @@ function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1
 
 /* ---------- time of day ---------- */
 const TODS={
-  morning:  {name:'Morning',  sun:[.8,.22,-.45],  sunCol:[1,.78,.58],   skyH:[.90,.78,.74], skyZ:[.30,.52,.88], ambLo:[.46,.46,.62], ambHi:[.86,.82,.92], cloud:[1,.88,.82],  mtn:[1.05,.9,.9],  disc:[1,.75,.5],  texA:0,texB:0,lamp:0},
-  afternoon:{name:'Afternoon',sun:[.55,.5,-.55],  sunCol:[1,.96,.88],   skyH:[.76,.87,.97], skyZ:[.09,.30,.74], ambLo:[.40,.48,.72], ambHi:[.80,.88,1],   cloud:[1,1,1],     mtn:[1,1,1],        disc:[1,.82,.55],texA:0,texB:0,lamp:0},
-  sunset:   {name:'Sunset',   sun:[.5,.06,-.85],  sunCol:[1,.52,.27],   skyH:[.95,.62,.52], skyZ:[.30,.22,.52], ambLo:[.32,.27,.48], ambHi:[.80,.58,.60], cloud:[1,.7,.6],    mtn:[.85,.6,.72],   disc:[1,.5,.25], texA:1,texB:0,lamp:0},
-  night:    {name:'Night',    sun:[-.35,.5,-.75], sunCol:[.42,.52,.92], skyH:[.04,.07,.13], skyZ:[.01,.02,.06], ambLo:[.10,.13,.26], ambHi:[.22,.29,.50], cloud:[.1,.12,.2],  mtn:[.09,.11,.2],   disc:[.85,.9,1],  texA:0,texB:1,lamp:1}
+  morning:  {name:'בוקר',  sun:[.8,.22,-.45],  sunCol:[1,.78,.58],   skyH:[.90,.78,.74], skyZ:[.30,.52,.88], ambLo:[.46,.46,.62], ambHi:[.86,.82,.92], cloud:[1,.88,.82],  mtn:[1.05,.9,.9],  disc:[1,.75,.5],  texA:0,texB:0,lamp:0},
+  afternoon:{name:'צהריים',sun:[.55,.5,-.55],  sunCol:[1,.96,.88],   skyH:[.76,.87,.97], skyZ:[.09,.30,.74], ambLo:[.40,.48,.72], ambHi:[.80,.88,1],   cloud:[1,1,1],     mtn:[1,1,1],        disc:[1,.82,.55],texA:0,texB:0,lamp:0},
+  sunset:   {name:'שקיעה',   sun:[.5,.06,-.85],  sunCol:[1,.52,.27],   skyH:[.95,.62,.52], skyZ:[.30,.22,.52], ambLo:[.32,.27,.48], ambHi:[.80,.58,.60], cloud:[1,.7,.6],    mtn:[.85,.6,.72],   disc:[1,.5,.25], texA:1,texB:0,lamp:0},
+  night:    {name:'לילה',    sun:[-.35,.5,-.75], sunCol:[.42,.52,.92], skyH:[.04,.07,.13], skyZ:[.01,.02,.06], ambLo:[.10,.13,.26], ambHi:[.22,.29,.50], cloud:[.1,.12,.2],  mtn:[.09,.11,.2],   disc:[.85,.9,1],  texA:0,texB:1,lamp:1}
 };
 const TOD_V=['sun','sunCol','skyH','skyZ','ambLo','ambHi','cloud','mtn','disc'];
 let todKey='afternoon';try{const k=localStorage.getItem('alpinerun-tod');if(TODS[k])todKey=k;}catch(e){}
@@ -997,11 +1004,17 @@ function drawMini(){
 /* skier = imported character model (decimated from the supplied .obj) + skis + poles */
 function buildSkier2(){
   if(!window.SKIER_MESH){buildSkier();return;}
-  const A=[],ski=[.96,.96,.99];
+  const A=[],ski=[.92,.16,.2],stripe=[1,1,1],dark=[.08,.09,.12],hel=[.95,.2,.15];
   for(const s of [-1,1]){
-    box(A,s*.2,-.01,-.12,.12,.05,1.75,ski);box(A,s*.2,.05,-1.0,.12,.05,.25,ski,.35,0);
-    box(A,s*.62,.55,.02,.035,1.15,.035,[.75,.78,.85],-.35,0);
+    box(A,s*.2,-.01,-.12,.12,.05,1.75,ski);box(A,s*.2,.042,-.12,.05,.012,1.6,stripe);
+    box(A,s*.2,.05,-1.0,.12,.05,.25,ski,.35,0);box(A,s*.2,.075,.0,.1,.06,.3,dark);
+    box(A,s*.62,.55,.02,.035,1.15,.035,[.12,.13,.17],-.35,0);
+    box(A,s*.6,.07,.43,.14,.025,.14,dark);box(A,s*.6,1.12,-.37,.07,.14,.07,[.95,.2,.15],-.35,0);
   }
+  /* helmet, goggles, strap */
+  box(A,-.03,1.79,.03,.33,.19,.35,hel);box(A,-.03,1.9,.03,.12,.03,.3,[1,1,1]);
+  box(A,-.03,1.68,.03,.31,.07,.33,dark);
+  box(A,-.03,1.715,-.125,.27,.085,.05,dark);box(A,-.03,1.715,-.152,.23,.06,.012,[1,.62,.2]);
   const body=b64f32(window.SKIER_MESH),extra=new Float32Array(A),d=new Float32Array(body.length+extra.length);
   d.set(body);d.set(extra,body.length);skier={count:d.length/9};
   skier.vao=gl.createVertexArray();gl.bindVertexArray(skier.vao);skier.buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,skier.buf);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);
