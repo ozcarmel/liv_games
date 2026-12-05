@@ -160,7 +160,7 @@
       <h2>קפיצות סנובורד 🏂</h2>
       <p>גולשים במורד ההר, קופצים מהקפיצות, עושים סלטות באוויר ונוחתים על הרגליים!</p>
       <div class="keys">
-        <div><kbd>רווח</kbd> / <kbd>↑</kbd> קפיצה (גם מעל מכשולים)</div>
+        <div><kbd>רווח</kbd> / <kbd>↑</kbd> קפיצה: מחזיקים והבר מתמלא, משחררים וקופצים. לחיצה קצרה = קטנה, ארוכה = גבוהה</div>
         <div><kbd>←</kbd> סלטה אחורה &nbsp; <kbd>→</kbd> סלטה קדימה</div>
         <div>בטלפון: הכפתורים שמתחת למסך</div>
         <div><kbd>M</kbd> או 🔊 למעלה: השתקה</div>
@@ -186,7 +186,7 @@
   <button class="ctl" data-act="fwd" type="button">סלטה קדימה ⟳</button>
 </div>
 
-<p class="hint">טיפ: עולים על קפיצה ושומרים על לחיצה על כפתור הסלטה בזמן שאתם באוויר. כל סלטה שלמה שווה נקודות, ואם מצליחים כמה נחיתות ברצף הנקודות מוכפלות!</p>
+<p class="hint">טיפ: קפיצה קטנה מספיקה לעבור סלעים, וקפיצה גבוהה נותנת יותר זמן באוויר. עולים על קפיצה ושומרים על לחיצה על כפתור הסלטה בזמן שאתם באוויר. כל סלטה שלמה שווה נקודות, ואם מצליחים כמה נחיתות ברצף הנקודות מוכפלות!</p>
 <p class="foot">המשחק של ליב · <a href="index.html">חזרה לאתר המשחקים</a></p>
 
 <script>
@@ -230,17 +230,25 @@
   // ===== מצב המשחק =====
   var state = "ready", frame = 0, camX = 0, camY = 0, best = 0, score, trickScore, combo, lives, p;
   try { best = Number(localStorage.getItem("snowboardBest") || 0); } catch (e) {}
-  var keys = {}, pad = { back: false, fwd: false }, jumpHeld = false, jumpBuf = 0;
+  var keys = {}, pad = { back: false, fwd: false }, jumpHeld = false, jumpBuf = 0, charge = 0, jumpPow = 0, CHARGE_MAX = 40;
 
   function reset() {
     feats = []; obs = []; parts = []; genX = 700;
     gen(W * 3);
     score = 0; trickScore = 0; combo = 0; lives = 3;
-    p = { x: 0, y: 0, vx: 6.5, vy: 0, ld: SLOPE * 6.5, air: false, rot: LAND_A, rotAcc: 0, airT: 0, crash: 0, inv: 0, spin: 0, dir: 1 };
+    p = { x: 0, y: 0, vx: 6.5, vy: 0, ld: SLOPE * 6.5, air: false, rot: LAND_A, rotAcc: 0, airT: 0, crash: 0, inv: 0, spin: 0, dir: 1, cr: 0, tuck: 0, str: 0, landT: 0, takeT: 0, impact: 0 };
     camX = p.x - 280; camY = p.y - 300;
   }
 
-  function jumpEdge() { jumpBuf = 8; }
+  // לחיצה על קפיצה ממלאת בר, והקפיצה מתבצעת בעזיבת הכפתור: לחיצה קצרה = קפיצה קטנה, ארוכה = גבוהה
+  function jumpDown() { if (state !== "play" || jumpHeld) return; jumpHeld = true; charge = 0; }
+  function jumpUp() {
+    if (!jumpHeld) return;
+    jumpHeld = false;
+    if (state === "play") { jumpPow = Math.min(1, charge / CHARGE_MAX); jumpBuf = 8; }
+    charge = 0;
+  }
+  function jumpCancel() { jumpHeld = false; charge = 0; }
   function rotInput() { return (keys.ArrowRight || keys.d || pad.fwd ? 1 : 0) - (keys.ArrowLeft || keys.a || pad.back ? 1 : 0); }
 
   function spray(x, y, n, up) {
@@ -342,7 +350,7 @@
     if (Math.abs(diff) >= 0.85 && p.airT >= 8) { p.y = ground; crash(); return; }
     var flips = Math.floor(Math.abs(p.rotAcc) / TAU + 0.2), back = p.rotAcc < 0;
     p.air = false; p.y = ground; p.rot = a; p.ld = ground - h(p.x - p.vx);
-    if (p.airT >= 8) { spray(p.x, p.y, 10, true); Snd.land(p.airT > 30); }
+    if (p.airT >= 8) { spray(p.x, p.y, 10, true); Snd.land(p.airT > 30); p.landT = p.airT > 30 ? 20 : 12; p.impact = p.airT > 30 ? 1 : 0.6; }
     if (p.airT >= 24 || flips > 0) {
       var perfect = Math.abs(diff) < 0.25, pts = flips * 100 + Math.floor(p.airT / 10) * 5 + (perfect ? 50 : 0);
       if (flips > 0) combo++;
@@ -364,6 +372,7 @@
     for (var i = 0; i < flakes.length; i++) { var f = flakes[i]; f.y += f.v; f.x += f.v * 0.6 - 0.4; if (f.y > H) { f.y = -5; f.x = Math.random() * W; } if (f.x > W) f.x = 0; if (f.x < 0) f.x = W; }
     if (state !== "play") return;
 
+    if (jumpHeld && charge < CHARGE_MAX) charge++;
     gen(p.x + W * 3);
     while (feats.length && feats[0].x + feats[0].L < p.x - 600) feats.shift();
     while (obs.length && obs[0].x < p.x - 600) obs.shift();
@@ -387,10 +396,10 @@
 
       if (!p.air) {
         p.vx += (tgt - p.vx) * 0.02;
-        if (jumpBuf > 0) { jumpBuf = 0; p.air = true; p.vy = p.ld - 6.6; p.rotAcc = 0; p.airT = 0; spray(p.x, p.y, 5, true); Snd.hop(); }
+        if (jumpBuf > 0) { jumpBuf = 0; p.air = true; p.vy = p.ld - (4.4 + 5.6 * jumpPow); p.rotAcc = 0; p.airT = 0; spray(p.x, p.y, 5, true); Snd.hop(); p.takeT = 9; }
         else {
           var nx = p.x + p.vx, ty = h(nx), d = ty - p.y;
-          if (d - p.ld > 7) { p.air = true; p.vy = p.ld; p.x = nx; p.y += p.vy; p.rotAcc = 0; p.airT = 0; Snd.launch(); }
+          if (d - p.ld > 7) { p.air = true; p.vy = p.ld; p.x = nx; p.y += p.vy; p.rotAcc = 0; p.airT = 0; Snd.launch(); p.takeT = 9; }
           else { p.x = nx; p.y = ty; p.ld = d; }
           p.rot += (slopeAt(p.x) - p.rot) * 0.35;
           if (frame % 2 === 0) spray(p.x - 12, p.y - 1, 1, false);
@@ -413,6 +422,13 @@
       }
     }
 
+    // תנוחת הגולש: מתכופף בטעינת קפיצה ובנחיתה, מתכווץ בסלטה, נמתח בהמראה
+    if (p.landT > 0) p.landT--; if (p.takeT > 0) p.takeT--; p.impact *= 0.9;
+    var tcr = 0, ttuck = 0, tstr = 0;
+    if (p.crash) { tcr = 0; }
+    else if (!p.air) { tcr = jumpHeld ? 0.25 + 0.75 * Math.min(1, charge / CHARGE_MAX) : p.landT > 0 ? 0.85 * p.landT / 20 + 0.1 : 0.12 + Math.sin(frame * 0.07) * 0.05; }
+    else { if (rotInput()) ttuck = 1; if (p.takeT > 0) tstr = 1; if (jumpHeld) tcr = 0.35; }
+    p.cr += (tcr - p.cr) * 0.35; p.tuck += (ttuck - p.tuck) * 0.22; p.str += (tstr - p.str) * 0.4;
     Snd.scrape(!p.air && !p.crash, p.vx);
     score = meters + trickScore;
     camX = p.x - 280;
@@ -421,6 +437,7 @@
   }
 
   function gameOver() {
+    jumpCancel();
     state = "over"; Snd.scrape(false, 0); Snd.over();
     var isBest = score > best;
     if (isBest) { best = score; try { localStorage.setItem("snowboardBest", String(best)); } catch (e) {} }
@@ -483,33 +500,85 @@
     ctx.restore();
   }
 
+  function limb(x1, y1, x2, y2, w, col, bend) {
+    var mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy) || 1;
+    var kx = mx + (dy / l) * bend, ky = my - (dx / l) * bend;
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    for (var pass = 0; pass < 2; pass++) {
+      ctx.strokeStyle = pass ? col : INK; ctx.lineWidth = pass ? w : w + 4.5;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(kx, ky, x2, y2); ctx.stroke();
+    }
+  }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
   function drawRider(rot, crashed) {
-    ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.strokeStyle = INK; ctx.lineWidth = 3;
-    var air = p.air && !crashed;
-    // לוח
-    ctx.fillStyle = "#2fd1a0"; ctx.beginPath(); ctx.moveTo(-32, 17); ctx.lineTo(30, 17); ctx.quadraticCurveTo(38, 17, 38, 12); ctx.lineTo(38, 14); ctx.quadraticCurveTo(36, 24, 28, 24); ctx.lineTo(-30, 24); ctx.quadraticCurveTo(-40, 24, -40, 14); ctx.quadraticCurveTo(-38, 17, -32, 17); ctx.closePath(); ctx.fill(); ctx.stroke();
+    var cr = Math.max(p.cr, p.tuck * 0.85), tk = p.tuck, st = p.str, air = p.air && !crashed;
+    var t = frame, flop = crashed ? Math.sin(t * 0.5) : 0;
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+    // לוח (מתכופף קצת בנחיתה)
+    var flex = p.impact * 3;
+    ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.fillStyle = "#2fd1a0";
+    ctx.beginPath(); ctx.moveTo(-34, 17 - flex * 0.2); ctx.lineTo(32, 17 - flex * 0.2); ctx.quadraticCurveTo(40, 17, 41, 11);
+    ctx.quadraticCurveTo(41, 24 + flex, 30, 24 + flex); ctx.lineTo(-32, 24 + flex); ctx.quadraticCurveTo(-44, 24 + flex, -44, 12); ctx.quadraticCurveTo(-42, 17, -34, 17 - flex * 0.2);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = "#fff"; ctx.fillRect(-14, 19, 28, 2.5);
-    // רגליים
-    ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(-10, 17); ctx.lineTo(-6, 0); ctx.moveTo(10, 17); ctx.lineTo(6, 0); ctx.stroke();
-    ctx.lineWidth = 4.5; ctx.strokeStyle = "#3b6bff"; ctx.beginPath(); ctx.moveTo(-10, 17); ctx.lineTo(-6, 0); ctx.moveTo(10, 17); ctx.lineTo(6, 0); ctx.stroke();
-    // צעיף
-    var fl = Math.sin(frame * 0.35) * 3;
-    ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-6, -17); ctx.quadraticCurveTo(-18, -14 + fl, -30, -16 - fl); ctx.stroke();
-    ctx.strokeStyle = "#ffd23f"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-6, -17); ctx.quadraticCurveTo(-18, -14 + fl, -30, -16 - fl); ctx.stroke();
+    ctx.fillStyle = "#ffd23f"; ctx.fillRect(26, 18.5, 5, 4);
+    // מפרקים
+    var hipY = -2 + cr * 10 - st * 4, hipX = -cr * 2;
+    var shX = hipX + 2 + cr * 6 + tk * 3, shY = hipY - 19 + cr * 4 + st * 1;
+    var feetY = 17, fb = -9, ff = 10;
+    if (crashed) { hipY = 4; shX = 6 + flop * 3; shY = -14; }
+    var kneeBend = 3 + cr * 10;
+    if (crashed) { ff = 14; fb = -12; kneeBend = 6 * flop; }
+    // יד אחורית ורגל אחורית
+    var sw = Math.sin(t * 0.13) * 3, sx2 = shX, sy2 = shY + 2;
+    function hand(side) { // side: -1 אחורית, +1 קדמית
+      var gx = sx2 + side * 6 + 10 + sw * side - cr * 2, gy = sy2 + 13 - cr * 5;               // על הקרקע: ידיים לצדדים לאיזון
+      var ax = sx2 + side * 21, ay = sy2 - 7 + Math.sin(t * 0.2 + side) * 2;                    // באוויר: פרושות
+      var tx = sx2 + 12 - side * 2, ty = sy2 + 17;                                              // סלטה: אוחזות בברכיים
+      var ux = sx2 + side * 8, uy = sy2 - 20;                                                   // המראה: למעלה
+      var x = lerp(gx, ax, air ? 1 : 0), y = lerp(gy, ay, air ? 1 : 0);
+      x = lerp(x, tx, tk); y = lerp(y, ty, tk); x = lerp(x, ux, st * (1 - tk)); y = lerp(y, uy, st * (1 - tk));
+      if (crashed) { x = sx2 + side * 22 + flop * 4; y = sy2 - 18 + Math.cos(t * 0.5 + side) * 6; }
+      return [x, y];
+    }
+    var hb = hand(-1), hf = hand(1);
+    limb(hipX - 5, hipY, fb, feetY, 7.5, "#2b4fd6", kneeBend);
+    limb(sx2 - 4, sy2 + 1, hb[0], hb[1], 6, "#e84a8e", 3);
     // גוף
-    ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.fillStyle = "#ff5fa2";
-    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-10, -19, 20, 22, 7) : ctx.rect(-10, -19, 20, 22); ctx.fill(); ctx.stroke();
-    // ידיים
-    var ax = air ? 19 : 14, ay = air ? -26 : -2, bx = air ? -19 : -14, by = air ? -20 : -2;
-    if (crashed) { ax = 18; ay = -28; bx = -18; by = -26; }
-    ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(-8, -13); ctx.lineTo(bx, by); ctx.moveTo(8, -13); ctx.lineTo(ax, ay); ctx.stroke();
-    ctx.lineWidth = 4; ctx.strokeStyle = "#ff5fa2"; ctx.beginPath(); ctx.moveTo(-8, -13); ctx.lineTo(bx, by); ctx.moveTo(8, -13); ctx.lineTo(ax, ay); ctx.stroke();
+    limb(hipX, hipY, shX, shY, 17, "#ff5fa2", 0);
+    ctx.fillStyle = "#ffd23f"; ctx.fillRect(shX - 9 + 1, shY + 6, 17, 3);   // חגורה
+    // רגל קדמית ויד קדמית
+    limb(hipX + 4, hipY, ff, feetY, 8, "#3b6bff", kneeBend);
+    limb(sx2 + 3, sy2 + 1, hf[0], hf[1], 6.5, "#ff5fa2", -3);
+    ctx.fillStyle = "#fff"; ctx.strokeStyle = INK; ctx.lineWidth = 2.5;      // כפפות
+    [hb, hf].forEach(function (h) { ctx.beginPath(); ctx.arc(h[0], h[1], 3.6, 0, TAU); ctx.fill(); ctx.stroke(); });
+    // צעיף: נשאר מופנה אחורה ביחס לעולם, גם כשמסתובבים
+    var ws = Math.min(1.6, 0.6 + p.vx * 0.09), wx = -1, wy = 0.12 + (air ? Math.max(-0.6, Math.min(0.6, p.vy * 0.06)) : 0);
+    var lx = wx * Math.cos(rot) + wy * Math.sin(rot), ly = -wx * Math.sin(rot) + wy * Math.cos(rot);
+    var nx = -ly, ny = lx, nb = Math.sin(t * 0.4) * 3 * ws;
+    var nsx = shX - 2, nsy = shY - 3;
+    var p1x = nsx + lx * 13 * ws + nx * nb, p1y = nsy + ly * 13 * ws + ny * nb;
+    var p2x = nsx + lx * 30 * ws - nx * nb, p2y = nsy + ly * 30 * ws - ny * nb;
+    ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(nsx, nsy); ctx.quadraticCurveTo(p1x, p1y, p2x, p2y); ctx.stroke();
+    ctx.lineWidth = 5; ctx.strokeStyle = "#ffd23f"; ctx.beginPath(); ctx.moveTo(nsx, nsy); ctx.quadraticCurveTo(p1x, p1y, p2x, p2y); ctx.stroke();
     // ראש
+    var hx = shX + 3 + cr * 3 + tk * 2, hy = shY - 14 + cr * 3 + tk * 4 + flop * 2;
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(crashed ? flop * 0.3 : -cr * 0.15 + (air && !tk ? -0.1 : 0));
     ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.fillStyle = "#ffd9b0";
-    ctx.beginPath(); ctx.arc(0, -29, 10, 0, TAU); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#6fd3ff"; ctx.fillRect(1, -33, 11, 7); ctx.strokeRect(1, -33, 11, 7);
-    ctx.fillStyle = "#7a5cff"; ctx.beginPath(); ctx.arc(0, -29, 10.5, Math.PI * 1.05, Math.PI * 1.95); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#ffd23f"; ctx.beginPath(); ctx.arc(0, -42, 4, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, 10.5, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = crashed ? "#ffd23f" : "#6fd3ff"; ctx.beginPath(); ctx.moveTo(1, -4.5); ctx.lineTo(12.5, -4.5); ctx.lineTo(12.5, 3.5); ctx.lineTo(1, 3.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#fff"; ctx.fillRect(3, -3, 3, 2);   // ניצוץ בזכוכית
+    ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath();  // פה: מחייך בקרקע, פעור באוויר
+    if (air || st > 0.3) { ctx.ellipse(7, 7.5, 2.2, 2.8, 0, 0, TAU); ctx.fillStyle = INK; ctx.fill(); }
+    else if (crashed) { ctx.moveTo(4, 8.5); ctx.lineTo(10, 7.5); ctx.stroke(); }
+    else { ctx.arc(7, 5.5, 3.2, 0.15, Math.PI - 0.5); ctx.stroke(); }
+    ctx.fillStyle = "#7a5cff"; ctx.strokeStyle = INK; ctx.lineWidth = 3;   // כובע
+    ctx.beginPath(); ctx.arc(0, 0, 11, Math.PI * 1.02, Math.PI * 1.98); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#ffd23f"; ctx.fillRect(-10.5, -4.2, 21, 3.2);
+    var pomX = -lx * 2 - 2, pomY = -13 - ly * 2 + Math.sin(t * 0.3) * 1.2;
+    ctx.fillStyle = "#ffd23f"; ctx.beginPath(); ctx.arc(pomX, pomY, 4.4, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.restore();
   }
 
   function draw() {
@@ -559,6 +628,12 @@
     for (k = 0; k < parts.length; k++) { var q = parts[k]; ctx.globalAlpha = Math.min(1, q.life / 14); ctx.beginPath(); ctx.arc(q.x - camX, q.y - camY, 2.6, 0, TAU); ctx.fill(); }
     ctx.globalAlpha = 1;
 
+    // צל על השלג: מראה כמה גבוה הגולש
+    if (p && p.air && !p.crash) {
+      var gy = h(p.x) - camY, ht = Math.max(0, gy - (p.y - camY)), sc = Math.max(0.35, 1 - ht / 260);
+      ctx.save(); ctx.translate(p.x - camX, gy + 3); ctx.rotate(Math.atan(SLOPE)); ctx.fillStyle = "rgba(29,27,75," + (0.22 * sc) + ")";
+      ctx.beginPath(); ctx.ellipse(0, 0, 38 * sc, 6 * sc, 0, 0, TAU); ctx.fill(); ctx.restore();
+    }
     // הגולש
     if (p) {
       var blink = p.inv > 0 && Math.floor(p.inv / 5) % 2 === 0;
@@ -567,6 +642,14 @@
       drawRider(p.rot, !!p.crash);
       ctx.restore();
       if (p.crash > 36) { ctx.font = "26px sans-serif"; ctx.textAlign = "center"; ctx.fillText("💫", p.x - camX, p.y - camY - 52 + Math.sin(frame * 0.2) * 3); }
+    }
+
+    // בר טעינת הקפיצה
+    if (p && jumpHeld && state === "play") {
+      var fr = Math.min(1, charge / CHARGE_MAX), bx = p.x - camX - 32, by = p.y - camY - 84;
+      ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.fillStyle = "#fff";
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, 64, 12, 6) : ctx.rect(bx, by, 64, 12); ctx.fill(); ctx.stroke();
+      if (fr > 0.02) { ctx.fillStyle = fr < 0.5 ? "#2fd1a0" : fr < 0.85 ? "#ffd23f" : "#ff5fa2"; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx + 2, by + 2, 60 * fr, 8, 4) : ctx.rect(bx + 2, by + 2, 60 * fr, 8); ctx.fill(); }
     }
 
     // שלג נופל
@@ -587,11 +670,11 @@
     if ([" ", "ArrowUp", "ArrowLeft", "ArrowRight", "ArrowDown"].indexOf(k) >= 0) e.preventDefault();
     if (k === "m" || k === "M") { Snd.toggle(); showMute(); return; }
     if (k === "Enter" && state !== "play" && e.target.tagName !== "BUTTON") { begin(); return; }
-    if (k === " " || k === "ArrowUp" || k === "w") { if (!e.repeat && state === "play") jumpEdge(); return; }
+    if (k === " " || k === "ArrowUp" || k === "w") { jumpDown(); return; }
     keys[k] = true;
   });
-  window.addEventListener("keyup", function (e) { keys[e.key] = false; });
-  window.addEventListener("blur", function () { Snd.scrape(false, 0); keys = {}; pad.back = pad.fwd = false; setPads(); });
+  window.addEventListener("keyup", function (e) { keys[e.key] = false; if (e.key === " " || e.key === "ArrowUp" || e.key === "w") jumpUp(); });
+  window.addEventListener("blur", function () { jumpCancel(); Snd.scrape(false, 0); keys = {}; pad.back = pad.fwd = false; setPads(); });
 
   var btns = document.querySelectorAll(".ctl");
   function setPads() { btns.forEach(function (b) { var a = b.dataset.act; b.classList.toggle("on", (a === "back" && pad.back) || (a === "fwd" && pad.fwd)); }); }
@@ -599,14 +682,15 @@
     var act = b.dataset.act;
     b.addEventListener("pointerdown", function (e) {
       e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) {}
-      if (act === "jump") { if (state === "play") jumpEdge(); b.classList.add("on"); } else { pad[act] = true; setPads(); }
+      if (act === "jump") { jumpDown(); b.classList.add("on"); } else { pad[act] = true; setPads(); }
     });
-    function up() { if (act === "jump") b.classList.remove("on"); else { pad[act] = false; setPads(); } }
+    function up() { if (act === "jump") { b.classList.remove("on"); jumpUp(); } else { pad[act] = false; setPads(); } }
     b.addEventListener("pointerup", up); b.addEventListener("pointercancel", up); b.addEventListener("lostpointercapture", up);
     b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   });
   // נגיעה בהר עצמו = קפיצה
-  cv.addEventListener("pointerdown", function (e) { e.preventDefault(); if (state === "play") jumpEdge(); });
+  cv.addEventListener("pointerdown", function (e) { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {} jumpDown(); });
+  cv.addEventListener("pointerup", jumpUp); cv.addEventListener("pointercancel", jumpUp);
 
   var muteBtn = document.getElementById("hMute");
   function showMute() { muteBtn.textContent = Snd.muted ? "🔇" : "🔊"; }
