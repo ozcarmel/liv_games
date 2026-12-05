@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>קפיצות סנובורד | משחק סנובורד בחינם</title>
+<meta name="description" content="משחק סנובורד בחינם בדפדפן: גולשים במורד ההר, קופצים מקפיצות, עושים סלטות באוויר ונוחתים בלי ליפול. אפשר לשחק במחשב ובטלפון.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ozcarmel.github.io/liv_games/snowboard-jumps.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="אתר המשחקים של ליב">
+<meta property="og:title" content="קפיצות סנובורד | משחק סנובורד בחינם">
+<meta property="og:description" content="משחק סנובורד בחינם בדפדפן: גולשים במורד ההר, קופצים מקפיצות, עושים סלטות באוויר ונוחתים בלי ליפול. אפשר לשחק במחשב ובטלפון.">
+<meta property="og:url" content="https://ozcarmel.github.io/liv_games/snowboard-jumps.html">
+<meta property="og:image" content="https://ozcarmel.github.io/liv_games/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "קפיצות סנובורד",
+  "description": "משחק סנובורד בחינם בדפדפן: גולשים במורד ההר, קופצים מקפיצות, עושים סלטות באוויר ונוחתים בלי ליפול. אפשר לשחק במחשב ובטלפון.",
+  "url": "https://ozcarmel.github.io/liv_games/snowboard-jumps.html",
+  "image": "https://ozcarmel.github.io/liv_games/og-image.png",
+  "inLanguage": "he",
+  "genre": "ספורט",
+  "applicationCategory": "Game",
+  "operatingSystem": "Any (web browser)",
+  "playMode": "SinglePlayer",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "אתר המשחקים של ליב",
+    "url": "https://ozcarmel.github.io/liv_games/"
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1d1b4b;
+    --sun: #ffd23f;
+    --pink: #ff5fa2;
+    --mint: #2fd1a0;
+    --grape: #7a5cff;
+    --sky: #6fd3ff;
+    --display: "Secular One", "Rubik", "Arial Hebrew", Arial, sans-serif;
+    --body: "Rubik", "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: var(--body);
+    color: var(--ink);
+    background: linear-gradient(180deg, #bfe9ff 0%, #eaf7ff 60%, #fff 100%);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 12px max(12px, env(safe-area-inset-left, 0px)) 16px max(12px, env(safe-area-inset-right, 0px));
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1 { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 4vw, 34px); margin: 4px 0 10px; }
+
+  .stage {
+    position: relative; width: min(100%, 1000px); aspect-ratio: 900 / 520;
+    border: 4px solid var(--ink); border-radius: 22px; overflow: hidden;
+    box-shadow: 6px 6px 0 var(--ink); background: #8fd8ff;
+    user-select: none; -webkit-user-select: none;
+  }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+  .hud { position: absolute; top: 10px; inset-inline: 10px; display: flex; gap: 8px; flex-wrap: wrap; pointer-events: none; font-size: clamp(12px, 2.1vw, 18px); }
+  .chip {
+    background: rgba(255,255,255,.92); border: 3px solid var(--ink); border-radius: 999px;
+    padding: .2em .8em; font-weight: 700; box-shadow: 2px 2px 0 var(--ink); white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .chip.score { background: var(--sun); font-family: var(--display); font-weight: 400; }
+
+  .trick {
+    position: absolute; top: 24%; left: 50%; transform: translate(-50%, 0);
+    font-family: var(--display); font-size: clamp(22px, 5.5vw, 52px); color: #fff; text-align: center;
+    -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 3px 4px 0 var(--ink);
+    pointer-events: none; opacity: 0; white-space: nowrap;
+  }
+  .trick.show { animation: pop 1.3s ease-out; }
+  .trick small { display: block; font-size: .5em; color: var(--sun); }
+  @keyframes pop {
+    0% { opacity: 0; transform: translate(-50%, 20px) scale(.5); }
+    15% { opacity: 1; transform: translate(-50%, 0) scale(1.15); }
+    30% { transform: translate(-50%, 0) scale(1); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -30px) scale(1); }
+  }
+
+  .overlay {
+    position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 16px;
+    background: rgba(29, 27, 75, .55); backdrop-filter: blur(3px);
+  }
+  .overlay[hidden] { display: none; }
+  .card {
+    background: #fff; border: 4px solid var(--ink); border-radius: 24px; box-shadow: 6px 6px 0 var(--ink);
+    padding: clamp(14px, 3vw, 28px) clamp(16px, 4vw, 36px); max-width: 520px; width: 100%;
+  }
+  .card h2 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 5vw, 40px); margin: 0 0 8px; }
+  .card p { margin: 6px 0; line-height: 1.5; font-size: clamp(13px, 2.2vw, 17px); }
+  .keys { text-align: start; display: inline-block; margin: 6px 0 10px; }
+  .keys div { margin: 4px 0; }
+  kbd { background: var(--sun); border: 2px solid var(--ink); border-radius: 7px; padding: 0 .5em; font-family: var(--body); font-weight: 700; box-shadow: 1px 2px 0 var(--ink); }
+  .big {
+    font-family: var(--display); font-size: clamp(18px, 3.4vw, 26px); color: #fff; background: var(--pink);
+    border: 4px solid var(--ink); border-radius: 999px; padding: .35em 1.4em; cursor: pointer; box-shadow: 4px 4px 0 var(--ink);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .big:hover { transform: translateY(-2px); box-shadow: 4px 6px 0 var(--ink); }
+  .big:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+  .final { font-family: var(--display); font-size: clamp(30px, 7vw, 56px); color: var(--grape); line-height: 1.1; }
+
+  .controls { direction: ltr; display: flex; gap: 10px; width: min(100%, 1000px); margin-top: 14px; }
+  .ctl {
+    flex: 1; font-family: var(--display); font-size: clamp(15px, 3.6vw, 22px); color: var(--ink);
+    background: var(--sky); border: 4px solid var(--ink); border-radius: 20px; padding: .8em .4em;
+    box-shadow: 4px 4px 0 var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer;
+  }
+  .ctl.jump { background: var(--sun); flex: 1.4; }
+  .ctl.on { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); filter: brightness(.93); }
+
+  .hint { max-width: 760px; text-align: center; line-height: 1.55; margin: 14px 0 6px; font-size: 15px; }
+  .foot { margin: 8px 0 0; font-weight: 700; }
+  .foot a { color: var(--grape); }
+  @media (hover: hover) and (pointer: fine) { .controls { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .trick.show { animation: none; opacity: 1; } .big { transition: none; } }
+</style>
+</head>
+<body>
+<h1>קפיצות סנובורד 🏂</h1>
+
+<div class="stage" id="stage">
+  <canvas id="c" aria-label="משחק סנובורד: גולש יורד בהר וקופץ מקפיצות"></canvas>
+  <div class="hud" aria-live="off">
+    <span class="chip score" id="hScore">0</span>
+    <span class="chip" id="hMeters">0 מ׳</span>
+    <span class="chip" id="hLives">❤️❤️❤️</span>
+    <span class="chip" id="hBest">שיא: 0</span>
+  </div>
+  <div class="trick" id="trick" aria-live="polite"></div>
+
+  <div class="overlay" id="startBox">
+    <div class="card">
+      <h2>קפיצות סנובורד 🏂</h2>
+      <p>גולשים במורד ההר, קופצים מהקפיצות, עושים סלטות באוויר ונוחתים על הרגליים!</p>
+      <div class="keys">
+        <div><kbd>רווח</kbd> / <kbd>↑</kbd> קפיצה (גם מעל מכשולים)</div>
+        <div><kbd>←</kbd> סלטה אחורה &nbsp; <kbd>→</kbd> סלטה קדימה</div>
+        <div>בטלפון: הכפתורים שמתחת למסך</div>
+      </div>
+      <p>אל תתנגשו בסלעים ובאנשי השלג, ותנחתו עם הלוח ישר על ההר. יש לכם 3 חיים ❤️</p>
+      <button class="big" id="startBtn" type="button">יוצאים לדרך!</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overBox" hidden>
+    <div class="card">
+      <h2>הסיבוב נגמר!</h2>
+      <div class="final" id="fScore">0</div>
+      <p id="fInfo"></p>
+      <button class="big" id="againBtn" type="button">עוד סיבוב!</button>
+    </div>
+  </div>
+</div>
+
+<div class="controls" id="controls" aria-label="כפתורי שליטה">
+  <button class="ctl" data-act="back" type="button">⟲ סלטה אחורה</button>
+  <button class="ctl jump" data-act="jump" type="button">⬆ קפיצה</button>
+  <button class="ctl" data-act="fwd" type="button">סלטה קדימה ⟳</button>
+</div>
+
+<p class="hint">טיפ: עולים על קפיצה ושומרים על לחיצה על כפתור הסלטה בזמן שאתם באוויר. כל סלטה שלמה שווה נקודות, ואם מצליחים כמה נחיתות ברצף הנקודות מוכפלות!</p>
+<p class="foot">המשחק של ליב · <a href="index.html">חזרה לאתר המשחקים</a></p>
+
+<script>
+(function () {
+  "use strict";
+  var cv = document.getElementById("c"), ctx = cv.getContext("2d");
+  var W = 900, H = 520, dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  var INK = "#1d1b4b", SLOPE = 0.32, G = 0.28, ROT = 0.14, TAU = Math.PI * 2, LAND_A = Math.atan(SLOPE);
+  var rnd = function (a, b) { return a + Math.random() * (b - a); };
+  var wrap = function (a) { a = (a + Math.PI) % TAU; if (a < 0) a += TAU; return a - Math.PI; };
+
+  // ===== הר: קו שיורד בשיפוע קבוע + קפיצות =====
+  var feats, obs, genX, parts, flakes = [];
+  function bumpAt(x) {
+    var s = 0;
+    for (var i = 0; i < feats.length; i++) {
+      var f = feats[i];
+      if (x >= f.x && x <= f.x + f.L) { var t = (x - f.x) / f.L; s += f.H * t * t; }
+    }
+    return s;
+  }
+  function h(x) { return x * SLOPE - bumpAt(x); }
+  function slopeAt(x) { return Math.atan2(h(x) - h(x - 12), 12); }
+
+  function gen(upto) {
+    while (genX < upto) {
+      var run = rnd(600, 1000), n = Math.random() < 0.8 ? Math.floor(rnd(1, 3.3)) : 0, ox = genX + 100;
+      for (var i = 0; i < n; i++) {
+        ox += rnd(230, 380);
+        if (ox < genX + run - 350) obs.push({ x: ox, type: Math.random() < 0.5 ? "rock" : "snowman" });
+      }
+      genX += run;
+      var L = rnd(190, 250), Hh = rnd(82, 120);
+      feats.push({ x: genX, L: L, H: Hh });
+      genX += L + rnd(850, 1100); // אזור נחיתה בלי מכשולים
+    }
+  }
+
+  // ===== מצב המשחק =====
+  var state = "ready", frame = 0, camX = 0, camY = 0, best = 0, score, trickScore, combo, lives, p;
+  try { best = Number(localStorage.getItem("snowboardBest") || 0); } catch (e) {}
+  var keys = {}, pad = { back: false, fwd: false }, jumpHeld = false, jumpBuf = 0;
+
+  function reset() {
+    feats = []; obs = []; parts = []; genX = 700;
+    gen(W * 3);
+    score = 0; trickScore = 0; combo = 0; lives = 3;
+    p = { x: 0, y: 0, vx: 6.5, vy: 0, ld: SLOPE * 6.5, air: false, rot: LAND_A, rotAcc: 0, airT: 0, crash: 0, inv: 0, spin: 0, dir: 1 };
+    camX = p.x - 280; camY = p.y - 300;
+  }
+
+  function jumpEdge() { jumpBuf = 8; }
+  function rotInput() { return (keys.ArrowRight || keys.d || pad.fwd ? 1 : 0) - (keys.ArrowLeft || keys.a || pad.back ? 1 : 0); }
+
+  function spray(x, y, n, up) {
+    for (var i = 0; i < n; i++) parts.push({ x: x, y: y, vx: -rnd(0.5, 3) - (up ? 0 : 0), vy: -rnd(0.5, up ? 4.5 : 2.5), life: rnd(14, 28) });
+  }
+
+  // ===== הודעות טריק =====
+  var trickEl = document.getElementById("trick");
+  function say(main, sub) {
+    trickEl.innerHTML = "";
+    trickEl.appendChild(document.createTextNode(main));
+    if (sub) { var s = document.createElement("small"); s.textContent = sub; trickEl.appendChild(s); }
+    trickEl.classList.remove("show"); void trickEl.offsetWidth; trickEl.classList.add("show");
+  }
+
+  // ===== עדכון =====
+  function crash() {
+    p.crash = 1; p.air = false; p.vx *= 0.85; p.spin = 0.35 * (p.rotAcc < 0 ? -1 : 1);
+    lives--; combo = 0; spray(p.x, p.y, 18, true);
+    say("אוי! נפלנו 💫");
+  }
+
+  function land(ground) {
+    var a = slopeAt(p.x), diff = wrap(p.rot - a);
+    if (Math.abs(diff) >= 0.85 && p.airT >= 8) { p.y = ground; crash(); return; }
+    var flips = Math.floor(Math.abs(p.rotAcc) / TAU + 0.2), back = p.rotAcc < 0;
+    p.air = false; p.y = ground; p.rot = a; p.ld = ground - h(p.x - p.vx);
+    if (p.airT >= 8) spray(p.x, p.y, 10, true);
+    if (p.airT >= 24 || flips > 0) {
+      var perfect = Math.abs(diff) < 0.25, pts = flips * 100 + Math.floor(p.airT / 10) * 5 + (perfect ? 50 : 0);
+      if (flips > 0) combo++;
+      var mult = flips > 0 ? Math.min(3, 1 + 0.5 * (combo - 1)) : 1;
+      pts = Math.round(pts * mult); trickScore += pts;
+      if (flips > 0) {
+        p.vx += 0.8 + flips * 0.4;
+        var names = ["", back ? "סלטה אחורה!" : "סלטה קדימה!", "דאבל סלטה!", "טריפל סלטה!!!"];
+        say(names[Math.min(3, flips)], "+" + pts + (mult > 1 ? "  ·  ×" + mult : "") + (perfect ? "  ·  נחיתה מושלמת" : ""));
+      } else if (pts > 0) {
+        say(perfect ? "נחיתה מושלמת!" : "קפיצה יפה!", "+" + pts);
+      }
+    }
+  }
+
+  function step() {
+    frame++;
+    for (var i = 0; i < flakes.length; i++) { var f = flakes[i]; f.y += f.v; f.x += f.v * 0.6 - 0.4; if (f.y > H) { f.y = -5; f.x = Math.random() * W; } if (f.x > W) f.x = 0; if (f.x < 0) f.x = W; }
+    if (state !== "play") return;
+
+    gen(p.x + W * 3);
+    while (feats.length && feats[0].x + feats[0].L < p.x - 600) feats.shift();
+    while (obs.length && obs[0].x < p.x - 600) obs.shift();
+    for (i = parts.length - 1; i >= 0; i--) { var q = parts[i]; q.x += q.vx; q.y += q.vy; q.vy += 0.12; if (--q.life <= 0) parts.splice(i, 1); }
+
+    var meters = Math.floor(p.x / 40);
+
+    if (p.crash) {
+      p.crash++;
+      p.vx *= 0.94; p.x += p.vx; p.y = h(p.x);
+      if (p.crash < 36) p.rot += p.spin * (1 - p.crash / 36); else p.rot += (Math.sign(p.spin || 1) * 1.45 - wrap(p.rot)) * 0.1;
+      if (p.crash === 36) p.rot = wrap(p.rot);
+      if (p.crash > 85) {
+        if (lives <= 0) { gameOver(); return; }
+        p.crash = 0; p.inv = 120; p.vx = 6.5; p.rot = slopeAt(p.x); p.ld = SLOPE * p.vx; p.rotAcc = 0;
+      }
+    } else {
+      if (p.inv > 0) p.inv--;
+      var tgt = 6.5 + Math.min(4.5, meters / 400);
+      var rin = rotInput();
+
+      if (!p.air) {
+        p.vx += (tgt - p.vx) * 0.02;
+        if (jumpBuf > 0) { jumpBuf = 0; p.air = true; p.vy = p.ld - 6.6; p.rotAcc = 0; p.airT = 0; spray(p.x, p.y, 5, true); }
+        else {
+          var nx = p.x + p.vx, ty = h(nx), d = ty - p.y;
+          if (d - p.ld > 7) { p.air = true; p.vy = p.ld; p.x = nx; p.y += p.vy; p.rotAcc = 0; p.airT = 0; }
+          else { p.x = nx; p.y = ty; p.ld = d; }
+          p.rot += (slopeAt(p.x) - p.rot) * 0.35;
+          if (frame % 2 === 0) spray(p.x - 12, p.y - 1, 1, false);
+        }
+      }
+      if (p.air) {
+        if (jumpBuf > 0) jumpBuf--;
+        p.airT++; p.vy += G; p.x += p.vx; p.y += p.vy;
+        if (rin) { p.rot += rin * ROT; p.rotAcc += rin * ROT; }
+        else if (Math.abs(p.rotAcc) < 2) p.rot += wrap(LAND_A - p.rot) * 0.06; // עזרה קלה להתיישר לנחיתה
+        var g = h(p.x);
+        if (p.y >= g) land(g);
+      }
+      // התנגשות במכשולים (רק כשלא באוויר מעליהם)
+      if (!p.crash && p.inv === 0) {
+        for (i = 0; i < obs.length; i++) {
+          var o = obs[i];
+          if (Math.abs(o.x - p.x) < 24 && p.y > h(o.x) - 24) { crash(); break; }
+        }
+      }
+    }
+
+    score = meters + trickScore;
+    camX = p.x - 280;
+    camY += (p.y - 300 - camY) * 0.12;
+    hud();
+  }
+
+  function gameOver() {
+    state = "over";
+    var isBest = score > best;
+    if (isBest) { best = score; try { localStorage.setItem("snowboardBest", String(best)); } catch (e) {} }
+    document.getElementById("fScore").textContent = score.toLocaleString("he-IL");
+    document.getElementById("fInfo").textContent = Math.floor(p.x / 40) + " מטר, ועוד " + trickScore + " נקודות טריקים." + (isBest ? " 🏆 שיא חדש!" : " השיא שלכם: " + best);
+    document.getElementById("overBox").hidden = false;
+    hud();
+  }
+
+  var last = {};
+  function hud() {
+    var v = { s: score.toLocaleString("he-IL"), m: Math.floor(p.x / 40) + " מ׳", l: lives > 0 ? new Array(lives + 1).join("❤️") : "💔", b: "שיא: " + best.toLocaleString("he-IL") };
+    if (last.s !== v.s) document.getElementById("hScore").textContent = v.s;
+    if (last.m !== v.m) document.getElementById("hMeters").textContent = v.m;
+    if (last.l !== v.l) document.getElementById("hLives").textContent = v.l;
+    if (last.b !== v.b) document.getElementById("hBest").textContent = v.b;
+    last = v;
+  }
+
+  // ===== ציור =====
+  function mountains(par, base, amp, k, color) {
+    ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(0, H);
+    for (var sx = 0; sx <= W + 20; sx += 20) {
+      var wx = sx + camX * par, y = base - camY * 0.04 - Math.abs(Math.sin(wx / k) * amp) - Math.sin(wx / (k * 2.7)) * amp * 0.5;
+      ctx.lineTo(sx, y);
+    }
+    ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+  }
+
+  function hash(n) { var x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); }
+
+  function tree(sx, sy, sc) {
+    ctx.save(); ctx.translate(sx, sy); ctx.scale(sc, sc);
+    ctx.fillStyle = "#7a4a2a"; ctx.fillRect(-4, -10, 8, 18);
+    ctx.lineJoin = "round"; ctx.lineWidth = 3; ctx.strokeStyle = INK;
+    for (var i = 0; i < 3; i++) {
+      var y = -14 - i * 24, w = 30 - i * 6;
+      ctx.fillStyle = "#1f9d6b"; ctx.beginPath(); ctx.moveTo(0, y - 34); ctx.lineTo(w, y); ctx.lineTo(-w, y); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(0, y - 34); ctx.lineTo(w * 0.45, y - 16); ctx.lineTo(-w * 0.45, y - 16); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawObs(o) {
+    var sx = o.x - camX, sy = h(o.x) - camY;
+    if (sx < -60 || sx > W + 60) return;
+    ctx.save(); ctx.translate(sx, sy); ctx.rotate(Math.atan(SLOPE)); ctx.lineJoin = "round"; ctx.lineWidth = 3.5; ctx.strokeStyle = INK;
+    if (o.type === "rock") {
+      ctx.fillStyle = "#8d92b8"; ctx.beginPath(); ctx.moveTo(-26, 4); ctx.lineTo(-18, -20); ctx.lineTo(0, -30); ctx.lineTo(20, -22); ctx.lineTo(28, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(-18, -20); ctx.lineTo(0, -30); ctx.lineTo(20, -22); ctx.lineTo(8, -14); ctx.lineTo(-4, -18); ctx.lineTo(-12, -12); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else {
+      ctx.fillStyle = "#fff";
+      ctx.beginPath(); ctx.arc(0, -10, 16, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, -33, 11, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(-4, -35, 1.8, 0, TAU); ctx.arc(4, -35, 1.8, 0, TAU); ctx.fill();
+      ctx.fillStyle = "#ff8a3d"; ctx.beginPath(); ctx.moveTo(0, -32); ctx.lineTo(13, -29); ctx.lineTo(0, -28); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#ff5fa2"; ctx.fillRect(-11, -47, 22, 6); ctx.strokeRect(-11, -47, 22, 6);
+      ctx.fillStyle = INK; ctx.fillRect(-3, -14, 6, 6);
+    }
+    ctx.restore();
+  }
+
+  function drawRider(rot, crashed) {
+    ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+    var air = p.air && !crashed;
+    // לוח
+    ctx.fillStyle = "#2fd1a0"; ctx.beginPath(); ctx.moveTo(-32, 17); ctx.lineTo(30, 17); ctx.quadraticCurveTo(38, 17, 38, 12); ctx.lineTo(38, 14); ctx.quadraticCurveTo(36, 24, 28, 24); ctx.lineTo(-30, 24); ctx.quadraticCurveTo(-40, 24, -40, 14); ctx.quadraticCurveTo(-38, 17, -32, 17); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#fff"; ctx.fillRect(-14, 19, 28, 2.5);
+    // רגליים
+    ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(-10, 17); ctx.lineTo(-6, 0); ctx.moveTo(10, 17); ctx.lineTo(6, 0); ctx.stroke();
+    ctx.lineWidth = 4.5; ctx.strokeStyle = "#3b6bff"; ctx.beginPath(); ctx.moveTo(-10, 17); ctx.lineTo(-6, 0); ctx.moveTo(10, 17); ctx.lineTo(6, 0); ctx.stroke();
+    // צעיף
+    var fl = Math.sin(frame * 0.35) * 3;
+    ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-6, -17); ctx.quadraticCurveTo(-18, -14 + fl, -30, -16 - fl); ctx.stroke();
+    ctx.strokeStyle = "#ffd23f"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-6, -17); ctx.quadraticCurveTo(-18, -14 + fl, -30, -16 - fl); ctx.stroke();
+    // גוף
+    ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.fillStyle = "#ff5fa2";
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-10, -19, 20, 22, 7) : ctx.rect(-10, -19, 20, 22); ctx.fill(); ctx.stroke();
+    // ידיים
+    var ax = air ? 19 : 14, ay = air ? -26 : -2, bx = air ? -19 : -14, by = air ? -20 : -2;
+    if (crashed) { ax = 18; ay = -28; bx = -18; by = -26; }
+    ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(-8, -13); ctx.lineTo(bx, by); ctx.moveTo(8, -13); ctx.lineTo(ax, ay); ctx.stroke();
+    ctx.lineWidth = 4; ctx.strokeStyle = "#ff5fa2"; ctx.beginPath(); ctx.moveTo(-8, -13); ctx.lineTo(bx, by); ctx.moveTo(8, -13); ctx.lineTo(ax, ay); ctx.stroke();
+    // ראש
+    ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.fillStyle = "#ffd9b0";
+    ctx.beginPath(); ctx.arc(0, -29, 10, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#6fd3ff"; ctx.fillRect(1, -33, 11, 7); ctx.strokeRect(1, -33, 11, 7);
+    ctx.fillStyle = "#7a5cff"; ctx.beginPath(); ctx.arc(0, -29, 10.5, Math.PI * 1.05, Math.PI * 1.95); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#ffd23f"; ctx.beginPath(); ctx.arc(0, -42, 4, 0, TAU); ctx.fill(); ctx.stroke();
+  }
+
+  function draw() {
+    // שמיים
+    var sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#7fd0ff"); sky.addColorStop(1, "#dff4ff");
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#fff6c2"; ctx.beginPath(); ctx.arc(760, 90, 44, 0, TAU); ctx.fill();
+    ctx.fillStyle = "#ffd23f"; ctx.beginPath(); ctx.arc(760, 90, 32, 0, TAU); ctx.fill();
+    mountains(0.05, 300, 90, 140, "#b9d6f2");
+    mountains(0.12, 360, 70, 95, "#8fb8e3");
+
+    // עצים מאחורי ההר
+    var i0 = Math.floor((camX - 40) / 170);
+    for (var i = i0; i < i0 + Math.ceil(W / 170) + 3; i++) {
+      var tx = i * 170 + hash(i) * 120;
+      if (hash(i + 99) < 0.7) tree(tx - camX, h(tx) - camY + 16, 0.9 + hash(i + 7) * 0.5);
+    }
+
+    // ההר
+    var pts = [], xs = [];
+    for (var sx = -6; sx <= W + 6; sx += 6) xs.push(sx + camX);
+    for (var k = 0; k < feats.length; k++) { var lip = feats[k].x + feats[k].L; if (lip > camX - 10 && lip < camX + W + 10) { xs.push(lip - 0.01); xs.push(lip + 0.01); } }
+    xs.sort(function (a, b) { return a - b; });
+    ctx.beginPath(); ctx.moveTo(xs[0] - camX, H + 40);
+    for (k = 0; k < xs.length; k++) ctx.lineTo(xs[k] - camX, h(xs[k]) - camY);
+    ctx.lineTo(xs[xs.length - 1] - camX, H + 40); ctx.closePath();
+    var snow = ctx.createLinearGradient(0, 0, 0, H + 200); snow.addColorStop(0, "#ffffff"); snow.addColorStop(0.5, "#e3f2ff"); snow.addColorStop(1, "#9fcdf0");
+    ctx.fillStyle = snow; ctx.fill();
+    ctx.lineJoin = "round"; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.stroke();
+    // תחתית כהה קלה לקפיצות
+    for (k = 0; k < feats.length; k++) {
+      var f = feats[k];
+      if (f.x + f.L < camX - 10 || f.x > camX + W + 10) continue;
+      ctx.beginPath();
+      for (var t = 0; t <= 1.001; t += 0.05) { var wx = f.x + t * f.L; ctx[t === 0 ? "moveTo" : "lineTo"](wx - camX, h(wx) - camY); }
+      ctx.strokeStyle = "#3fa9ff"; ctx.lineWidth = 7; ctx.stroke();
+      // דגלים בקצה הקפיצה
+      var lx = f.x + f.L - 8, ly = h(lx) - camY, lsx = lx - camX;
+      ctx.strokeStyle = INK; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(lsx, ly); ctx.lineTo(lsx, ly - 46); ctx.stroke();
+      ctx.fillStyle = "#ff5fa2"; ctx.beginPath(); ctx.moveTo(lsx, ly - 46); ctx.lineTo(lsx + 24, ly - 39 + Math.sin(frame * 0.2) * 2); ctx.lineTo(lsx, ly - 30); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    for (k = 0; k < obs.length; k++) drawObs(obs[k]);
+
+    // חלקיקי שלג
+    ctx.fillStyle = "#fff";
+    for (k = 0; k < parts.length; k++) { var q = parts[k]; ctx.globalAlpha = Math.min(1, q.life / 14); ctx.beginPath(); ctx.arc(q.x - camX, q.y - camY, 2.6, 0, TAU); ctx.fill(); }
+    ctx.globalAlpha = 1;
+
+    // הגולש
+    if (p) {
+      var blink = p.inv > 0 && Math.floor(p.inv / 5) % 2 === 0;
+      ctx.save(); if (blink) ctx.globalAlpha = 0.45;
+      ctx.translate(p.x - camX, p.y - camY - 22); ctx.rotate(p.rot);
+      drawRider(p.rot, !!p.crash);
+      ctx.restore();
+      if (p.crash > 36) { ctx.font = "26px sans-serif"; ctx.textAlign = "center"; ctx.fillText("💫", p.x - camX, p.y - camY - 52 + Math.sin(frame * 0.2) * 3); }
+    }
+
+    // שלג נופל
+    ctx.fillStyle = "rgba(255,255,255,.85)";
+    for (k = 0; k < flakes.length; k++) { var fl = flakes[k]; ctx.beginPath(); ctx.arc(fl.x, fl.y, fl.r, 0, TAU); ctx.fill(); }
+  }
+
+  // ===== קלט =====
+  var startBox = document.getElementById("startBox"), overBox = document.getElementById("overBox");
+  function begin() {
+    reset(); state = "play"; startBox.hidden = true; overBox.hidden = true; trickEl.classList.remove("show"); last = {}; hud();
+  }
+  document.getElementById("startBtn").addEventListener("click", begin);
+  document.getElementById("againBtn").addEventListener("click", begin);
+
+  window.addEventListener("keydown", function (e) {
+    var k = e.key;
+    if ([" ", "ArrowUp", "ArrowLeft", "ArrowRight", "ArrowDown"].indexOf(k) >= 0) e.preventDefault();
+    if (k === "Enter" && state !== "play" && e.target.tagName !== "BUTTON") { begin(); return; }
+    if (k === " " || k === "ArrowUp" || k === "w") { if (!e.repeat && state === "play") jumpEdge(); return; }
+    keys[k] = true;
+  });
+  window.addEventListener("keyup", function (e) { keys[e.key] = false; });
+  window.addEventListener("blur", function () { keys = {}; pad.back = pad.fwd = false; setPads(); });
+
+  var btns = document.querySelectorAll(".ctl");
+  function setPads() { btns.forEach(function (b) { var a = b.dataset.act; b.classList.toggle("on", (a === "back" && pad.back) || (a === "fwd" && pad.fwd)); }); }
+  btns.forEach(function (b) {
+    var act = b.dataset.act;
+    b.addEventListener("pointerdown", function (e) {
+      e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) {}
+      if (act === "jump") { if (state === "play") jumpEdge(); b.classList.add("on"); } else { pad[act] = true; setPads(); }
+    });
+    function up() { if (act === "jump") b.classList.remove("on"); else { pad[act] = false; setPads(); } }
+    b.addEventListener("pointerup", up); b.addEventListener("pointercancel", up); b.addEventListener("lostpointercapture", up);
+    b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  });
+  // נגיעה בהר עצמו = קפיצה
+  cv.addEventListener("pointerdown", function (e) { e.preventDefault(); if (state === "play") jumpEdge(); });
+
+  // ===== לולאה =====
+  for (var n = 0; n < 60; n++) flakes.push({ x: Math.random() * W, y: Math.random() * H, v: rnd(0.6, 2), r: rnd(1, 2.6) });
+  reset();
+  var acc = 0, prev = performance.now();
+  function loop(now) {
+    acc += Math.min(50, now - prev); prev = now;
+    while (acc >= 1000 / 60) { step(); acc -= 1000 / 60; }
+    draw();
+    requestAnimationFrame(loop);
+  }
+  hud();
+  requestAnimationFrame(loop);
+
+  // לבדיקות אוטומטיות
+  window.__snow = { get p() { return p; }, get state() { return state; }, get lives() { return lives; }, get score() { return score; }, begin: begin, h: h, get feats() { return feats; }, get obs() { return obs; } };
+})();
+</script>
+</body>
+</html>
