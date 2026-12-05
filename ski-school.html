@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>בית ספר לסקי | לומדים לגלוש סקי בחינם</title>
+<meta name="description" content="משחק בחינם שמלמד לגלוש סקי צעד אחרי צעד: פיצה וצ'יפס כדי לעצור, העברת משקל לרגל החיצונית כדי לפנות, נחש לרוחב המסלול, ובסוף סקיים מקבילים וגלישה חלקה על הסכינים.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ozcarmel.github.io/liv_games/ski-school.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="אתר המשחקים של ליב">
+<meta property="og:title" content="בית ספר לסקי | לומדים לגלוש סקי בחינם">
+<meta property="og:description" content="לומדים לגלוש סקי כמו בשיעור אמיתי: פיצה וצ'יפס, פניות, נחש וגלישה חלקה על הסכינים.">
+<meta property="og:url" content="https://ozcarmel.github.io/liv_games/ski-school.html">
+<meta property="og:image" content="https://ozcarmel.github.io/liv_games/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "בית ספר לסקי",
+  "description": "משחק בחינם שמלמד לגלוש סקי צעד אחרי צעד: בלימה בפיצה, פניות עם העברת משקל, נחש לרוחב המסלול וגלישה חלקה על הסכינים.",
+  "url": "https://ozcarmel.github.io/liv_games/ski-school.html",
+  "image": "https://ozcarmel.github.io/liv_games/og-image.png",
+  "inLanguage": "he",
+  "genre": "ספורט",
+  "applicationCategory": "Game",
+  "operatingSystem": "Any (web browser)",
+  "playMode": "SinglePlayer",
+  "isAccessibleForFree": true,
+  "isPartOf": { "@type": "WebSite", "name": "אתר המשחקים של ליב", "url": "https://ozcarmel.github.io/liv_games/" }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1d1b4b; --ink-soft: #55538a; --sun: #ffd23f; --pink: #ff5fa2; --mint: #2fd1a0; --grape: #7a5cff; --sky: #6fd3ff; --paper: #fff;
+    --display: "Secular One", "Rubik", "Arial Hebrew", Arial, sans-serif;
+    --body: "Rubik", "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: var(--body); color: var(--ink); overflow: hidden; overscroll-behavior: none;
+    background: linear-gradient(180deg, #bfe9ff 0%, #eaf7ff 70%, #fff 100%); -webkit-tap-highlight-color: transparent;
+  }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 4px solid var(--grape); outline-offset: 3px; }
+  .app {
+    height: 100vh; height: 100dvh; max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px;
+    padding: max(10px, env(safe-area-inset-top, 0px)) 12px max(10px, env(safe-area-inset-bottom, 0px));
+  }
+  .top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
+  .top h1 { font-family: var(--display); font-weight: 400; font-size: clamp(18px, 3.2vw, 26px); margin: 0; text-align: center; }
+  .back {
+    justify-self: start; display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border: 3px solid var(--ink);
+    border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 700; font-size: 14px; text-decoration: none; box-shadow: 0 3px 0 var(--ink); white-space: nowrap;
+  }
+  .back:active, .btn:active, .ctl:active, .ctl.on { transform: translateY(2px); }
+  .menu-btn { justify-self: end; }
+
+  .stage { position: relative; flex: 1; min-height: 0; border: 4px solid var(--ink); border-radius: 24px; overflow: hidden; box-shadow: 0 6px 0 var(--ink); background: #cfe9fb; user-select: none; -webkit-user-select: none; touch-action: none; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .coach {
+    position: absolute; top: 10px; inset-inline: 10px; display: flex; gap: 8px; align-items: center; z-index: 2; pointer-events: none;
+    background: rgba(255,255,255,.96); border: 3px solid var(--ink); border-radius: 18px; padding: 6px 12px; box-shadow: 0 3px 0 var(--ink);
+  }
+  .coach .face { font-size: 28px; line-height: 1; }
+  .coach .txt { font-weight: 700; font-size: clamp(14px, 2.6vw, 18px); line-height: 1.25; flex: 1; }
+  .coach .txt small { display: block; font-weight: 500; color: var(--ink-soft); font-size: .8em; }
+  .meters { position: absolute; top: 76px; inset-inline: 10px; display: flex; gap: 8px; z-index: 2; pointer-events: none; justify-content: space-between; align-items: flex-start; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.94); border: 3px solid var(--ink); border-radius: 999px; padding: 3px 11px; box-shadow: 0 2px 0 var(--ink); font-weight: 700; font-size: 13px; white-space: nowrap; }
+  .speed { display: inline-block; width: 70px; height: 9px; border-radius: 9px; background: #d9dcf0; overflow: hidden; }
+  .speed b { display: block; height: 100%; width: 0; background: var(--mint); }
+  .toast { position: absolute; top: 40%; left: 50%; transform: translate(-50%,-50%); z-index: 3; pointer-events: none; font-family: var(--display); font-size: clamp(24px, 6vw, 44px); color: #fff; -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 0 4px 0 var(--ink); opacity: 0; white-space: nowrap; }
+  .toast.show { animation: pop 1.2s ease-out; }
+  @keyframes pop { 0% { opacity: 0; transform: translate(-50%,-30%) scale(.6); } 15% { opacity: 1; transform: translate(-50%,-50%) scale(1.1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%,-80%) scale(1); } }
+
+  .controls { display: flex; direction: ltr; gap: 10px; }
+  .ctl {
+    flex: 1; min-height: 76px; border: 4px solid var(--ink); border-radius: 22px; background: var(--paper); box-shadow: 0 5px 0 var(--ink); cursor: pointer; padding: 6px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; touch-action: none; user-select: none; -webkit-user-select: none; direction: rtl;
+  }
+  .ctl .big { font-family: var(--display); font-size: clamp(19px, 4.4vw, 26px); line-height: 1.1; }
+  .ctl .small { font-size: clamp(11px, 2.4vw, 14px); font-weight: 500; color: var(--ink-soft); line-height: 1.2; text-align: center; }
+  .ctl.turn { background: #e6f7ff; }
+  .ctl.pizza { background: #fff2c4; flex: .8; }
+  .ctl.on { box-shadow: 0 2px 0 var(--ink); background: var(--sun); }
+  .ctl:disabled { opacity: .38; cursor: default; box-shadow: 0 5px 0 var(--ink-soft); border-color: var(--ink-soft); }
+
+  .overlay { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 12px; background: rgba(29,27,75,.55); overflow: auto; }
+  .card { width: min(560px, 100%); max-height: 100%; overflow: auto; background: var(--paper); border: 4px solid var(--ink); border-radius: 26px; box-shadow: 0 8px 0 var(--ink); padding: 18px 18px 20px; text-align: center; }
+  .card h2 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 5vw, 32px); margin: 0 0 6px; }
+  .card p { margin: 6px 0; font-size: clamp(15px, 2.8vw, 18px); line-height: 1.45; }
+  .card .lead { font-size: clamp(14px, 2.5vw, 16px); color: var(--ink-soft); }
+  .diagram { display: flex; gap: 12px; justify-content: center; margin: 10px 0; flex-wrap: wrap; }
+  .diagram figure { margin: 0; background: #eaf7ff; border: 3px solid var(--ink); border-radius: 16px; padding: 6px 10px 8px; min-width: 120px; }
+  .diagram svg { width: 90px; height: 80px; display: block; margin: 0 auto; }
+  .diagram figcaption { font-weight: 700; font-size: 14px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 50px; padding: 0 24px; margin: 8px 4px 0; border: 4px solid var(--ink); border-radius: 999px; background: var(--sun); box-shadow: 0 5px 0 var(--ink); font-family: var(--display); font-size: 21px; cursor: pointer; }
+  .btn.alt { background: var(--paper); font-size: 17px; }
+  .lessons { display: grid; gap: 10px; margin-top: 12px; }
+  .lesson { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; text-align: start; padding: 10px 14px; border: 4px solid var(--ink); border-radius: 20px; background: #eaf7ff; box-shadow: 0 4px 0 var(--ink); cursor: pointer; width: 100%; }
+  .lesson:disabled { opacity: .5; cursor: default; background: #e4e5f2; }
+  .lesson .num { width: 40px; height: 40px; border-radius: 50%; background: var(--sun); border: 3px solid var(--ink); display: grid; place-items: center; font-family: var(--display); font-size: 20px; }
+  .lesson b { display: block; font-size: 17px; }
+  .lesson span.d { font-size: 13px; color: var(--ink-soft); }
+  .stars { font-size: 20px; letter-spacing: 1px; white-space: nowrap; }
+  .stars .off { filter: grayscale(1); opacity: .35; }
+  .big-stars { font-size: 46px; margin: 4px 0; }
+  .stats { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 8px 0; }
+  .stats .pill { font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="back" href="index.html">← כל המשחקים</a>
+    <h1>⛷️ בית ספר לסקי</h1>
+    <button class="back menu-btn" id="menuBtn" type="button">שיעורים</button>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="cv" aria-label="מסלול סקי"></canvas>
+    <div class="coach"><span class="face">🧑‍🏫</span><div class="txt" id="coachTxt">ברוכים הבאים!</div></div>
+    <div class="meters">
+      <span class="pill" id="lessonPill">שיעור 1</span>
+      <span class="pill">מהירות <span class="speed"><b id="spd"></b></span></span>
+      <span class="pill" id="progPill">0/3</span>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="overlay" id="overlay"></div>
+  </div>
+  <div class="controls" id="controls">
+    <button class="ctl turn" id="bL" type="button"><span class="big" id="bLt">⬅️ שמאלה</span><span class="small" id="bLs">רגל ימין לוחצת</span></button>
+    <button class="ctl pizza" id="bP" type="button"><span class="big" id="bPt">🍕 פיצה</span><span class="small" id="bPs">בלימה</span></button>
+    <button class="ctl turn" id="bR" type="button"><span class="big" id="bRt">ימינה ➡️</span><span class="small" id="bRs">רגל שמאל לוחצת</span></button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var W = 600;                       // רוחב המסלול ביחידות עולם
+  var $ = function (id) { return document.getElementById(id); };
+  var cv = $("cv"), ctx = cv.getContext("2d");
+  var overlay = $("overlay");
+
+  // ===== סיפור השיעורים =====
+  var svgPizza = '<svg viewBox="0 0 90 80"><g stroke="#1d1b4b" stroke-width="9" stroke-linecap="round"><line x1="40" y1="12" x2="20" y2="70" stroke="#ff5fa2"/><line x1="50" y1="12" x2="70" y2="70" stroke="#ff5fa2"/></g><text x="45" y="48" font-size="22" text-anchor="middle">🍕</text></svg>';
+  var svgChips = '<svg viewBox="0 0 90 80"><g stroke="#1d1b4b" stroke-width="9" stroke-linecap="round"><line x1="32" y1="10" x2="32" y2="70" stroke="#7a5cff"/><line x1="58" y1="10" x2="58" y2="70" stroke="#7a5cff"/></g></svg>';
+  var svgWeight = '<svg viewBox="0 0 90 80"><g stroke="#1d1b4b" stroke-linecap="round"><line x1="30" y1="12" x2="30" y2="70" stroke-width="7" stroke="#ff5fa2"/><line x1="60" y1="12" x2="60" y2="70" stroke-width="13" stroke="#7a5cff"/></g><path d="M52 40 L22 40 M30 32 L20 40 L30 48" fill="none" stroke="#2fd1a0" stroke-width="5" stroke-linecap="round"/></svg>';
+  var svgSnake = '<svg viewBox="0 0 90 80"><path d="M45 6 C 80 18, 80 28, 45 38 C 10 48, 10 58, 45 74" fill="none" stroke="#2fd1a0" stroke-width="9" stroke-linecap="round"/><text x="45" y="46" font-size="20" text-anchor="middle">🐍</text></svg>';
+  var svgCarve = '<svg viewBox="0 0 90 80"><path d="M30 8 C 60 22, 60 50, 30 74 M44 8 C 74 22, 74 50, 44 74" fill="none" stroke="#1d1b4b" stroke-width="3.5" stroke-linecap="round"/><circle cx="62" cy="40" r="8" fill="#ffd23f" stroke="#1d1b4b" stroke-width="3"/></svg>';
+
+  function gatesZig(list, gy0, dy) { return list.map(function (x, i) { return { x: x, y: gy0 + i * dy, state: 0 }; }); }
+  var STAGES = [
+    { name: "פיצה וצ'יפס", short: "לעצור ולהמשיך", mode: "wedge", steer: false, pizza: true,
+      g: 100, k: 0.30, brake: 250, fallV: 235, gw: 0, gates: [],
+      zones: [{ y0: 700, y1: 920 }, { y0: 1500, y1: 1720 }, { y0: 2300, y1: 2520 }], finish: 0, total: 3, unit: "תחנות",
+      goal: "בלמו עד עצירה מלאה בכל תחנה, ואז המשיכו.",
+      intro: '<p><b>המדריך אומר:</b> בשיעור הראשון לומדים לעצור. מי שיודע לעצור, יודע לגלוש בבטחה.</p><div class="diagram"><figure>' + svgPizza + '<figcaption>🍕 פיצה – בלימה</figcaption></figure><figure>' + svgChips + '<figcaption>🍟 צ\'יפס – החלקה</figcaption></figure></div><p class="lead">פיצה: קצות הסקיים קרובים והעקבים החוצה. צ\'יפס: שני הסקיים מקבילים וגולשים ישר. החזיקו את כפתור הפיצה כדי לבלום, ושחררו כדי להמשיך.</p>' },
+    { name: "העברת משקל", short: "לפנות לכיוון הרצוי", mode: "wedge", steer: true, pizza: true,
+      g: 95, k: 0.30, brake: 200, fallV: 250, gw: 200,
+      gates: gatesZig([300, 160, 440, 190, 410, 300, 150, 450], 520, 430), finish: 3500, total: 8, unit: "שערים",
+      goal: "עברו בין הדגלים. פנייה = משקל על הרגל החיצונית.",
+      intro: '<p><b>המדריך אומר:</b> כדי לפנות לכיוון הרצוי מעבירים משקל לרגל <b>החיצונית</b>.</p><div class="diagram"><figure>' + svgWeight + '<figcaption>פונים שמאלה = לוחצים ימין</figcaption></figure></div><p class="lead">הסקי החיצוני נושא את המשקל והגוף נשען עליו, וככה הסקיים מסתובבים לבד. שמאלה – רגל ימין. ימינה – רגל שמאל. אפשר להשתמש בפיצה כדי להאט.</p>' },
+    { name: "הנחש", short: "פנייה אחרי פנייה", mode: "wedge", steer: true, pizza: true,
+      g: 105, k: 0.30, brake: 200, fallV: 260, gw: 170,
+      gates: gatesZig([440, 160, 440, 160, 440, 160, 440, 160, 440, 160], 500, 340), finish: 3950, total: 10, unit: "שערים",
+      goal: "חברו פנייה לפנייה לרוחב המסלול – כמו נחש.",
+      intro: '<p><b>המדריך אומר:</b> עכשיו מחברים פניות. בסוף כל פנייה מעבירים את המשקל לרגל השנייה וממשיכים לפנייה הבאה.</p><div class="diagram"><figure>' + svgSnake + '<figcaption>נחש לרוחב המסלול</figcaption></figure></div><p class="lead">אל תעצרו באמצע. פנייה גדולה מאטה אתכם, ופנייה קצרה מאפשרת לצבור מהירות. מי שגולש מהר מדי – חוזר לפיצה.</p>' },
+    { name: "סכינים ואגן", short: "מקבילים וחלק", mode: "carve", steer: true, pizza: false,
+      g: 150, k: 0.28, brake: 0, fallV: 400, gw: 150,
+      gates: gatesZig([430, 170, 430, 170, 430, 170, 430, 170, 430, 170, 430, 170], 560, 400), finish: 5300, total: 12, unit: "שערים",
+      goal: "סקיים מקבילים, אגן פנימה, ותנועה חלקה בלי החלקות.",
+      intro: '<p><b>המדריך אומר:</b> בלי פיצה! הסקיים מקבילים. מזיזים את <b>האגן</b> פנימה לכיוון הפנייה והסקיים נשענים על הקנטים – הסכינים.</p><div class="diagram"><figure>' + svgCarve + '<figcaption>שני קווים דקים בשלג</figcaption></figure></div><p class="lead">החליפו כיוון בעדינות: שחררו, תנו לאגן לעבור דרך האמצע, ואז הזיזו לצד השני. החלפה חדה מדי גורמת להחלקה וצובעת את השלג ברצועה רחבה.</p>' }
+  ];
+
+  // ===== שמירה =====
+  var save = { stars: [0, 0, 0, 0] };
+  try { var raw = JSON.parse(localStorage.getItem("skiSchool.v1")); if (raw && raw.stars) save = raw; } catch (e) {}
+  function persist() { try { localStorage.setItem("skiSchool.v1", JSON.stringify(save)); } catch (e) {} }
+
+  // ===== מצב =====
+  var phase = "menu", cur = 0, S = null, keys = { L: false, R: false, P: false }, tracks = [], trees = [];
+  var cw = 0, ch = 0, sc = 1, ox = 0, skyY = 0, dpr = 1;
+
+  function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+
+  function newRun(i) {
+    var st = STAGES[i];
+    S = { x: W / 2, y: 0, v: 0, th: 0, e: 0, spin: 0, fall: 0, over: 0, skid: 0, bumpCd: 0, falls: 0, bumps: 0, misses: 0, passed: 0, zoneDone: 0, zoneHold: 0,
+          moved: 0, bad: 0, t: 0, toastT: 0, trackAcc: 0, pizza: false, inp: 0, done: false, hintHold: 0, resetFlash: 0 };
+    st.gates.forEach(function (g) { g.state = 0; });
+    if (st.zones) st.zones.forEach(function (z) { z.done = false; });
+    tracks = []; trees = [];
+    var r = rng(77 + i * 13), len = (st.finish || (st.zones ? st.zones[2].y1 + 500 : 3000)) + 1400;
+    for (var y = -700; y < len; y += 55) {
+      trees.push({ x: -20 - r() * 110, y: y + r() * 40, s: .8 + r() * .7, t: r() });
+      trees.push({ x: W + 20 + r() * 110, y: y + r() * 40, s: .8 + r() * .7, t: r() });
+    }
+  }
+
+  // ===== ממשק =====
+  function stars(n) { var o = ""; for (var i = 0; i < 3; i++) o += '<span class="' + (i < n ? "" : "off") + '">⭐</span>'; return '<span class="stars">' + o + '</span>'; }
+
+  function showMenu() {
+    phase = "menu";
+    var h = '<div class="card"><h2>בית ספר לסקי</h2><p class="lead">כמו בשיעור אמיתי: מתחילים במסלול רחב וקל, לומדים לעצור, לפנות ולחבר – ובסוף גולשים חלק על הסכינים.</p><div class="lessons">';
+    STAGES.forEach(function (st, i) {
+      var locked = i > 0 && save.stars[i - 1] < 1;
+      h += '<button class="lesson" type="button" data-i="' + i + '"' + (locked ? " disabled" : "") + '><span class="num">' + (locked ? "🔒" : i + 1) + '</span><span><b>' + st.name + '</b><span class="d">' + st.short + '</span></span>' + stars(save.stars[i]) + '</button>';
+    });
+    h += '</div></div>';
+    overlay.innerHTML = h; overlay.hidden = false;
+    $("coachTxt").innerHTML = "בחרו שיעור כדי להתחיל";
+    setControls(0); newRun(0); S.x = W / 2; $("lessonPill").textContent = "תרגול"; $("progPill").textContent = "";
+    Array.prototype.forEach.call(overlay.querySelectorAll(".lesson"), function (b) { b.onclick = function () { showIntro(+b.dataset.i); }; });
+  }
+
+  function showIntro(i) {
+    cur = i; phase = "intro"; newRun(i);
+    var st = STAGES[i];
+    overlay.innerHTML = '<div class="card"><h2>שיעור ' + (i + 1) + ': ' + st.name + '</h2>' + st.intro + '<p><b>המשימה:</b> ' + st.goal + '</p><button class="btn" id="go" type="button">יוצאים לדרך! ⛷️</button></div>';
+    overlay.hidden = false;
+    $("go").onclick = start; $("go").focus();
+    setControls(i);
+    $("lessonPill").textContent = "שיעור " + (i + 1);
+    $("progPill").textContent = "0/" + st.total + " " + st.unit;
+  }
+
+  function start() { overlay.hidden = true; phase = "play"; newRun(cur); setControls(cur); coach("יוצאים!", ""); }
+
+  function setControls(i) {
+    var st = STAGES[i];
+    $("bL").disabled = $("bR").disabled = !st.steer;
+    $("bP").disabled = !st.pizza;
+    if (st.mode === "carve") {
+      $("bLt").textContent = "⬅️ אגן שמאלה"; $("bLs").textContent = "נשענים על הקנט";
+      $("bRt").textContent = "אגן ימינה ➡️"; $("bRs").textContent = "נשענים על הקנט";
+      $("bPt").textContent = "🍟 מקבילים"; $("bPs").textContent = "בלי פיצה";
+    } else {
+      $("bLt").textContent = "⬅️ שמאלה"; $("bLs").textContent = "רגל ימין לוחצת";
+      $("bRt").textContent = "ימינה ➡️"; $("bRs").textContent = "רגל שמאל לוחצת";
+      $("bPt").textContent = "🍕 פיצה"; $("bPs").textContent = "בלימה (החזיקו)";
+    }
+  }
+
+  function coach(a, b) { $("coachTxt").innerHTML = a + (b ? "<small>" + b + "</small>" : ""); }
+  var lastCoach = "";
+  function setCoach(a, b) { var k = a + "|" + b; if (k !== lastCoach) { lastCoach = k; coach(a, b); } }
+  var toastEl = $("toast");
+  function toast(t) { toastEl.textContent = t; toastEl.classList.remove("show"); void toastEl.offsetWidth; toastEl.classList.add("show"); }
+
+  function showResult() {
+    phase = "result";
+    var st = STAGES[cur], n = 1, extra = "", smooth = S.moved > 0 ? Math.round(100 * (1 - S.bad / S.moved)) : 100;
+    if (cur === 0) { var m = S.misses + S.falls; n = m === 0 ? 3 : m <= 2 ? 2 : 1; extra = pill("🛑 תחנות שפוספסו: " + S.misses) + pill("💥 נפילות: " + S.falls); }
+    else if (cur < 3) { var mm = S.misses; n = (mm <= 1 && S.falls === 0) ? 3 : (mm <= 3 ? 2 : 1); extra = pill("🚩 שערים: " + S.passed + "/" + st.total) + pill("💥 נפילות: " + S.falls); }
+    else { var m4 = S.misses; n = (m4 <= 1 && smooth >= 75) ? 3 : (m4 <= 3 && smooth >= 50 ? 2 : 1); extra = pill("🚩 שערים: " + S.passed + "/" + st.total) + pill("🌊 חלקות: " + smooth + "%") + pill("💥 נפילות: " + S.falls); }
+    var best = Math.max(save.stars[cur], n); save.stars[cur] = best; persist();
+    var msg = n === 3 ? "מושלם! ככה גולשים." : n === 2 ? "יפה מאוד! עוד תרגול קטן ותגיעו לשלושה כוכבים." : "סיימתם את השיעור! כדאי לחזור ולתרגל.";
+    var last = cur === STAGES.length - 1;
+    var cert = last ? '<p><b>🎓 סיימתם את בית הספר לסקי!</b> אתם מוכנים למסלול אמיתי – ועם המדריך, כמובן.</p>' : '';
+    overlay.innerHTML = '<div class="card"><h2>סיום שיעור ' + (cur + 1) + '</h2><div class="big-stars">' + stars(n) + '</div><p>' + msg + '</p><div class="stats">' + extra + pill("⏱️ " + Math.round(S.t) + " שניות") + '</div>' + cert +
+      (last ? '' : '<button class="btn" id="nx" type="button">לשיעור הבא ←</button>') + '<button class="btn alt" id="rt" type="button">שוב</button><button class="btn alt" id="mn" type="button">לכל השיעורים</button></div>';
+    overlay.hidden = false;
+    if (!last) $("nx").onclick = function () { showIntro(cur + 1); };
+    $("rt").onclick = function () { showIntro(cur); };
+    $("mn").onclick = showMenu;
+  }
+  function pill(t) { return '<span class="pill">' + t + '</span>'; }
+
+  $("menuBtn").onclick = showMenu;
+
+  // ===== קלט =====
+  function bind(btn, key) {
+    var down = function (e) { e.preventDefault(); keys[key] = true; btn.classList.add("on"); try { btn.setPointerCapture(e.pointerId); } catch (x) {} };
+    var up = function (e) { keys[key] = false; btn.classList.remove("on"); };
+    btn.addEventListener("pointerdown", down); btn.addEventListener("pointerup", up); btn.addEventListener("pointercancel", up); btn.addEventListener("lostpointercapture", up);
+    btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  }
+  bind($("bL"), "L"); bind($("bR"), "R"); bind($("bP"), "P");
+  var keyMap = { ArrowLeft: "L", a: "L", A: "L", ArrowRight: "R", d: "R", D: "R", ArrowDown: "P", s: "P", S: "P", " ": "P" };
+  function kb(e, v) {
+    var k = keyMap[e.key]; if (!k) return;
+    if (document.activeElement && document.activeElement.tagName === "BUTTON" && e.key === " ") { if (phase === "play") e.preventDefault(); }
+    if (phase === "play") e.preventDefault();
+    keys[k] = v; var b = k === "L" ? $("bL") : k === "R" ? $("bR") : $("bP"); b.classList.toggle("on", v);
+  }
+  window.addEventListener("keydown", function (e) { kb(e, true); });
+  window.addEventListener("keyup", function (e) { kb(e, false); });
+  window.addEventListener("blur", function () { keys.L = keys.R = keys.P = false; });
+
+  // ===== פיזיקה =====
+  function update(dt) {
+    var st = STAGES[cur];
+    S.t += dt;
+    if (S.bumpCd > 0) S.bumpCd -= dt;
+    if (S.resetFlash > 0) S.resetFlash -= dt;
+    if (S.fall > 0) { S.fall -= dt; S.spin += dt * 10; S.v = 0; if (S.fall <= 0) { S.th = 0; S.e = 0; S.spin = 0; S.over = 0; S.skid = 0; } return; }
+
+    var inp = st.steer ? ((keys.R ? 1 : 0) - (keys.L ? 1 : 0)) : 0;
+    S.inp = inp;
+    var pizza = st.pizza && keys.P; S.pizza = pizza;
+
+    if (st.mode === "carve") {
+      var prev = S.e; S.e += (inp - S.e) * Math.min(1, 2.4 * dt);
+      if (Math.abs((S.e - prev) / dt) > 3.2 && S.skid <= 0) { S.skid = 0.45; if (S.v > 40) toast("החלקה! 😬"); }
+    } else S.e += (inp - S.e) * Math.min(1, 9 * dt);
+    if (S.skid > 0) S.skid -= dt;
+
+    var rate = st.mode === "carve" ? 1.75 : (pizza ? 1.7 : 1.25);
+    S.th += S.e * rate * dt;
+    S.th = Math.max(-1.3, Math.min(1.3, S.th));
+
+    var a = st.g * Math.cos(S.th) - st.k * S.v;
+    if (pizza) a -= st.brake;
+    if (S.skid > 0) a -= 90;
+    S.v = Math.max(0, S.v + a * dt);
+
+    var py = S.y;
+    S.x += S.v * Math.sin(S.th) * dt;
+    S.y += S.v * Math.cos(S.th) * dt;
+
+    if (S.x < 18 || S.x > W - 18) {
+      S.x = Math.max(18, Math.min(W - 18, S.x));
+      if (S.bumpCd <= 0) { S.bumpCd = 1; S.bumps++; S.v *= .35; S.th *= -.3; toast("אוי, עצים! 🌲"); setCoach("פונים בחזרה אל מרכז המסלול", "לוחצים על הרגל החיצונית לצד ההפוך"); }
+    }
+    if (S.v > 8) { S.moved += dt; if (S.skid > 0 || S.bumpCd > .6) S.bad += dt; }
+
+    // נפילה ממהירות גבוהה
+    if (S.v > st.fallV) S.over += dt; else S.over = Math.max(0, S.over - dt * 2);
+    if (S.over > 1.0) { S.fall = 1.4; S.falls++; S.over = 0; S.v = 0; toast("נפלתם! 💥"); setCoach("מהר מדי!", st.pizza ? "הפיצה בולמת – השתמשו בה מוקדם יותר" : "פנייה גדולה יותר מאטה"); return; }
+
+    // עקבות
+    S.trackAcc += S.v * dt;
+    if (S.trackAcc > 6) {
+      S.trackAcc = 0;
+      var m = S.skid > 0 ? 3 : pizza ? 0 : (st.mode === "carve" ? 2 : 1);
+      tracks.push({ x: S.x, y: S.y, th: S.th, m: m });
+      if (tracks.length > 2600) tracks.splice(0, 600);
+    }
+
+    // תחנות (שיעור 1)
+    if (st.zones) {
+      var z = st.zones[S.zoneDone];
+      if (z) {
+        if (S.y >= z.y0 && S.y <= z.y1 && S.v < 6) {
+          S.zoneHold += dt;
+          if (S.zoneHold >= 0.8) { S.zoneDone++; S.zoneHold = 0; z.done = true; $("progPill").textContent = S.zoneDone + "/" + st.total + " " + st.unit; toast(S.zoneDone === st.total ? "כל הכבוד! 🎉" : "עצרתם! ✅"); if (S.zoneDone === st.total) { S.done = true; setTimeout(showResult, 900); } }
+        } else S.zoneHold = 0;
+        if (S.y > z.y1 + 20) { S.misses++; toast("עברתם את התחנה"); S.y = z.y0 - 330; S.v = 0; S.th = 0; S.x = W / 2; S.resetFlash = .5; setCoach("חוזרים לנסות שוב", "בלמו מוקדם יותר עם הפיצה"); }
+      }
+    }
+
+    // שערים
+    for (var i = 0; i < st.gates.length; i++) {
+      var g = st.gates[i];
+      if (g.state === 0 && py < g.y && S.y >= g.y) {
+        var t = (g.y - py) / Math.max(.001, S.y - py), gx = (S.x - 0) ; // קרוב מספיק לחציית השער
+        if (Math.abs(gx - g.x) < st.gw / 2) { g.state = 1; S.passed++; toast(["יפה! 🚩", "מעולה!", "ככה!", "וואו! ⭐"][S.passed % 4]); }
+        else { g.state = 2; S.misses++; toast("פספוס"); }
+        $("progPill").textContent = S.passed + "/" + st.total + " " + st.unit;
+      }
+    }
+    if (st.finish && !S.done && S.y > st.finish) { S.done = true; toast("קו הסיום! 🏁"); setTimeout(showResult, 900); }
+  }
+
+  // ===== מדריך: הוראות בזמן אמת =====
+  function hints() {
+    var st = STAGES[cur];
+    if (S.fall > 0) return;
+    if (cur === 0) {
+      var z = st.zones[Math.min(S.zoneDone, 2)], d = z.y0 - S.y;
+      if (S.done) return setCoach("כל הכבוד!", "");
+      if (S.v < 6 && S.pizza && S.y >= z.y0 && S.y <= z.y1) return setCoach("עומדים בתחנה… 🛑", "עוד רגע");
+      if (S.zoneDone > 0 && S.v < 6 && S.pizza && d > 300) return setCoach("עצרתם! עכשיו שחררו את הפיצה", "צ'יפס 🍟 – והסקיים מתחילים לגלוש");
+      if (S.v > st.fallV * .8) return setCoach("מהר מדי! 🍕 החזיקו פיצה", "קצות הסקיים ביחד, עקבים החוצה");
+      if (d > 0 && d < 420 && !S.pizza) return setCoach("תחנה מתקרבת – 🍕 פיצה!", "מתחילים לבלום עכשיו");
+      if (d > 0 && d < 420) return setCoach("מצוין, ממשיכים לבלום", "עצרו בתוך הפס הצהוב");
+      if (S.v < 6 && !S.pizza) return setCoach("מתחילים לגלוש… 🍟 צ'יפס", "הכוח של השיפוע מניע אתכם");
+      return setCoach("🍟 צ'יפס – גולשים ישר", "בקרוב התחנה הבאה");
+    }
+    var g = null;
+    for (var i = 0; i < st.gates.length; i++) if (st.gates[i].state === 0) { g = st.gates[i]; break; }
+    if (S.done || !g) return setCoach("לקו הסיום!", "");
+    var dy = Math.max(30, g.y - S.y), xp = S.x + Math.tan(Math.max(-1.2, Math.min(1.2, S.th))) * dy, need = g.x - xp, tol = st.gw * .3;
+    if (S.v > st.fallV * .8) return setCoach(st.pizza ? "מהר מדי! 🍕 פיצה" : "מהר מדי! פנייה רחבה יותר", "מהירות גבוהה = נפילה");
+    if (cur === 3) {
+      if (S.skid > 0) return setCoach("החלקה! שחררו והחליפו עדין", "האגן עובר דרך האמצע");
+      if (Math.abs(need) < tol) return setCoach("קו נקי 👌 מחזיקים", "שני קווים דקים בשלג");
+      return setCoach(need < 0 ? "אגן שמאלה ⬅️" : "אגן ימינה ➡️", "הסקיים מקבילים, נשענים על הקנט");
+    }
+    if (Math.abs(need) < tol) return setCoach(cur === 2 ? "קו טוב – ממשיכים בלי לעצור" : "ישר אל השער 👌", "");
+    if (need < 0) return setCoach("פונים שמאלה ⬅️", "משקל על הרגל הימנית (החיצונית)");
+    return setCoach("פונים ימינה ➡️", "משקל על הרגל השמאלית (החיצונית)");
+  }
+
+  // ===== ציור =====
+  function resize() {
+    var r = cv.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = r.width; ch = r.height; cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+    sc = Math.min(cw / (W + 150), ch / 560, 1.4); ox = (cw - W * sc) / 2; skyY = ch * 0.74;
+  }
+  window.addEventListener("resize", resize);
+
+  function X(wx) { return ox + wx * sc; }
+  function Y(wy) { return skyY - (wy - S.y) * sc; }
+
+  function ink() { ctx.strokeStyle = "#1d1b4b"; }
+
+  function drawTree(t) {
+    var x = X(t.x), y = Y(t.y), s = t.s * sc;
+    if (y < -60 || y > ch + 60) return;
+    ctx.fillStyle = "#6b4a2b"; ctx.fillRect(x - 3 * s, y + 4 * s, 6 * s, 12 * s);
+    ctx.fillStyle = t.t > .5 ? "#2f8f5b" : "#2a7d63"; ink(); ctx.lineWidth = 2;
+    for (var i = 0; i < 3; i++) {
+      ctx.beginPath(); ctx.moveTo(x, y - 30 * s + i * 11 * s); ctx.lineTo(x + (13 + i * 5) * s, y + 8 * s + i * 4 * s - 4 * s); ctx.lineTo(x - (13 + i * 5) * s, y + 8 * s + i * 4 * s - 4 * s); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(x, y - 30 * s); ctx.lineTo(x + 6 * s, y - 20 * s); ctx.lineTo(x - 6 * s, y - 20 * s); ctx.fill();
+  }
+
+  function drawGate(g, st) {
+    var y = Y(g.y); if (y < -40 || y > ch + 40) return;
+    var xl = X(g.x - st.gw / 2), xr = X(g.x + st.gw / 2), col = g.state === 1 ? "#2fd1a0" : g.state === 2 ? "#9a9bb8" : null;
+    ctx.save(); ctx.setLineDash([6, 6]); ctx.strokeStyle = col || "rgba(29,27,75,.25)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xl, y); ctx.lineTo(xr, y); ctx.stroke(); ctx.restore();
+    [[xl, "#ff4d6d"], [xr, "#2f7bff"]].forEach(function (p) {
+      var h = 46 * sc + 8;
+      ink(); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(p[0], y); ctx.lineTo(p[0], y - h); ctx.stroke();
+      ctx.fillStyle = col || p[1]; ctx.beginPath(); ctx.moveTo(p[0], y - h); ctx.lineTo(p[0] + (p[1] === "#ff4d6d" ? 22 : -22) * sc, y - h + 9 * sc); ctx.lineTo(p[0], y - h + 18 * sc); ctx.closePath(); ctx.fill(); ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(p[0], y, 5 * sc + 1, 0, 7); ctx.fill(); ctx.stroke();
+    });
+    if (g.state === 2) { ctx.fillStyle = "#e0245e"; ctx.font = "700 " + Math.max(16, 26 * sc) + "px Rubik,sans-serif"; ctx.textAlign = "center"; ctx.fillText("✗", X(g.x), y - 8); }
+  }
+
+  function drawTracks() {
+    var o = 7 * sc;
+    for (var i = 1; i < tracks.length; i++) {
+      var a = tracks[i - 1], b = tracks[i];
+      if (b.y - a.y > 40) continue;
+      var y1 = Y(a.y), y2 = Y(b.y); if (y1 < -20 && y2 < -20) continue; if (y1 > ch + 20 && y2 > ch + 20) continue;
+      var nx = Math.cos(b.th) * 1, ny = -Math.sin(b.th);
+      var x1 = X(a.x), x2 = X(b.x);
+      if (b.m === 3) { ctx.strokeStyle = "rgba(120,150,190,.35)"; ctx.lineWidth = 17 * sc; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); continue; }
+      ctx.strokeStyle = b.m === 2 ? "rgba(40,60,110,.55)" : b.m === 0 ? "rgba(120,150,190,.5)" : "rgba(120,150,190,.45)";
+      ctx.lineWidth = b.m === 2 ? 1.5 : 2.5 * Math.max(.8, sc);
+      var off = b.m === 0 ? 11 * sc : o;
+      var dx = nx * off, dy = -ny * 0;   // הקווים מוזזים אופקית ביחס לכיוון
+      var perpX = Math.cos(b.th) * off, perpY = Math.sin(b.th) * off;
+      ctx.beginPath(); ctx.moveTo(x1 - perpX, y1 + perpY); ctx.lineTo(x2 - perpX, y2 + perpY); ctx.moveTo(x1 + perpX, y1 - perpY); ctx.lineTo(x2 + perpX, y2 - perpY); ctx.stroke();
+    }
+  }
+
+  function drawSkier(st) {
+    var x = X(S.x), y = skyY;
+    ctx.save(); ctx.translate(x, y); ctx.scale(sc * 1.15, sc * 1.15);
+    ctx.rotate(S.th + (S.fall > 0 ? S.spin : 0));
+    // צל
+    ctx.fillStyle = "rgba(29,27,75,.14)"; ctx.beginPath(); ctx.ellipse(4, 6, 20, 30, 0, 0, 7); ctx.fill();
+    var wedge = S.pizza, tail = wedge ? 17 : 8, tip = wedge ? 3.5 : 8;
+    var outerRight = S.e < -.15, outerLeft = S.e > .15;
+    function ski(sx, col, heavy) {
+      var tx = sx * tail, px = sx * tip;
+      ink(); ctx.lineCap = "round";
+      ctx.lineWidth = heavy ? 11 : 8; ctx.beginPath(); ctx.moveTo(tx, 30); ctx.lineTo(px, -34); ctx.stroke();
+      ctx.strokeStyle = col; ctx.lineWidth = heavy ? 7 : 4.5; ctx.beginPath(); ctx.moveTo(tx, 30); ctx.lineTo(px, -34); ctx.stroke();
+      if (heavy && st.mode !== "carve") { ctx.strokeStyle = "#1d1b4b"; ctx.fillStyle = "#ffd23f"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc((tx + px) / 2, -2, 6, 0, 7); ctx.fill(); ctx.stroke(); }
+    }
+    ski(-1, "#ff5fa2", outerLeft); ski(1, "#7a5cff", outerRight);
+    // מקלות
+    ink(); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-17, 0); ctx.lineTo(-24, -26); ctx.moveTo(17, 0); ctx.lineTo(24, -26); ctx.stroke();
+    // גוף (מאחור): האגן זז לכיוון הפנייה
+    var hip = S.e * 8;
+    ctx.fillStyle = "#2fd1a0"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(hip, 8, 12, 10, 0, 0, 7); ctx.fill(); ctx.stroke();                     // אגן
+    ctx.beginPath(); ctx.ellipse(hip * .4, -4, 17, 8, 0, 0, 7); ctx.fillStyle = "#ff8a3d"; ctx.fill(); ctx.stroke(); // כתפיים
+    ctx.fillStyle = "#ffd23f"; ctx.beginPath(); ctx.arc(hip * .15, -8, 8, 0, 7); ctx.fill(); ctx.stroke();   // קסדה
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(hip * .15, -17, 3, 0, 7); ctx.fill();
+    ctx.restore();
+    if (S.fall > 0) { ctx.font = "30px sans-serif"; ctx.textAlign = "center"; ctx.fillText("💥", x, y - 40 * sc); }
+  }
+
+  function render() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var st = STAGES[cur] || STAGES[0];
+    ctx.fillStyle = "#c9e6fa"; ctx.fillRect(0, 0, cw, ch);
+    // שלג מחוץ למסלול
+    var sx0 = X(0), sx1 = X(W);
+    ctx.fillStyle = "#fff"; ctx.fillRect(sx0, 0, sx1 - sx0, ch);
+    // פסים עדינים שנותנים תחושת תנועה
+    ctx.fillStyle = "rgba(200,225,245,.45)";
+    var step = 140, base = Math.floor((S.y - skyY / sc - 50) / step) * step;
+    for (var wy = base; wy < S.y + (ch - skyY) / sc * 0 + skyY / sc + 200; wy += step) { var yy = Y(wy); ctx.fillRect(sx0, yy, sx1 - sx0, 12 * sc); }
+    // קווי גבול
+    ctx.strokeStyle = "#ff8a3d"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(sx0, 0); ctx.lineTo(sx0, ch); ctx.moveTo(sx1, 0); ctx.lineTo(sx1, ch); ctx.stroke();
+
+    // אזורי עצירה
+    if (st.zones) st.zones.forEach(function (z, i) {
+      var ya = Y(z.y1), yb = Y(z.y0); if (yb < -10 || ya > ch + 10) return;
+      ctx.fillStyle = z.done ? "rgba(47,209,160,.35)" : "rgba(255,210,63,.45)"; ctx.fillRect(sx0, ya, sx1 - sx0, yb - ya);
+      ctx.fillStyle = "#1d1b4b"; for (var k = 0; k < 16; k++) if (k % 2 === 0) ctx.fillRect(sx0 + k * (sx1 - sx0) / 16, yb - 6, (sx1 - sx0) / 16, 6);
+      ctx.fillStyle = "#1d1b4b"; ctx.font = "700 " + Math.max(15, 24 * sc) + "px Rubik,sans-serif"; ctx.textAlign = "center";
+      ctx.fillText((z.done ? "✅ " : "🛑 ") + "תחנה " + (i + 1), (sx0 + sx1) / 2, (ya + yb) / 2 + 8);
+    });
+    // קו סיום
+    if (st.finish) { var fy = Y(st.finish); if (fy > -30 && fy < ch + 30) { for (var q = 0; q < 20; q++) { ctx.fillStyle = q % 2 ? "#1d1b4b" : "#fff"; ctx.fillRect(sx0 + q * (sx1 - sx0) / 20, fy - 12, (sx1 - sx0) / 20, 12); ctx.fillStyle = q % 2 ? "#fff" : "#1d1b4b"; ctx.fillRect(sx0 + q * (sx1 - sx0) / 20, fy, (sx1 - sx0) / 20, 12); } } }
+
+    drawTracks();
+    for (var i = 0; i < trees.length; i++) drawTree(trees[i]);
+    st.gates.forEach(function (g) { drawGate(g, st); });
+    drawSkier(st);
+
+    // מד מהירות
+    var pct = Math.min(1, S.v / st.fallV), b = $("spd");
+    b.style.width = Math.round(pct * 100) + "%"; b.style.background = pct < .6 ? "#2fd1a0" : pct < .85 ? "#ffd23f" : "#ff4d6d";
+  }
+
+  // ===== לולאה =====
+  var last = 0;
+  function loop(ts) {
+    var dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts;
+    if (phase === "play") { update(dt); hints(); }
+    render();
+    requestAnimationFrame(loop);
+  }
+  // חשיפה לבדיקות
+  window.__ski = { get S() { return S; }, get stage() { return STAGES[cur]; }, get phase() { return phase; }, keys: keys, start: function (i) { showIntro(i); start(); }, save: save };
+
+  resize(); showMenu(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
