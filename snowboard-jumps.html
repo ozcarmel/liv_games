@@ -160,7 +160,7 @@
       <h2>קפיצות סנובורד 🏂</h2>
       <p>גולשים במורד ההר, קופצים מהקפיצות, עושים סלטות באוויר ונוחתים על הרגליים!</p>
       <div class="keys">
-        <div><kbd>רווח</kbd> / <kbd>↑</kbd> קפיצה (גם מעל מכשולים)</div>
+        <div><kbd>רווח</kbd> / <kbd>↑</kbd> קפיצה: מחזיקים והבר מתמלא, משחררים וקופצים. לחיצה קצרה = קטנה, ארוכה = גבוהה</div>
         <div><kbd>←</kbd> סלטה אחורה &nbsp; <kbd>→</kbd> סלטה קדימה</div>
         <div>בטלפון: הכפתורים שמתחת למסך</div>
         <div><kbd>M</kbd> או 🔊 למעלה: השתקה</div>
@@ -186,7 +186,7 @@
   <button class="ctl" data-act="fwd" type="button">סלטה קדימה ⟳</button>
 </div>
 
-<p class="hint">טיפ: עולים על קפיצה ושומרים על לחיצה על כפתור הסלטה בזמן שאתם באוויר. כל סלטה שלמה שווה נקודות, ואם מצליחים כמה נחיתות ברצף הנקודות מוכפלות!</p>
+<p class="hint">טיפ: קפיצה קטנה מספיקה לעבור סלעים, וקפיצה גבוהה נותנת יותר זמן באוויר. עולים על קפיצה ושומרים על לחיצה על כפתור הסלטה בזמן שאתם באוויר. כל סלטה שלמה שווה נקודות, ואם מצליחים כמה נחיתות ברצף הנקודות מוכפלות!</p>
 <p class="foot">המשחק של ליב · <a href="index.html">חזרה לאתר המשחקים</a></p>
 
 <script>
@@ -230,7 +230,7 @@
   // ===== מצב המשחק =====
   var state = "ready", frame = 0, camX = 0, camY = 0, best = 0, score, trickScore, combo, lives, p;
   try { best = Number(localStorage.getItem("snowboardBest") || 0); } catch (e) {}
-  var keys = {}, pad = { back: false, fwd: false }, jumpHeld = false, jumpBuf = 0;
+  var keys = {}, pad = { back: false, fwd: false }, jumpHeld = false, jumpBuf = 0, charge = 0, jumpPow = 0, CHARGE_MAX = 40;
 
   function reset() {
     feats = []; obs = []; parts = []; genX = 700;
@@ -240,7 +240,15 @@
     camX = p.x - 280; camY = p.y - 300;
   }
 
-  function jumpEdge() { jumpBuf = 8; }
+  // לחיצה על קפיצה ממלאת בר, והקפיצה מתבצעת בעזיבת הכפתור: לחיצה קצרה = קפיצה קטנה, ארוכה = גבוהה
+  function jumpDown() { if (state !== "play" || jumpHeld) return; jumpHeld = true; charge = 0; }
+  function jumpUp() {
+    if (!jumpHeld) return;
+    jumpHeld = false;
+    if (state === "play") { jumpPow = Math.min(1, charge / CHARGE_MAX); jumpBuf = 8; }
+    charge = 0;
+  }
+  function jumpCancel() { jumpHeld = false; charge = 0; }
   function rotInput() { return (keys.ArrowRight || keys.d || pad.fwd ? 1 : 0) - (keys.ArrowLeft || keys.a || pad.back ? 1 : 0); }
 
   function spray(x, y, n, up) {
@@ -364,6 +372,7 @@
     for (var i = 0; i < flakes.length; i++) { var f = flakes[i]; f.y += f.v; f.x += f.v * 0.6 - 0.4; if (f.y > H) { f.y = -5; f.x = Math.random() * W; } if (f.x > W) f.x = 0; if (f.x < 0) f.x = W; }
     if (state !== "play") return;
 
+    if (jumpHeld && charge < CHARGE_MAX) charge++;
     gen(p.x + W * 3);
     while (feats.length && feats[0].x + feats[0].L < p.x - 600) feats.shift();
     while (obs.length && obs[0].x < p.x - 600) obs.shift();
@@ -387,7 +396,7 @@
 
       if (!p.air) {
         p.vx += (tgt - p.vx) * 0.02;
-        if (jumpBuf > 0) { jumpBuf = 0; p.air = true; p.vy = p.ld - 6.6; p.rotAcc = 0; p.airT = 0; spray(p.x, p.y, 5, true); Snd.hop(); }
+        if (jumpBuf > 0) { jumpBuf = 0; p.air = true; p.vy = p.ld - (4.4 + 5.6 * jumpPow); p.rotAcc = 0; p.airT = 0; spray(p.x, p.y, 5, true); Snd.hop(); }
         else {
           var nx = p.x + p.vx, ty = h(nx), d = ty - p.y;
           if (d - p.ld > 7) { p.air = true; p.vy = p.ld; p.x = nx; p.y += p.vy; p.rotAcc = 0; p.airT = 0; Snd.launch(); }
@@ -421,6 +430,7 @@
   }
 
   function gameOver() {
+    jumpCancel();
     state = "over"; Snd.scrape(false, 0); Snd.over();
     var isBest = score > best;
     if (isBest) { best = score; try { localStorage.setItem("snowboardBest", String(best)); } catch (e) {} }
@@ -569,6 +579,14 @@
       if (p.crash > 36) { ctx.font = "26px sans-serif"; ctx.textAlign = "center"; ctx.fillText("💫", p.x - camX, p.y - camY - 52 + Math.sin(frame * 0.2) * 3); }
     }
 
+    // בר טעינת הקפיצה
+    if (p && jumpHeld && state === "play") {
+      var fr = Math.min(1, charge / CHARGE_MAX), bx = p.x - camX - 32, by = p.y - camY - 84;
+      ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.fillStyle = "#fff";
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, 64, 12, 6) : ctx.rect(bx, by, 64, 12); ctx.fill(); ctx.stroke();
+      if (fr > 0.02) { ctx.fillStyle = fr < 0.5 ? "#2fd1a0" : fr < 0.85 ? "#ffd23f" : "#ff5fa2"; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx + 2, by + 2, 60 * fr, 8, 4) : ctx.rect(bx + 2, by + 2, 60 * fr, 8); ctx.fill(); }
+    }
+
     // שלג נופל
     ctx.fillStyle = "rgba(255,255,255,.85)";
     for (k = 0; k < flakes.length; k++) { var fl = flakes[k]; ctx.beginPath(); ctx.arc(fl.x, fl.y, fl.r, 0, TAU); ctx.fill(); }
@@ -587,11 +605,11 @@
     if ([" ", "ArrowUp", "ArrowLeft", "ArrowRight", "ArrowDown"].indexOf(k) >= 0) e.preventDefault();
     if (k === "m" || k === "M") { Snd.toggle(); showMute(); return; }
     if (k === "Enter" && state !== "play" && e.target.tagName !== "BUTTON") { begin(); return; }
-    if (k === " " || k === "ArrowUp" || k === "w") { if (!e.repeat && state === "play") jumpEdge(); return; }
+    if (k === " " || k === "ArrowUp" || k === "w") { jumpDown(); return; }
     keys[k] = true;
   });
-  window.addEventListener("keyup", function (e) { keys[e.key] = false; });
-  window.addEventListener("blur", function () { Snd.scrape(false, 0); keys = {}; pad.back = pad.fwd = false; setPads(); });
+  window.addEventListener("keyup", function (e) { keys[e.key] = false; if (e.key === " " || e.key === "ArrowUp" || e.key === "w") jumpUp(); });
+  window.addEventListener("blur", function () { jumpCancel(); Snd.scrape(false, 0); keys = {}; pad.back = pad.fwd = false; setPads(); });
 
   var btns = document.querySelectorAll(".ctl");
   function setPads() { btns.forEach(function (b) { var a = b.dataset.act; b.classList.toggle("on", (a === "back" && pad.back) || (a === "fwd" && pad.fwd)); }); }
@@ -599,14 +617,15 @@
     var act = b.dataset.act;
     b.addEventListener("pointerdown", function (e) {
       e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) {}
-      if (act === "jump") { if (state === "play") jumpEdge(); b.classList.add("on"); } else { pad[act] = true; setPads(); }
+      if (act === "jump") { jumpDown(); b.classList.add("on"); } else { pad[act] = true; setPads(); }
     });
-    function up() { if (act === "jump") b.classList.remove("on"); else { pad[act] = false; setPads(); } }
+    function up() { if (act === "jump") { b.classList.remove("on"); jumpUp(); } else { pad[act] = false; setPads(); } }
     b.addEventListener("pointerup", up); b.addEventListener("pointercancel", up); b.addEventListener("lostpointercapture", up);
     b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   });
   // נגיעה בהר עצמו = קפיצה
-  cv.addEventListener("pointerdown", function (e) { e.preventDefault(); if (state === "play") jumpEdge(); });
+  cv.addEventListener("pointerdown", function (e) { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {} jumpDown(); });
+  cv.addEventListener("pointerup", jumpUp); cv.addEventListener("pointercancel", jumpUp);
 
   var muteBtn = document.getElementById("hMute");
   function showMute() { muteBtn.textContent = Snd.muted ? "🔇" : "🔊"; }
