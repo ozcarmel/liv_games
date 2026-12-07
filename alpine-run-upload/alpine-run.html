@@ -7,7 +7,7 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:100%;height:100%;overflow:hidden;background:#9cc3ea;font-family:"Segoe UI",system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
-  canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+  canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;filter:blur(.7px)}
   #vig{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(220,235,255,.55) 100%)}
   #hud{position:fixed;inset:0;pointer-events:none;display:none}
   .glass{background:rgba(10,25,50,.45);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);border-radius:14px}
@@ -117,6 +117,7 @@
 /* =====================================================================
    ALPINE RUN – 3D ski prototype (WebGL2, custom GLSL shaders, WebAudio)
    ===================================================================== */
+const LS=(()=>{try{localStorage.getItem('x');return localStorage;}catch(e){const m={};return{getItem:k=>(k in m?m[k]:null),setItem:(k,v)=>{m[k]=String(v);},removeItem:k=>{delete m[k];}};}})();
 const canvas=document.getElementById('gl');
 const gl=canvas.getContext('webgl2',{antialias:false,powerPreference:'high-performance',depth:true});
 if(!gl){document.body.innerHTML='<h2 style="padding:40px">This game needs WebGL2 – please use a recent Chrome / Edge / Firefox.</h2>';throw new Error('no webgl2');}
@@ -452,7 +453,7 @@ function buildObjects(){
   const N_TREES=2800;
   for(let i=0;i<N_TREES;i++){
     const tt=-30+rnd()*(L.len+145),side=rnd()<.5?-1:1,u=side*(L.hw+2.8+Math.pow(rnd(),1.35)*105),x=cx(tt)+u,y=H(x,tt),s=.8+rnd()*.95;
-    const c=getC(tt);c.I.push(x,y,-tt,s*5.2,rnd()*6.283);c.obst.push({x,t:tt,r:.8*s,y,h:99});
+    const c=getC(tt);c.I.push(x,y,-tt,s*5.2,rnd()*6.283);c.obst.push({x,t:tt,r:1.5*s,y,h:7.6*s,cone:1});
   }
   // boulders off piste (rock4 model)
   for(let t=20;t<L.len+100;t+=(L.alpine?7:16)){const side=rnd()<.5?-1:1,u=side*(L.hw+3+rnd()*45),tt=t+rnd()*10,x=cx(tt)+u,y=H(x,tt),r=1.1+rnd()*1.3;
@@ -652,7 +653,7 @@ const wrapA=a=>{a=(a+Math.PI)%TAU;if(a<0)a+=TAU;return a-Math.PI;};
 
 function fmt(t){const m=Math.floor(t/60),s=t-m*60;return String(m).padStart(2,'0')+':'+s.toFixed(1).padStart(4,'0');}
 function toast(){/* pop-up messages removed */}
-const best=k=>parseFloat(localStorage.getItem('alpinerun-best-'+k))||0;
+const best=k=>parseFloat(LS.getItem('alpinerun-best-'+k))||0;
 
 function loadLevel(key){
   levelKey=key;L=Object.assign({},LEVELS[key]);L.key=key;
@@ -680,7 +681,7 @@ function showMenu(){
   for(const k of Object.keys(LEVELS)){const v=LEVELS[k],b=best(k);
     h+=`<div class="card glass" data-k="${k}" style="--c:${v.hex}">${icon(v)}<h3>${v.name}</h3><div style="font-size:12px;letter-spacing:1px;opacity:.9">${v.tag}</div>
     <div class="d">${v.desc}<br>${v.len} m · ${Math.round(v.slope*100)}% avg · ${v.hw*2} m wide</div><div class="b">${b?'Best '+fmt(b):'No time yet'}</div></div>`;}
-  h+='</div><div class="tod"><span>TIME</span>'+Object.keys(TODS).map(k=>`<button class="chip${k===todKey?' on':''}" data-t="${k}">${TODS[k].name}</button>`).join('')+'</div><div class="keys"><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> steer &nbsp; <kbd>S</kbd>/<kbd>↓</kbd> brake &nbsp; <kbd>W</kbd>/<kbd>↑</kbd> tuck (faster) &nbsp; <kbd>Space</kbd> hop &nbsp; in air: <kbd>A</kbd>/<kbd>D</kbd> back/front flip &nbsp; <kbd>F</kbd> camera (chase / close / first person)<br>Stay on the coloured piste – deep snow slows you, trees &amp; rocks make you crash.</div>';
+  h+='</div><div class="tod"><span>TIME</span>'+Object.keys(TODS).map(k=>`<button class="chip${k===todKey?' on':''}" data-t="${k}">${TODS[k].name}</button>`).join('')+'</div><div class="keys"><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> steer &nbsp; <kbd>S</kbd>/<kbd>↓</kbd> brake &nbsp; <kbd>W</kbd>/<kbd>↑</kbd> tuck (faster) &nbsp; <kbd>Space</kbd> hop &nbsp; in air: <kbd>A</kbd>/<kbd>D</kbd> back/front flip &nbsp; <kbd>F</kbd> camera (chase / close / first person)<br>Stay on the coloured piste – trees &amp; rocks make you crash.</div>';
   ovl.innerHTML=h;
   ovl.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{setTod(b.dataset.t);ovl.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));});
   let hv=null;
@@ -741,11 +742,10 @@ function physics(dt){
     const fx=Math.sin(P.phi),ft=Math.cos(P.phi);
     let vf=P.vx*fx+P.vt*ft,lx=P.vx-vf*fx,lt=P.vt-vf*ft;
     P.slip=Math.hypot(lx,lt);
-    const off=Math.abs(P.x-cx(P.t))>L.hw+.8;P.off=off&&!fin;
+    const off=Math.abs(P.x-cx(P.t))>L.hw+.8;P.off=false;
     if(grounded){
       const grip=brake?3.6:7.5;lx*=Math.exp(-grip*dt);lt*=Math.exp(-grip*dt);
       let c=tuck?.0052:.0095,mu=.35+(brake?(fin?14:9):0);
-      if(off){c+=.012;mu+=3.2;}
       const dv=(c*vf*Math.abs(vf)+mu)*dt;vf=vf>0?Math.max(0,vf-dv):vf+dv;
     }else{vf*=Math.exp(-.05*dt);}
     P.vx=vf*fx+lx;P.vt=vf*ft+lt;
@@ -754,7 +754,7 @@ function physics(dt){
 
   // move
   P.x+=P.vx*dt;P.t+=P.vt*dt;
-  const c0=cx(P.t);P.x=clamp(P.x,c0-80,c0+80);P.t=clamp(P.t,-20,L.len+120);
+  const c0=cx(P.t);P.x=clamp(P.x,c0-185,c0+185);P.t=clamp(P.t,-20,L.len+120);
 
   // vertical (ground follow / airborne)
   const gh=H(P.x,P.t),wasAir=P.air;
@@ -791,12 +791,12 @@ function physics(dt){
   if(run&&!fin&&P.crashT<=0&&P.immune<=0){
     const ci=Math.floor(P.t/CH);
     for(let c=ci-1;c<=ci+1;c++){const ch=chunks[c];if(!ch)continue;
-      for(const o of ch.obst){const dx=P.x-o.x,dz=P.t-o.t,rr=o.r+.5;
+      for(const o of ch.obst){const dx=P.x-o.x,dz=P.t-o.t,rr=(o.cone?o.r*Math.max(.12,1-Math.max(0,P.y-o.y)/o.h):o.r)+.4;
         if(dx*dx+dz*dz<rr*rr&&P.y<o.y+o.h){crash(o);c=99;break;}}}
   }
   // finish
   if(state==='run'&&P.t>=L.len){
-    state='finished';const b=best(levelKey),isB=!b||runTime<b;if(isB)localStorage.setItem('alpinerun-best-'+levelKey,runTime.toFixed(2));
+    state='finished';const b=best(levelKey),isB=!b||runTime<b;if(isB)LS.setItem('alpinerun-best-'+levelKey,runTime.toFixed(2));
     Snd.fanfare();toast('FINISH!','#ffe08a',2);setTimeout(()=>{if(state==='finished')showResult(runTime,isB);},1800);
   }
   // spray + tracks
@@ -891,7 +891,7 @@ const TODS={
   night:    {name:'Night',    sun:[-.35,.5,-.75], sunCol:[.42,.52,.92], skyH:[.04,.07,.13], skyZ:[.01,.02,.06], ambLo:[.10,.13,.26], ambHi:[.22,.29,.50], cloud:[.1,.12,.2],  mtn:[.09,.11,.2],   disc:[.85,.9,1],  texA:0,texB:1,lamp:1}
 };
 const TOD_V=['sun','sunCol','skyH','skyZ','ambLo','ambHi','cloud','mtn','disc'];
-let todKey='afternoon';try{const k=localStorage.getItem('alpinerun-tod');if(TODS[k])todKey=k;}catch(e){}
+let todKey='afternoon';try{const k=LS.getItem('alpinerun-tod');if(TODS[k])todKey=k;}catch(e){}
 const todCur=JSON.parse(JSON.stringify(TODS[todKey]));todCur.dayF=1;
 function stepTod(dt){
   const T=TODS[todKey],f=Math.min(1,dt*2.2);
@@ -900,7 +900,7 @@ function stepTod(dt){
   const q=todCur.sun,l=Math.hypot(q[0],q[1],q[2])||1;SUN[0]=q[0]/l;SUN[1]=q[1]/l;SUN[2]=q[2]/l;
   const h=todCur.skyH;todCur.dayF=clamp((h[0]*.3+h[1]*.6+h[2]*.1)*1.3,.15,1);
 }
-function setTod(k){todKey=k;try{localStorage.setItem('alpinerun-tod',k);}catch(e){}}
+function setTod(k){todKey=k;try{LS.setItem('alpinerun-tod',k);}catch(e){}}
 stepTod(10);
 const texSkyA=mkTex(window.SKYTEX&&SKYTEX.sunset,false),texSkyB=mkTex(window.SKYTEX&&SKYTEX.night,false);
 function setTodU(p){
@@ -995,6 +995,32 @@ function drawMini(){
 
 /* ---------- boot ---------- */
 /* skier = imported character model (decimated from the supplied .obj) + skis + poles */
+
+/* smooth ellipsoid (optionally only the upper part, maxPhi radians from the top) and cylinder */
+function ell(A,cx,cy,cz,rx,ry,rz,col,nu,nv,maxPhi){
+  maxPhi=maxPhi||Math.PI;const P=[];
+  for(let j=0;j<=nv;j++){const ph=maxPhi*j/nv,sy=Math.cos(ph),sr=Math.sin(ph);
+    for(let i=0;i<=nu;i++){const th=6.2832*i/nu,x=sr*Math.cos(th),z=sr*Math.sin(th);
+      let nx=x/rx,ny=sy/ry,nz=z/rz;const l=Math.hypot(nx,ny,nz)||1;
+      P.push([cx+x*rx,cy+sy*ry,cz+z*rz,nx/l,ny/l,nz/l]);}}
+  const v=q=>A.push(q[0],q[1],q[2],q[3],q[4],q[5],col[0],col[1],col[2]);
+  for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=P[j*(nu+1)+i],b=P[j*(nu+1)+i+1],c=P[(j+1)*(nu+1)+i],d=P[(j+1)*(nu+1)+i+1];
+    v(a);v(c);v(b);v(b);v(c);v(d);}
+}
+function cyl(A,p0,p1,r,n,col){
+  const dx=p1[0]-p0[0],dy=p1[1]-p0[1],dz=p1[2]-p0[2],L=Math.hypot(dx,dy,dz),ax=[dx/L,dy/L,dz/L];
+  const t=Math.abs(ax[1])<.9?[0,1,0]:[1,0,0];
+  let u=[ax[1]*t[2]-ax[2]*t[1],ax[2]*t[0]-ax[0]*t[2],ax[0]*t[1]-ax[1]*t[0]];const ul=Math.hypot(...u);u=u.map(q=>q/ul);
+  const w=[ax[1]*u[2]-ax[2]*u[1],ax[2]*u[0]-ax[0]*u[2],ax[0]*u[1]-ax[1]*u[0]];
+  const v=(q,nn)=>A.push(q[0],q[1],q[2],nn[0],nn[1],nn[2],col[0],col[1],col[2]);
+  for(let i=0;i<n;i++){const a0=6.2832*i/n,a1=6.2832*(i+1)/n;
+    const n0=[u[0]*Math.cos(a0)+w[0]*Math.sin(a0),u[1]*Math.cos(a0)+w[1]*Math.sin(a0),u[2]*Math.cos(a0)+w[2]*Math.sin(a0)],
+          n1=[u[0]*Math.cos(a1)+w[0]*Math.sin(a1),u[1]*Math.cos(a1)+w[1]*Math.sin(a1),u[2]*Math.cos(a1)+w[2]*Math.sin(a1)];
+    const q=(p,nn)=>[p[0]+nn[0]*r,p[1]+nn[1]*r,p[2]+nn[2]*r];
+    const a=q(p0,n0),b=q(p0,n1),c=q(p1,n0),d=q(p1,n1);
+    v(a,n0);v(c,n0);v(b,n1);v(b,n1);v(c,n0);v(d,n1);}
+}
+
 function buildSkier2(){
   if(!window.SKIER_MESH){buildSkier();return;}
   const A=[],ski=[.96,.96,.99];
