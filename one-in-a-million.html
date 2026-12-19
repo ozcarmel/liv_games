@@ -93,6 +93,16 @@ header .sp{flex:1}
 .btn.alt{background:#4a3a6e;color:#fff;box-shadow:inset 0 -5px 0 #2c2142,inset 0 4px 0 #ffffff22}
 .btn.teal{background:var(--teal);color:#06261f;box-shadow:inset 0 -5px 0 #1f8a78,inset 0 4px 0 #fff6}
 .btn.big{font-size:22px;padding:14px 28px}
+.timer{display:flex;align-items:center;gap:10px;margin:2px 0 8px}
+.timer .bar{flex:1;height:12px;background:#140f20;--pix:3px;overflow:hidden}
+.timer .bar i{display:block;height:100%;width:100%;background:var(--teal);transform-origin:right;transition:background .3s}
+.timer b{font-family:"Rubik Pixels","Rubik",sans-serif;font-weight:400;font-size:24px;color:#fff;min-width:2.2em;text-align:center}
+.timer.low .bar i{background:#ff4f6a}.timer.low b{color:#ff4f6a;animation:shake .35s}
+.err{color:#ff8fa3 !important;font-weight:700}
+.rare{display:flex;align-items:center;gap:14px;margin-top:10px;background:#160f24;padding:10px 14px;--pix:4px;flex-wrap:wrap}
+.rare .big{font-family:"Rubik Pixels","Rubik",sans-serif;font-size:34px;line-height:1;text-shadow:3px 3px 0 var(--line);white-space:nowrap}
+.rare .txt{font-size:15px;color:#ddd0f5;line-height:1.4;flex:1;min-width:150px}
+.rare .txt b{color:#fff}
 .hint{font-size:14px !important;margin-top:10px;color:#8f80b0 !important}
 .shake{animation:shake .35s}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
@@ -176,6 +186,7 @@ header .sp{flex:1}
   <section id="panel" class="frame px" aria-live="polite"><div class="in px" id="pin"></div></section>
 </div>
 
+<script src="one-in-a-million-words.js"></script>
 <script>
 "use strict";
 /* =====================================================================
@@ -285,6 +296,7 @@ function norm(s){
 }
 function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
 QUESTIONS.forEach(q=>{
+  if(window.OIM_WORDS&&window.OIM_WORDS[q.id])q.a=window.OIM_WORDS[q.id]; // מאגר המילים הגדול
   q.list=q.a.split(",").map(x=>x.split("|").map(t=>t.trim()).filter(t=>t&&!t.includes("?"))).filter(x=>x.length);
   q.map=new Map();
   q.list.forEach((syn,i)=>syn.forEach(t=>{const k=norm(t);if(k&&!q.map.has(k))q.map.set(k,i);}));
@@ -319,7 +331,7 @@ function pump(){while(netBusy<2&&netQ.length){const job=netQ.shift();netBusy++;j
 function counter(action,key){
   return new Promise((res,rej)=>{
     netQ.push(()=>{
-      const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),4000);
+      const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),action==="get"?1200:4000);
       return fetch(API+action+"/"+NS+"/"+key,{signal:ctl.signal,cache:"no-store"})
         .then(r=>{if(r.status===404)return{value:0};if(!r.ok)throw new Error(r.status);return r.json();})
         .then(j=>res(+j.value||0)).catch(e=>{netOK=false;rej(e);}).finally(()=>clearTimeout(t));
@@ -435,6 +447,12 @@ function genWorld(){
 }
 
 /* ---------- ספרייטים ---------- */
+const SPRC=new Map();let sprId=0;const sprKey=new WeakMap();
+function sprC(rows,pal,flip){ // ספרייט מוכן מראש כתמונה (הרבה יותר מהיר מציור פיקסל-פיקסל בכל פריים)
+  if(!sprKey.has(rows))sprKey.set(rows,++sprId);
+  const k=sprKey.get(rows)+"|"+JSON.stringify(pal)+(flip?"f":"");let c=SPRC.get(k);
+  if(!c){c=document.createElement("canvas");c.width=Math.max(...rows.map(r=>r.length));c.height=rows.length;spr(c.getContext("2d"),rows,pal,0,0,flip);SPRC.set(k,c);}
+  return c;}
 function spr(g,rows,pal,x,y,flip){for(let j=0;j<rows.length;j++){const r=rows[j];for(let i=0;i<r.length;i++){const ch=r[flip?r.length-1-i:i];if(ch!=="."&&pal[ch]){g.fillStyle=pal[ch];g.fillRect(x+i,y+j,1,1);}}}}
 const S_BONE=["ww....ww","wwwwwwww","bb....bb"];
 const S_SKULL=["...wwwwwww....",".wwwwwwwwwww..","wwwkkwwwwwwww.","wwwkkwwwwwwwwb","wwwwwwwwwwbbbb","wkwkwkwkbb....","wwwwwwwwb.....",".bbbbbbb......"];
@@ -444,6 +462,7 @@ const S_CHEST=[".BBBBBBBB.","BbbbbbbbbB","BGGGggGGGB","BbbbGGbbbB","BbbbbbbbbB",
 const S_TREE=["....GGGG....","..GGgGGGGG..",".GgggGGGGGG.","GGggGGGGGGGd","GGGGGGGGGGdd",".GGGGGGGGdd.","..dGGGGddd..","....dTTd....",".....TT.....",".....TT.....",".....TT.....","....TTTT...."];
 const S_CLOUD=["....wwww.......","..wwwwwwww.ww..",".wwwwwwwwwwwwww","wwwwwwwwwwwwwww",".ssssssssssss.."];
 const S_SUN=["..yyyy..",".yyyyyy.","yyYyyyyy","yyyyyyyy","yyyyyyyy","yyyyyyYy",".yyyyyy.","..yyyy.."];
+const CLOUDPAL={w:"#ffffff",s:"#d7ecfb"};
 const PB={w:"#efe3c4",b:"#b5a27a",k:"#3a2c1c",a:"#d9c08a",A:"#8f7041",B:"#5a3414",G:"#ffcf3a",g:"#fff0a0"};
 const PCB={B:"#4a2a10",b:"#7a4a1f",G:"#d9971c",g:"#ffe27a"};
 
@@ -538,25 +557,29 @@ function curSkin(){return SKINS.find(k=>k.id===W$.skin)||SKINS[0];}
 function showPts(pop){$("#pts").textContent=W$.pts.toLocaleString("he-IL");if(pop){const b=$("#ptsBtn");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");}}
 function addPts(n){if(!n)return;W$.pts+=n;saveWallet();showPts(true);}
 const PTS_BY_TIER=[5,10,20,35,60]; // נפוץ ← אגדי
-function pointsFor(a){if(a.p===null)return 1;return PTS_BY_TIER[RARITY.indexOf(rarityOf(a.p))];}
+function pointsFor(a){if(a.timeout)return 0;if(a.p===null)return 1;return PTS_BY_TIER[RARITY.indexOf(rarityOf(a.p))];}
 
 function drawVehicle(g,x,tip,frame,bob,sk){
   sk=sk||curSkin();
   const top=tip-VEH.length-6+1+bob;
-  spr(g,VEH,sk.pal?Object.assign({},VPAL,sk.pal):VPAL,x-8,top);
+  g.drawImage(sprC(VEH,sk.pal?Object.assign({},VPAL,sk.pal):VPAL),x-8,top);
   if(sk.rainbow){for(let j=8;j<12;j++){const r=VEH[j];for(let i=0;i<16;i++){const ch=r[i];if(ch==="o"||ch==="O"){g.fillStyle=`hsl(${Math.floor(i*22+j*14+D.frame*160)%360},90%,${ch==="o"?62:46}%)`;g.fillRect(x-8+i,top+j,1,1);}}}}
   if(sk.eyes){g.fillStyle=sk.eyes;g.fillRect(x-8+5,top+5,1,1);g.fillRect(x-8+10,top+5,1,1);}
-  if(sk.extra){const E=EXTRAS[sk.extra];spr(g,E.rows,Object.assign({k:"#1a1220"},E.pal,sk.xpal||{}),x-8,top-E.rows.length);}
+  if(sk.extra){const E=EXTRAS[sk.extra];g.drawImage(sprC(E.rows,Object.assign({k:"#1a1220"},E.pal,sk.xpal||{})),x-8,top-E.rows.length);}
   const dl=sk.drill?sk.drill[0]:"#e3e8ef",dd=sk.drill?sk.drill[1]:"#7e8796";
   // מקדח מסתובב
   const cy=top+VEH.length;
-  for(let r=0;r<6;r++){const w=12-r*2,x0=x-w/2;g.fillStyle="#1a1220";g.fillRect(x0-1,cy+r,w+2,1);
-    for(let i=0;i<w;i++){g.fillStyle=((i+r+frame)&3)<2?dl:dd;g.fillRect(x0+i,cy+r,1,1);}}
-  g.fillStyle="#1a1220";g.fillRect(x-1,cy+6,2,1);
+  const dk2=dl+dd+(frame&3);let dc=SPRC.get(dk2);
+  if(!dc){dc=document.createElement("canvas");dc.width=14;dc.height=7;const h=dc.getContext("2d");
+    for(let r=0;r<6;r++){const w=12-r*2,x0=7-w/2;h.fillStyle="#1a1220";h.fillRect(x0-1,r,w+2,1);
+      for(let i=0;i<w;i++){h.fillStyle=((i+r+frame)&3)<2?dl:dd;h.fillRect(x0+i,r,1,1);}}
+    h.fillStyle="#1a1220";h.fillRect(6,6,2,1);SPRC.set(dk2,dc);}
+  g.drawImage(dc,x-7,cy);
 }
 
 /* ---------- ספרות פיקסל 3x5 ---------- */
 const DIG=["111101101101111","010110010010111","111001111100111","111001111001111","101101111001001","111100111001111","111100111101111","111001010010010","111101111101111","111101111001111"];
+function pnumC(str,col){const k="n"+str+col;let c=SPRC.get(k);if(!c){c=document.createElement("canvas");c.width=String(str).length*4+1;c.height=6;pnum(c.getContext("2d"),str,0,0,col);SPRC.set(k,c);}return c;}
 function pnum(g,str,x,y,col){str=String(str);for(let n=0;n<str.length;n++){const d=DIG[+str[n]];if(!d)continue;for(let i=0;i<15;i++)if(d[i]==="1"){g.fillStyle="#000a";g.fillRect(x+n*4+i%3+1,y+(i/3|0)+1,1,1);g.fillStyle=col;g.fillRect(x+n*4+i%3,y+(i/3|0),1,1);}}}
 
 /* =====================================================================
@@ -564,6 +587,9 @@ function pnum(g,str,x,y,col){str=String(str);for(let n=0;n<str.length;n++){const
    ===================================================================== */
 const cv=$("#cv"),ctx=cv.getContext("2d");
 const dk=document.createElement("canvas"),dctx=dk.getContext("2d");
+// מסכות האור (מוכנות פעם אחת)
+const LAMP=document.createElement("canvas");LAMP.width=LAMP.height=128;{const h=LAMP.getContext("2d");[[64,.25],[50,.3],[38,.4],[26,.6],[16,1]].forEach(([r,a])=>{h.fillStyle=`rgba(0,0,0,${a})`;h.beginPath();h.arc(64,64,r,0,7);h.fill();});}
+const GLOW=document.createElement("canvas");GLOW.width=GLOW.height=32;{const h=GLOW.getContext("2d");h.fillStyle="rgba(0,0,0,.5)";h.beginPath();h.arc(16,16,16,0,7);h.fill();}
 let VW=240,VH=160,SC=3;
 function resize(){
   const st=$("#stage"),r=st.getBoundingClientRect();
@@ -586,6 +612,8 @@ function digTo(meters,done){
 }
 let lastT=performance.now(),crunchT=0;
 function loop(t){
+  requestAnimationFrame(loop);
+  if(!anim&&!D.parts.length&&t-lastT<31)return; // כשהמחפרת לא חופרת: 30 פריימים בשנייה מספיקים
   const dt=Math.min(.05,(t-lastT)/1000);lastT=t;D.frame+=dt;
   if(anim){
     anim.t+=dt;const k=clamp(anim.t/anim.dur,0,1);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
@@ -604,7 +632,6 @@ function loop(t){
   D.parts=D.parts.filter(p=>p.l>0);
   draw();
   updHud();
-  requestAnimationFrame(loop);
 }
 function draw(){
   const ox=Math.round(CX-VW/2);
@@ -615,7 +642,7 @@ function draw(){
   const toV=(x,y)=>[x-ox-sx,y-cam];
   const tf=D.frame;
   // עננים
-  for(const c of clouds){const x=((c.x+tf*c.v)%(WW+30))-15;const[vx,vy]=toV(x,c.y);if(vy>-10&&vy<VH)spr(g,S_CLOUD,{w:"#ffffff",s:"#d7ecfb"},Math.round(vx),Math.round(vy),c.s);}
+  for(const c of clouds){const x=((c.x+tf*c.v)%(WW+30))-15;const[vx,vy]=toV(x,c.y);if(vy>-10&&vy<VH)g.drawImage(sprC(S_CLOUD,CLOUDPAL,c.s),Math.round(vx),Math.round(vy));}
   // המנהרה
   const top=SURF+1,bot=Math.round(D.y)-8;
   if(bot>top){const y0=Math.max(top,cam),y1=Math.min(bot,cam+VH);
@@ -625,7 +652,7 @@ function draw(){
   // שלטים בתחנות
   for(const s of D.signs){const[vx,vy]=toV(CX+8,s.y-12);if(vy<-12||vy>VH)continue;
     g.fillStyle="#3b2414";g.fillRect(vx-1,vy-1,11,9);g.fillStyle="#b07a45";g.fillRect(vx,vy,9,7);g.fillStyle="#d9a56a";g.fillRect(vx,vy,9,1);
-    g.fillStyle=s.col;g.fillRect(vx+1,vy+1,2,5);pnum(g,s.n,vx+4,vy+1,"#2a1600");}
+    g.fillStyle=s.col;g.fillRect(vx+1,vy+1,2,5);g.drawImage(pnumC(s.n,"#2a1600"),vx+4,vy+1);}
   // זוהרים (חלק 1: מצוירים לפני החושך)
   drawEmis(g,toV,false);
   // מחפרת
@@ -640,18 +667,25 @@ function draw(){
   {const li=layerAt(m),L=LAYERS[li],next=LAYERS[li+1];dark=L.dark;if(next){const k=clamp((m-(next.from-12))/12,0,1);dark=L.dark+(next.dark-L.dark)*k;}if(m<4)dark*=m/4;}
   if(dark>.01){
     dctx.globalCompositeOperation="source-over";dctx.clearRect(0,0,VW,VH);
-    dctx.fillStyle=`rgba(6,3,14,${dark})`;dctx.fillRect(0,0,VW,VH);
+    dctx.fillStyle="#06030e";dctx.fillRect(0,0,VW,VH);
     dctx.globalCompositeOperation="destination-out";
-    const lx=px,ly=py+4;
-    [[64,.25],[50,.3],[38,.4],[26,.6],[16,1]].forEach(([r,a])=>{dctx.fillStyle=`rgba(0,0,0,${a})`;dctx.beginPath();dctx.arc(lx,ly,r,0,7);dctx.fill();});
-    for(const e of emis){const[vx,vy]=toV(e.x,e.y);if(vy<-30||vy>VH+30||vx<-30||vx>VW+30)continue;const r=e.t==="lava"||e.t==="lavafall"?18:e.t==="crystal"?12:e.t==="bubble"?10:6;dctx.fillStyle="rgba(0,0,0,.5)";dctx.beginPath();dctx.arc(vx,vy,r,0,7);dctx.fill();}
-    g.drawImage(dk,0,0);
+    dctx.drawImage(LAMP,px-64,py+4-64);
+    for(const e of emis){const[vx,vy]=toV(e.x,e.y);if(vy<-30||vy>VH+30||vx<-30||vx>VW+30)continue;const r=e.t==="lava"||e.t==="lavafall"?18:e.t==="crystal"?12:e.t==="bubble"?10:6;dctx.drawImage(GLOW,vx-r,vy-r,r*2,r*2);}
+    g.globalAlpha=dark;g.drawImage(dk,0,0);g.globalAlpha=1;
   }
   // זוהרים (חלק 2: הנצנוץ עצמו מעל החושך)
   drawEmis(g,toV,true);
   // סרגל עומק
-  for(let mm=0;mm<=MAXM;mm+=10){const y=SURF+mm*PXM-cam;if(y<-6||y>VH+6)continue;const big=mm%50===0;g.fillStyle=big?"#ffffffcc":"#ffffff55";g.fillRect(0,y,big?5:3,1);if(big&&mm>0)pnum(g,mm,7,y-2,"#ffffffdd");}
+  for(let mm=0;mm<=MAXM;mm+=10){const y=SURF+mm*PXM-cam;if(y<-6||y>VH+6)continue;const big=mm%50===0;g.fillStyle=big?"#ffffffcc":"#ffffff55";g.fillRect(0,y,big?5:3,1);if(big&&mm>0)g.drawImage(pnumC(mm,"#ffffffdd"),7,y-2);}
 }
+function crystalC(e){const k="cr"+e.h+"_"+e.hue;let c=SPRC.get(k);if(c)return c;c=document.createElement("canvas");c.width=13;c.height=e.h+1;const h=c.getContext("2d");
+  const cols=e.hue?["#1f6f90","#3fd0ff","#b8f4ff"]:["#4a2a9a","#9a6cff","#e2d2ff"],vx=6,vy=e.h;
+  const shard=(ox,hh,w)=>{for(let r=0;r<hh;r++){const ww=Math.min(w,1+r);const x0=vx+ox-Math.floor(ww/2);h.fillStyle="#120a22";h.fillRect(x0-1,vy-hh+r,ww+2,1);for(let i=0;i<ww;i++){h.fillStyle=i<ww/2?cols[2]:cols[1];if(r>hh*.6&&i>=ww/2)h.fillStyle=cols[0];h.fillRect(x0+i,vy-hh+r,1,1);}}};
+  shard(-3,Math.floor(e.h*.6),3);shard(3,Math.floor(e.h*.7),3);shard(0,e.h,4);SPRC.set(k,c);return c;}
+function lavaC(e,f){const k="lv"+e.w+"_"+e.h+"_"+e.ph.toFixed(2)+"_"+f;let c=SPRC.get(k);if(c)return c;c=document.createElement("canvas");c.width=e.w*2+1;c.height=e.h;const h=c.getContext("2d");
+  for(let r=0;r<e.h;r++){const w=e.w-Math.abs(r-(e.h-1)/2)*2;for(let i=-w;i<=w;i++){const n=Math.sin(i*.7+f*.8+e.ph+r)*.5+.5;h.fillStyle=n>.75?"#fff0a0":n>.4?"#ffb02e":"#ff5a14";h.fillRect(e.w+i,r,1,1);}}SPRC.set(k,c);return c;}
+function fallC(e,f){const k="lf"+e.h+"_"+e.ph.toFixed(2)+"_"+f;let c=SPRC.get(k);if(c)return c;c=document.createElement("canvas");c.width=6;c.height=e.h+1;const h=c.getContext("2d");
+  for(let r=0;r<e.h;r++){const n=Math.sin(r*.5-f*1.05+e.ph)*.5+.5;h.fillStyle=n>.7?"#ffd04a":"#ff6a1a";h.fillRect(2,r,2,1);h.fillStyle="#b8320c";h.fillRect(4,r,1,1);}h.fillStyle="#ff9a2a";h.fillRect(0,e.h,6,1);SPRC.set(k,c);return c;}
 function drawEmis(g,toV,glow){
   const tf=D.frame;
   for(const e of emis){
@@ -662,12 +696,10 @@ function drawEmis(g,toV,glow){
       case"coin":if(!glow){g.fillStyle="#7a4f10";g.fillRect(vx-1,vy-1,4,4);g.fillStyle="#ffcf3a";g.fillRect(vx,vy,2,2);}else if(s>.8){g.fillStyle="#fff6b8";g.fillRect(vx,vy,1,1);}break;
       case"water":if(glow){const k=Math.floor((tf*6+e.ph*3)%(e.w*2+1))-e.w;g.fillStyle="#d8f6ff";g.fillRect(vx+k,vy,2,1);}break;
       case"shroom":if(glow){const a=.75+.25*s;g.globalAlpha=a;g.fillStyle="#1f6b6b";g.fillRect(vx,vy,1,3);g.fillStyle="#6ff7e6";g.fillRect(vx-2,vy-2,5,2);g.fillRect(vx-1,vy-3,3,1);g.fillStyle="#e7fffb";g.fillRect(vx-1,vy-2,1,1);g.globalAlpha=1;}break;
-      case"crystal":if(glow){const cols=e.hue?["#1f6f90","#3fd0ff","#b8f4ff"]:["#4a2a9a","#9a6cff","#e2d2ff"];
-        const shard=(ox,h,w)=>{for(let r=0;r<h;r++){const ww=Math.min(w,1+r);const x0=vx+ox-Math.floor(ww/2);g.fillStyle="#120a22";g.fillRect(x0-1,vy-h+r,ww+2,1);for(let i=0;i<ww;i++){g.fillStyle=i<ww/2?cols[2]:cols[1];if(r>h*.6&&i>=ww/2)g.fillStyle=cols[0];g.fillRect(x0+i,vy-h+r,1,1);}}};
-        shard(-3,Math.floor(e.h*.6),3);shard(3,Math.floor(e.h*.7),3);shard(0,e.h,4);
+      case"crystal":if(glow){g.drawImage(crystalC(e),vx-6,vy-e.h);
         if(s>.85){g.fillStyle="#fff";g.fillRect(vx,vy-e.h-2,1,3);g.fillRect(vx-1,vy-e.h-1,3,1);}}break;
-      case"lava":if(glow){for(let r=0;r<e.h;r++){const w=e.w-Math.abs(r-(e.h-1)/2)*2;for(let i=-w;i<=w;i++){const n=Math.sin(i*.7+tf*3+e.ph+r)*.5+.5;g.fillStyle=n>.75?"#fff0a0":n>.4?"#ffb02e":"#ff5a14";g.fillRect(vx+i,vy+r,1,1);}}}break;
-      case"lavafall":if(glow){for(let r=0;r<e.h;r++){const n=Math.sin(r*.5-tf*8+e.ph)*.5+.5;g.fillStyle=n>.7?"#ffd04a":"#ff6a1a";g.fillRect(vx,vy+r,2,1);g.fillStyle="#b8320c";g.fillRect(vx+2,vy+r,1,1);}g.fillStyle="#ff9a2a";g.fillRect(vx-2,vy+e.h,6,1);}break;
+      case"lava":if(glow)g.drawImage(lavaC(e,Math.floor(tf*4)%8),vx-e.w,vy);break;
+      case"lavafall":if(glow)g.drawImage(fallC(e,Math.floor(tf*8)%6),vx-2,vy);break;
       case"bubble":if(glow){const yy=vy-((tf*8+e.ph*10)%20);g.fillStyle="#fff7c8";g.beginPath();g.arc(vx,Math.round(yy),e.r,0,7);g.fill();}break;
     }
   }
@@ -688,6 +720,24 @@ function floatText(t){const f=$("#float");f.textContent=t;f.classList.remove("go
 const S={mode:"daily",qs:[],i:0,answers:[],done:false,rank:null};
 function dailyQuestions(day){const R=mulberry(hashStr("oim-day-"+day));const a=QUESTIONS.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,5);}
 const PIN=$("#pin");
+const QTIME=20; // שניות לכל שאלה
+let qTimer=0,qEnd=0;
+function stopTimer(){clearInterval(qTimer);qTimer=0;}
+function startTimer(){
+  stopTimer();qEnd=performance.now()+QTIME*1000;let lastSec=-1;
+  const tick=()=>{const left=Math.max(0,(qEnd-performance.now())/1000),sec=Math.ceil(left);
+    const bar=$("#tbar"),num=$("#tnum"),box=$(".timer");if(!bar){stopTimer();return;}
+    bar.style.transform=`scaleX(${left/QTIME})`;num.textContent=sec;box.classList.toggle("low",left<=5);
+    if(sec!==lastSec){lastSec=sec;if(sec<=5&&sec>0)tone(sec===1?880:660,.05,"square",.03);}
+    if(left<=0){stopTimer();timeUp();}};
+  tick();qTimer=setInterval(tick,100);
+}
+function timeUp(){
+  if(S.view!=="q")return;buzz();
+  PIN.querySelectorAll("button,input").forEach(b=>b.disabled=true);
+  commit({raw:"",idx:null,p:null,m:0,n:null,timeout:true});
+}
+function pctTxt(p){const v=p*100;return v<.1?"פחות מ-0.1%":v<1?v.toFixed(1)+"%":Math.round(v)+"%";}
 function totalM(){return S.answers.reduce((s,a)=>s+a.m,0);}
 function dots(){return`<span class="dots">${S.qs.map((_,k)=>`<i class="${k<S.i?"done":k===S.i?"on":""}"></i>`).join("")}</span>`;}
 
@@ -697,7 +747,7 @@ function renderIntro(){
     <div class="kicker">משחק יומי · ${S.mode==="daily"?"השאלות של היום מוכנות":"משחק אימון"}</div>
     <h2>תחשבו על מה שאף אחד לא יחשוב עליו.</h2>
     <div class="howto">
-      <div><span class="num px">1</span><span>5 שאלות. אין תשובה נכונה אחת. כל תשובה אמיתית שמתאימה לשאלה מתקבלת.</span></div>
+      <div><span class="num px">1</span><span>5 שאלות, ולכל שאלה יש <b style="color:#fff">${QTIME} שניות</b>. אין תשובה נכונה אחת: כל תשובה אמיתית שמתאימה לשאלה מתקבלת.</span></div>
       <div><span class="num px">2</span><span>ככל שהתשובה <b style="color:#fff">נדירה יותר</b>, המחפרת חופרת עמוק יותר ומגיעה לעולמות חדשים מתחת לאדמה.</span></div>
       <div><span class="num px">3</span><span>בסוף תראו כמה נדירות היו התשובות שלכם לעומת כל מי ששיחק היום.</span></div>
       <div><span class="num px">4</span><span>על כל תשובה מקבלים <b style="color:var(--gold)">⭐ נקודות</b> (תשובה נדירה = הרבה יותר נקודות), ואיתן קונים סקינים חדשים למחפרת.</span></div>
@@ -714,30 +764,25 @@ function renderQuestion(){
   PIN.innerHTML=`
     <div class="kicker">שאלה ${S.i+1} מתוך ${S.qs.length}${S.mode==="practice"?" · אימון":""}${dots()}</div>
     <h2>${esc(q.q)}</h2>
-    <form class="row" id="f" autocomplete="off">
+    <div class="timer"><span class="bar px"><i id="tbar"></i></span><b id="tnum">${QTIME}</b></div>
+    <form class="row" id="f" autocomplete="off" style="margin-top:4px">
       <div class="field px"><input id="ans" maxlength="32" placeholder="התשובה הכי נדירה שלכם..." enterkeyhint="go" autocapitalize="off" spellcheck="false" aria-label="התשובה שלכם"></div>
       <button class="btn px" id="sub">לחפור! ⛏️</button>
     </form>
     <p class="hint">טיפ: אל תכתבו את הדבר הראשון שקופץ לראש. כולם יכתבו אותו.</p>`;
   const inp=$("#ans");setTimeout(()=>inp.focus({preventScroll:true}),50);
   $("#f").onsubmit=e=>{e.preventDefault();submit(inp.value);};
-}
-function renderUnknown(raw){
-  S.view="q";
-  const q=S.qs[S.i];buzz();
-  PIN.innerHTML=`
-    <div class="kicker">שאלה ${S.i+1} מתוך ${S.qs.length}${dots()}</div>
-    <h2>הממ... "${esc(raw)}"?</h2>
-    <p>לא מצאנו את זה ברשימה שלנו של <b style="color:#fff">${esc(q.s)}</b>. אולי יש שגיאת כתיב? אם אתם בטוחים שזו תשובה אמיתית, אפשר להשאיר אותה, אבל אז חופרים רק 5 מטר.</p>
-    <div class="row"><button class="btn px" id="again">לנסות תשובה אחרת</button><button class="btn alt px" id="keep">להשאיר (5 מ׳)</button></div>`;
-  $("#again").onclick=()=>{blip();renderQuestion();};
-  $("#keep").onclick=()=>{blip();commit({raw,idx:null,p:null,m:5,n:null});};
+  startTimer();
 }
 async function submit(raw){
   raw=raw.trim();const q=S.qs[S.i];
   if(!raw){const f=$(".field");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");buzz();return;}
   const idx=lookup(q,raw);
-  if(idx===null){renderUnknown(raw);return;}
+  if(idx===null){ // לא מוכרת: ממשיכים לנסות, השעון ממשיך לרוץ
+    buzz();const f=$(".field");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");
+    $(".hint").innerHTML=`<span class="err">לא מצאנו את "${esc(raw)}" ברשימה של ${esc(q.s)}. נסו תשובה אחרת!</span>`;
+    const inp=$("#ans");inp.select();return;}
+  stopTimer();
   $("#sub").disabled=true;$("#ans").disabled=true;$("#ans").blur();
   $(".hint").innerHTML=`בודקים כמה אנשים ענו את זה היום<span class="spin"></span>`;
   let c=0,n=0,live=false;
@@ -751,32 +796,37 @@ async function submit(raw){
 }
 function commit(a){
   const q=S.qs[S.i];a.q=q.id;
-  a.name=a.idx===null?a.raw:q.list[a.idx][0];
+  stopTimer();
+  a.name=a.timeout?"⏰ נגמר הזמן":a.idx===null?a.raw:q.list[a.idx][0];
   a.pts=pointsFor(a);
   S.answers.push(a);save();
   PIN.querySelectorAll("button,input").forEach(b=>b.disabled=true);
   const tgt=totalM();
-  digTo(tgt,()=>{
+  const after=()=>{
     const r=a.p===null?null:rarityOf(a.p);
     D.signs.push({y:D.y,n:S.i+1,col:r?r.col:"#6d5f8c"});
-    floatText("+"+a.m+" מ׳");addPts(a.pts);
+    floatText(a.timeout?"⏰":"+"+a.m+" מ׳");addPts(a.pts);
     if(r)jingle(RARITY.indexOf(r));else blip(330);
     renderReveal(a);
-  });
+  };
+  if(a.m>0)digTo(tgt,after);else after();
 }
 function renderReveal(a){
   S.view="reveal";S.lastA=a;
   const r=a.p===null?null:rarityOf(a.p);const last=S.i===S.qs.length-1;
   const pct=a.p===null?0:clamp(Math.round((1-Math.min(1,a.p/.25))*100),4,100);
-  let line;
-  if(a.p===null)line="תשובה שלא הכרנו, אז חפרנו רק קצת.";
-  else if(a.n!==null&&a.c<=1&&a.n>1)line=`אף אחד מ-${a.n.toLocaleString("he-IL")} השחקנים של היום לא ענה את זה לפניכם! בערך 1 מתוך ${oneIn(a.p)}.`;
-  else if(a.n!==null&&a.n>1)line=`${a.c.toLocaleString("he-IL")} מתוך ${a.n.toLocaleString("he-IL")} שחקנים ענו את זה היום. בערך 1 מתוך ${oneIn(a.p)}.`;
-  else line=`בערך 1 מתוך ${oneIn(a.p)} אנשים עונים את זה.`;
+  let line="";
+  if(a.timeout)line="לא הספקתם לענות בזמן, אז המחפרת לא זזה הפעם.";
+  else if(a.p===null)line="תשובה שלא הכרנו, אז חפרנו רק קצת.";
+  else{
+    line=`${a.p<.05?"רק ":""}<b>${pctTxt(a.p)}</b> מהשחקנים עונים את התשובה הזאת.`;
+    if(a.n!==null&&a.c<=1&&a.n>1)line+=` מתוך ${a.n.toLocaleString("he-IL")} השחקנים של היום, <b>אף אחד</b> לא ענה את זה לפניכם!`;
+    else if(a.n!==null&&a.n>1)line+=` היום: ${a.c.toLocaleString("he-IL")} מתוך ${a.n.toLocaleString("he-IL")} שחקנים.`;
+  }
   PIN.innerHTML=`
     <div class="kicker">שאלה ${S.i+1} מתוך ${S.qs.length}${dots()}</div>
     <div class="reveal"><span class="ansbig">${esc(a.name)}</span>${r?`<span class="badge px" style="background:${r.col}">${r.name}</span>`:""}</div>
-    <p style="margin-top:6px">${line}</p>
+    ${a.p!==null?`<div class="rare px"><span class="big" style="color:${r.col}">1 מתוך ${oneIn(a.p)}</span><span class="txt">${line}</span></div>`:`<p style="margin-top:6px">${line}</p>`}
     <div class="meter px"><i style="background:${r?r.col:"#6d5f8c"}"></i></div>
     <div class="row"><button class="btn px" id="next">${last?"לראות את התוצאות 🏆":"לשאלה הבאה ←"}</button><span style="align-self:center;color:var(--dim);font-weight:700">+${a.m} מטר · <span style="color:var(--gold)">+${a.pts||0} ⭐</span></span></div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const i=$(".meter i");if(i)i.style.width=pct+"%";}));
@@ -816,7 +866,7 @@ function renderSummary(loading){
   S.view="summary";S.sumLoading=loading;
   const tot=totalM(),li=layerAt(tot),known=S.answers.filter(a=>a.p!==null);
   const best=known.length?known.reduce((a,b)=>a.p<b.p?a:b):null;
-  const squares=S.answers.map(a=>a.p===null?"⬛":rarityOf(a.p).sq).join("");
+  const squares=S.answers.map(a=>a.timeout?"⏰":a.p===null?"⬛":rarityOf(a.p).sq).join("");
   PIN.innerHTML=`
     <div class="kicker">${S.mode==="daily"?`הסיכום של היום · ${+NOW.day}.${+NOW.month}`:"סיכום משחק אימון"}</div>
     <h2>הגעתם ל${esc(LAYERS[li].name)}!</h2>
@@ -830,7 +880,7 @@ function renderSummary(loading){
     <div class="alist">${S.answers.map((a,k)=>{const q=S.qs[k],r=a.p===null?null:rarityOf(a.p);
       return`<div class="arow px"><span class="sq px" style="background:${r?r.col:"#3a2d55"}"></span>
         <div><div class="q">${esc(q.q)}</div><div class="a">${esc(a.name)}</div></div>
-        <div class="r"><b style="color:${r?r.col:"#8f80b0"}">${r?r.name:"לא מוכרת"}</b>${a.p===null?"":`1 מתוך ${oneIn(a.p)}`}<br>+${a.m} מ׳</div></div>`;}).join("")}</div>
+        <div class="r"><b style="color:${r?r.col:"#8f80b0"}">${r?r.name:a.timeout?"נגמר הזמן":"לא מוכרת"}</b>${a.p===null?"":`1 מתוך ${oneIn(a.p)} · ${pctTxt(a.p)}`}<br>+${a.m} מ׳</div></div>`;}).join("")}</div>
     <div class="row">
       <button class="btn teal px" id="share">📋 להעתיק תוצאה</button>
       <button class="btn px" id="skins2">🎨 סקינים</button>
@@ -858,7 +908,7 @@ function startPractice(){
 }
 
 /* ---------- חנות הסקינים ---------- */
-function openShop(){if(D.digging)return;blip(700);if(S.view!=="shop")S.prevView=S.view;S.view="shop";renderShop();PIN.parentElement.scrollTop=0;}
+function openShop(){if(D.digging||S.view==="q"){buzz();return;}blip(700);if(S.view!=="shop")S.prevView=S.view;S.view="shop";renderShop();PIN.parentElement.scrollTop=0;}
 function closeShop(){blip();const v=S.prevView;
   if(v==="reveal"&&S.lastA)renderReveal(S.lastA);else if(v==="summary")renderSummary(false);else if(v==="q")renderQuestion();else renderIntro();}
 function renderShop(){
