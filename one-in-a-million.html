@@ -43,6 +43,17 @@ header{display:flex;align-items:center;gap:10px;flex:none}
 header .sp{flex:1}
 .iconbtn{font:inherit;font-size:18px;width:40px;height:40px;border:0;cursor:pointer;background:var(--panel2);color:var(--ink);display:grid;place-items:center;text-decoration:none;box-shadow:inset 0 -4px 0 #0004,inset 0 4px 0 #ffffff18}
 .iconbtn:active{transform:translateY(2px)}
+.pts{font-family:"Rubik Pixels","Rubik",sans-serif;font-size:18px;color:var(--gold);background:var(--panel2);height:40px;padding:0 12px;display:flex;align-items:center;gap:6px;border:0;cursor:pointer;box-shadow:inset 0 -4px 0 #0004,inset 0 4px 0 #ffffff18;white-space:nowrap}
+.pts.pop{animation:ptsPop .5s}
+@keyframes ptsPop{40%{transform:scale(1.25);filter:brightness(1.4)}}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin-top:12px}
+.skin{background:#160f24;padding:10px 8px 10px;text-align:center;--pix:4px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.skin.sel{background:#2d2348;box-shadow:inset 0 0 0 3px var(--gold)}
+.skin canvas{width:66px;height:84px;image-rendering:pixelated;background:#0c0814}
+.skin.locked canvas{filter:brightness(.55) saturate(.5)}
+.skin b{font-size:15px;color:#fff;line-height:1.2}
+.skin .btn{font-size:14px;padding:7px 12px;width:100%}
+.skin .price{font-size:13px;color:var(--gold);font-weight:900}
 
 #stage{position:relative;flex:1 1 auto;min-height:150px;overflow:hidden;display:grid;place-items:center;background:#0a0710}
 #cv{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
@@ -78,6 +89,7 @@ header .sp{flex:1}
 .btn:hover{filter:brightness(1.07)}
 .btn:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 var(--gold2),inset 0 4px 0 #fff6}
 .btn:disabled{filter:grayscale(1) brightness(.7);cursor:default}
+.btn.teal:disabled{filter:none;opacity:1}
 .btn.alt{background:#4a3a6e;color:#fff;box-shadow:inset 0 -5px 0 #2c2142,inset 0 4px 0 #ffffff22}
 .btn.teal{background:var(--teal);color:#06261f;box-shadow:inset 0 -5px 0 #1f8a78,inset 0 4px 0 #fff6}
 .btn.big{font-size:22px;padding:14px 28px}
@@ -135,6 +147,7 @@ header .sp{flex:1}
   .chip .n{font-size:16px}
   #banner b{font-size:24px}
 }
+@media (max-width:430px){.daytag{display:none}header{gap:6px}.iconbtn{width:36px;height:36px;font-size:16px}.pts{height:36px;font-size:15px;padding:0 8px}.logo{font-size:22px}.skin canvas{width:44px;height:56px}}
 @media (prefers-reduced-motion:reduce){#float.go{animation-duration:.01s}}
 </style>
 </head>
@@ -145,6 +158,8 @@ header .sp{flex:1}
     <div class="logo">אחד במיליון</div>
     <div class="daytag" id="daytag"></div>
     <div class="sp"></div>
+    <button class="pts px" id="ptsBtn" title="הנקודות שלך: לחצו כדי לקנות סקינים">⭐ <span id="pts">0</span></button>
+    <button class="iconbtn px" id="shopBtn" title="סקינים" aria-label="חנות הסקינים">🎨</button>
     <button class="iconbtn px" id="mute" title="צלילים" aria-label="צלילים">🔊</button>
   </header>
 
@@ -315,7 +330,7 @@ const getC=k=>counter("get",k), hitC=k=>counter("hit",k).catch(()=>0);
 
 /* ---------- שמירה ---------- */
 const SKEY="oim-"+DAY;
-function save(){if(S.mode!=="daily")return;try{localStorage.setItem(SKEY,JSON.stringify({ids:S.qs.map(q=>q.id),answers:S.answers,done:S.done,rank:S.rank}));}catch(e){}}
+function save(){if(S.mode!=="daily")return;try{localStorage.setItem(SKEY,JSON.stringify({ids:S.qs.map(q=>q.id),answers:S.answers,done:S.done,rank:S.rank,bonus:S.bonus||0}));}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem(SKEY)||"null");}catch(e){return null;}}
 
 /* ---------- צלילים (שבב 8-ביט קטן) ---------- */
@@ -494,13 +509,49 @@ const VEH=[
 "kOOOOOOOOOOOOOOk",
 ".kkkkkkkkkkkkkk."];
 const VPAL={k:"#1a1220",c:"#a8ecff",C:"#5fb3d9",y:"#ffcf3a",Y:"#d48a1c",w:"#ffffff",s:"#f5c09a",m:"#c0586a",o:"#35c2a6",O:"#1f8a78",L:"#fff6b0",r:"#c9fff1"};
-function drawVehicle(g,x,tip,frame,bob){
+/* ---------- סקינים ---------- */
+const EXTRAS={
+  ears:{rows:["..k..........k..","..kk........kk..","..kek......kek.."],pal:{e:"#ffb26b"}},
+  antenna:{rows:[".......r........",".......k........",".......k........"],pal:{r:"#ff3b3b"}},
+  crown:{rows:["....g..gg..g....","....gg.gg.gg....","....gGggggGg...."],pal:{g:"#ffcf3a",G:"#ff4f6a"}},
+  horns:{rows:["..w..........w..","..ww........ww..","...ww......ww..."],pal:{w:"#fff0d0"}},
+  leaf:{rows:[".........gg.....","........ggg.....","........k......."],pal:{g:"#7fd35a"}},
+  bow:{rows:[".........mm...mm",".........mmmMmmm",".........mm...mm"],pal:{m:"#ff5fa2",M:"#b8205a"}}
+};
+const SKINS=[
+  {id:"classic",name:"המחפרת הקלאסית",price:0},
+  {id:"pink",name:"ורוד בועות",price:60,pal:{o:"#ff7ab8",O:"#d94d8f",y:"#ffffff",Y:"#ffc2dd",c:"#ffe0f0",C:"#e9a6d0",L:"#fff"},drill:["#ffe0f0","#ff7ab8"],extra:"bow"},
+  {id:"forest",name:"שומר היער",price:90,pal:{o:"#5caa3c",O:"#3a7a28",y:"#9a6a34",Y:"#6b4426",r:"#c9f59a"},drill:["#d9c08a","#7a5a2c"],extra:"leaf"},
+  {id:"kitty",name:"חתלתול",price:150,pal:{o:"#ffb26b",O:"#d9823a",y:"#ffb26b",Y:"#d9823a",w:"#ffb26b",r:"#ffe2c2"},drill:["#ffe2c2","#d9823a"],extra:"ears"},
+  {id:"ice",name:"מחפרת הקרח",price:150,pal:{o:"#e6f7ff",O:"#a6d4ec",y:"#7fd8ff",Y:"#3fa0d0",c:"#ffffff",C:"#a6e6ff",r:"#7fd8ff"},drill:["#ffffff","#7fd8ff"]},
+  {id:"robot",name:"רובוט",price:200,pal:{o:"#a9b3c2",O:"#6e7889",y:"#6e7889",Y:"#4d5563",s:"#cfd6e0",m:"#ff3b3b",w:"#ff3b3b",r:"#ffcf3a"},eyes:"#3fe0ff",drill:["#ffcf3a","#6e7889"],extra:"antenna"},
+  {id:"dragon",name:"דרקון הלבה",price:260,pal:{o:"#e8401c",O:"#a8260e",y:"#ffb02e",Y:"#e06a10",c:"#ffd6a0",C:"#ff9a3a",r:"#ffd04a"},drill:["#ffb02e","#5e1a0c"],extra:"horns"},
+  {id:"ninja",name:"נינג'ה",price:320,pal:{o:"#2a2a36",O:"#15151d",y:"#2a2a36",Y:"#c0283a",s:"#2a2a36",m:"#2a2a36",w:"#2a2a36",L:"#ff4f6a",r:"#555566"},eyes:"#ffffff",drill:["#9aa0ad","#2a2a36"]},
+  {id:"space",name:"חללית",price:400,pal:{o:"#7a5cff",O:"#4a32c0",y:"#d9ccff",Y:"#9a80ff",c:"#b8fff4",C:"#5fd9c6",r:"#fff"},drill:["#d9ccff","#4a32c0"],extra:"antenna",xpal:{r:"#53ff8a"}},
+  {id:"gold",name:"מחפרת הזהב",price:550,pal:{o:"#ffcf3a",O:"#d48a1c",y:"#fff0a0",Y:"#ffcf3a",r:"#fffbe0",L:"#fff"},drill:["#fff0a0","#d48a1c"],extra:"crown"},
+  {id:"rainbow",name:"קשת בענן",price:800,rainbow:true,pal:{y:"#ffffff",Y:"#e0d6ff"},drill:["#ffffff","#b27bff"],extra:"bow",xpal:{m:"#ffffff",M:"#b27bff"}}
+];
+let W$={pts:0,own:["classic"],skin:"classic"};
+try{const w=JSON.parse(localStorage.getItem("oim-wallet")||"null");if(w&&typeof w.pts==="number")W$=Object.assign(W$,w);}catch(e){}
+function saveWallet(){try{localStorage.setItem("oim-wallet",JSON.stringify(W$));}catch(e){}}
+function curSkin(){return SKINS.find(k=>k.id===W$.skin)||SKINS[0];}
+function showPts(pop){$("#pts").textContent=W$.pts.toLocaleString("he-IL");if(pop){const b=$("#ptsBtn");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");}}
+function addPts(n){if(!n)return;W$.pts+=n;saveWallet();showPts(true);}
+const PTS_BY_TIER=[5,10,20,35,60]; // נפוץ ← אגדי
+function pointsFor(a){if(a.p===null)return 1;return PTS_BY_TIER[RARITY.indexOf(rarityOf(a.p))];}
+
+function drawVehicle(g,x,tip,frame,bob,sk){
+  sk=sk||curSkin();
   const top=tip-VEH.length-6+1+bob;
-  spr(g,VEH,VPAL,x-8,top);
+  spr(g,VEH,sk.pal?Object.assign({},VPAL,sk.pal):VPAL,x-8,top);
+  if(sk.rainbow){for(let j=8;j<12;j++){const r=VEH[j];for(let i=0;i<16;i++){const ch=r[i];if(ch==="o"||ch==="O"){g.fillStyle=`hsl(${Math.floor(i*22+j*14+D.frame*160)%360},90%,${ch==="o"?62:46}%)`;g.fillRect(x-8+i,top+j,1,1);}}}}
+  if(sk.eyes){g.fillStyle=sk.eyes;g.fillRect(x-8+5,top+5,1,1);g.fillRect(x-8+10,top+5,1,1);}
+  if(sk.extra){const E=EXTRAS[sk.extra];spr(g,E.rows,Object.assign({k:"#1a1220"},E.pal,sk.xpal||{}),x-8,top-E.rows.length);}
+  const dl=sk.drill?sk.drill[0]:"#e3e8ef",dd=sk.drill?sk.drill[1]:"#7e8796";
   // מקדח מסתובב
   const cy=top+VEH.length;
   for(let r=0;r<6;r++){const w=12-r*2,x0=x-w/2;g.fillStyle="#1a1220";g.fillRect(x0-1,cy+r,w+2,1);
-    for(let i=0;i<w;i++){g.fillStyle=((i+r+frame)&3)<2?"#e3e8ef":"#7e8796";g.fillRect(x0+i,cy+r,1,1);}}
+    for(let i=0;i<w;i++){g.fillStyle=((i+r+frame)&3)<2?dl:dd;g.fillRect(x0+i,cy+r,1,1);}}
   g.fillStyle="#1a1220";g.fillRect(x-1,cy+6,2,1);
 }
 
@@ -641,6 +692,7 @@ function totalM(){return S.answers.reduce((s,a)=>s+a.m,0);}
 function dots(){return`<span class="dots">${S.qs.map((_,k)=>`<i class="${k<S.i?"done":k===S.i?"on":""}"></i>`).join("")}</span>`;}
 
 function renderIntro(){
+  S.view="intro";
   PIN.innerHTML=`
     <div class="kicker">משחק יומי · ${S.mode==="daily"?"השאלות של היום מוכנות":"משחק אימון"}</div>
     <h2>תחשבו על מה שאף אחד לא יחשוב עליו.</h2>
@@ -648,13 +700,16 @@ function renderIntro(){
       <div><span class="num px">1</span><span>5 שאלות. אין תשובה נכונה אחת. כל תשובה אמיתית שמתאימה לשאלה מתקבלת.</span></div>
       <div><span class="num px">2</span><span>ככל שהתשובה <b style="color:#fff">נדירה יותר</b>, המחפרת חופרת עמוק יותר ומגיעה לעולמות חדשים מתחת לאדמה.</span></div>
       <div><span class="num px">3</span><span>בסוף תראו כמה נדירות היו התשובות שלכם לעומת כל מי ששיחק היום.</span></div>
+      <div><span class="num px">4</span><span>על כל תשובה מקבלים <b style="color:var(--gold)">⭐ נקודות</b> (תשובה נדירה = הרבה יותר נקודות), ואיתן קונים סקינים חדשים למחפרת.</span></div>
     </div>
     <div class="example px">למשל, "תנו שם של חיה": <b>כלב</b> זה נפוץ (חופרים קצת). <b>אקסולוטל</b> זה אגדי (חופרים המון!).</div>
-    <div class="row"><button class="btn big px" id="go">⛏️ מתחילים לחפור</button></div>
+    <div class="row"><button class="btn big px" id="go">⛏️ מתחילים לחפור</button><button class="btn alt px" id="skins1">🎨 סקינים</button></div>
     <div class="credit">נוצר על ידי <b>מיקה</b> · לאתר המשחקים של ליב</div>`;
   $("#go").onclick=()=>{blip(784);ac();S.i=0;renderQuestion();};
+  $("#skins1").onclick=()=>openShop();
 }
 function renderQuestion(){
+  S.view="q";
   const q=S.qs[S.i];
   PIN.innerHTML=`
     <div class="kicker">שאלה ${S.i+1} מתוך ${S.qs.length}${S.mode==="practice"?" · אימון":""}${dots()}</div>
@@ -668,6 +723,7 @@ function renderQuestion(){
   $("#f").onsubmit=e=>{e.preventDefault();submit(inp.value);};
 }
 function renderUnknown(raw){
+  S.view="q";
   const q=S.qs[S.i];buzz();
   PIN.innerHTML=`
     <div class="kicker">שאלה ${S.i+1} מתוך ${S.qs.length}${dots()}</div>
@@ -696,18 +752,20 @@ async function submit(raw){
 function commit(a){
   const q=S.qs[S.i];a.q=q.id;
   a.name=a.idx===null?a.raw:q.list[a.idx][0];
+  a.pts=pointsFor(a);
   S.answers.push(a);save();
   PIN.querySelectorAll("button,input").forEach(b=>b.disabled=true);
   const tgt=totalM();
   digTo(tgt,()=>{
     const r=a.p===null?null:rarityOf(a.p);
     D.signs.push({y:D.y,n:S.i+1,col:r?r.col:"#6d5f8c"});
-    floatText("+"+a.m+" מ׳");
-    if(r)jingle(RARITY.length-1-RARITY.indexOf(r));else blip(330);
+    floatText("+"+a.m+" מ׳");addPts(a.pts);
+    if(r)jingle(RARITY.indexOf(r));else blip(330);
     renderReveal(a);
   });
 }
 function renderReveal(a){
+  S.view="reveal";S.lastA=a;
   const r=a.p===null?null:rarityOf(a.p);const last=S.i===S.qs.length-1;
   const pct=a.p===null?0:clamp(Math.round((1-Math.min(1,a.p/.25))*100),4,100);
   let line;
@@ -720,13 +778,14 @@ function renderReveal(a){
     <div class="reveal"><span class="ansbig">${esc(a.name)}</span>${r?`<span class="badge px" style="background:${r.col}">${r.name}</span>`:""}</div>
     <p style="margin-top:6px">${line}</p>
     <div class="meter px"><i style="background:${r?r.col:"#6d5f8c"}"></i></div>
-    <div class="row"><button class="btn px" id="next">${last?"לראות את התוצאות 🏆":"לשאלה הבאה ←"}</button><span style="align-self:center;color:var(--dim);font-weight:700">+${a.m} מטר</span></div>`;
+    <div class="row"><button class="btn px" id="next">${last?"לראות את התוצאות 🏆":"לשאלה הבאה ←"}</button><span style="align-self:center;color:var(--dim);font-weight:700">+${a.m} מטר · <span style="color:var(--gold)">+${a.pts||0} ⭐</span></span></div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const i=$(".meter i");if(i)i.style.width=pct+"%";}));
   const nb=$("#next");nb.focus({preventScroll:true});
   nb.onclick=()=>{blip(660);if(last)finish();else{S.i++;renderQuestion();}};
 }
 async function finish(){
-  S.done=true;S.i=S.qs.length;save();
+  S.done=true;S.i=S.qs.length;
+  S.bonus=S.mode==="daily"?25:0;addPts(S.bonus);save();
   renderSummary(true);
   if(S.mode!=="daily")return;
   const tot=totalM(),b=Math.min(9,Math.floor(tot/80));
@@ -735,7 +794,7 @@ async function finish(){
     const counts=await Promise.all(Array.from({length:10},(_,k)=>getC(`${PRE}-s${k}`)));
     S.rank={counts,b};save();
   }catch(e){S.rank=null;}
-  renderSummary(false);
+  if(S.view==="summary")renderSummary(false);
 }
 function rankHtml(loading){
   if(S.mode!=="daily")return`<p class="note">זה היה משחק אימון, לכן הוא לא נספר בהשוואה של היום.</p>`;
@@ -754,6 +813,7 @@ function rankHtml(loading){
 function countdown(){const n=ilNow();const s=86400-((+n.hour)*3600+(+n.minute)*60+(+n.second));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;return`${h}:${String(m).padStart(2,"0")}:${String(ss).padStart(2,"0")}`;}
 let cdTimer=0;
 function renderSummary(loading){
+  S.view="summary";S.sumLoading=loading;
   const tot=totalM(),li=layerAt(tot),known=S.answers.filter(a=>a.p!==null);
   const best=known.length?known.reduce((a,b)=>a.p<b.p?a:b):null;
   const squares=S.answers.map(a=>a.p===null?"⬛":rarityOf(a.p).sq).join("");
@@ -765,6 +825,7 @@ function renderSummary(loading){
       <div class="px"><b>${li+1}/${LAYERS.length}</b><span>עולמות</span></div>
       <div class="px"><b>${best?esc(best.name):"—"}</b><span>התשובה הכי נדירה</span></div>
     </div>
+    <p style="margin-top:10px">קיבלתם <b style="color:var(--gold)">${S.answers.reduce((x,a)=>x+(a.pts||0),0)+(S.bonus||0)} ⭐</b> במשחק הזה${S.bonus?` (כולל ${S.bonus} ⭐ בונוס על סיום המשחק היומי)`:""}. יש לכם עכשיו <b style="color:var(--gold)">${W$.pts.toLocaleString("he-IL")} ⭐</b>.</p>
     ${rankHtml(loading)}
     <div class="alist">${S.answers.map((a,k)=>{const q=S.qs[k],r=a.p===null?null:rarityOf(a.p);
       return`<div class="arow px"><span class="sq px" style="background:${r?r.col:"#3a2d55"}"></span>
@@ -772,6 +833,7 @@ function renderSummary(loading){
         <div class="r"><b style="color:${r?r.col:"#8f80b0"}">${r?r.name:"לא מוכרת"}</b>${a.p===null?"":`1 מתוך ${oneIn(a.p)}`}<br>+${a.m} מ׳</div></div>`;}).join("")}</div>
     <div class="row">
       <button class="btn teal px" id="share">📋 להעתיק תוצאה</button>
+      <button class="btn px" id="skins2">🎨 סקינים</button>
       <button class="btn alt px" id="prac">🎲 משחק אימון</button>
       <a class="btn alt px" href="index.html">🏠 לכל המשחקים</a>
     </div>
@@ -784,22 +846,45 @@ function renderSummary(loading){
     blip(880);
   };
   $("#prac").onclick=()=>{blip();startPractice();};
+  $("#skins2").onclick=()=>openShop();
   clearInterval(cdTimer);if(S.mode==="daily")cdTimer=setInterval(()=>{const c=$("#cd");if(c)c.textContent=countdown();else clearInterval(cdTimer);},1000);
 }
 function resetDig(){D.y=SURF+2;D.signs=[];D.maxLayer=0;D.parts=[];anim=null;D.digging=false;}
 function startPractice(){
   const today=new Set(dailyQuestions(DAY).map(q=>q.id));
   const pool=QUESTIONS.filter(q=>!today.has(q.id));for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
-  Object.assign(S,{mode:"practice",qs:pool.slice(0,5),i:0,answers:[],done:false,rank:null});
+  Object.assign(S,{mode:"practice",qs:pool.slice(0,5),i:0,answers:[],done:false,rank:null,bonus:0});
   resetDig();renderIntro();
 }
+
+/* ---------- חנות הסקינים ---------- */
+function openShop(){if(D.digging)return;blip(700);if(S.view!=="shop")S.prevView=S.view;S.view="shop";renderShop();PIN.parentElement.scrollTop=0;}
+function closeShop(){blip();const v=S.prevView;
+  if(v==="reveal"&&S.lastA)renderReveal(S.lastA);else if(v==="summary")renderSummary(false);else if(v==="q")renderQuestion();else renderIntro();}
+function renderShop(){
+  PIN.innerHTML=`
+    <div class="kicker">חנות הסקינים · יש לכם <span style="color:var(--gold)">⭐ ${W$.pts.toLocaleString("he-IL")}</span></div>
+    <h2>בחרו מחפרת</h2>
+    <p>אוספים ⭐ על כל תשובה: נפוצה 5 · לא רע 10 · נדירה 20 · נדירה מאוד 35 · אגדית 60. על סיום המשחק היומי מקבלים עוד 25 ⭐.</p>
+    <div class="shop">${SKINS.map(k=>{const own=W$.own.includes(k.id),sel=W$.skin===k.id,can=W$.pts>=k.price;
+      const btn=sel?`<button class="btn teal px" disabled>✓ נבחר</button>`:own?`<button class="btn teal px" data-pick="${k.id}">לבחור</button>`:can?`<button class="btn px" data-buy="${k.id}">לקנות · ⭐ ${k.price}</button>`:`<button class="btn alt px" disabled>חסרים ${k.price-W$.pts} ⭐</button>`;
+      return`<div class="skin px${sel?" sel":""}${own?"":" locked"}"><canvas width="22" height="28" data-skin="${k.id}"></canvas><b>${esc(k.name)}</b>${own?"":`<span class="price">⭐ ${k.price}</span>`}${btn}</div>`;}).join("")}</div>
+    <div class="row"><button class="btn px" id="back">חזרה למשחק</button></div>`;
+  PIN.querySelectorAll("canvas[data-skin]").forEach(c=>{const g=c.getContext("2d");g.imageSmoothingEnabled=false;drawVehicle(g,11,26,0,0,SKINS.find(k=>k.id===c.dataset.skin));});
+  PIN.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{W$.skin=b.dataset.pick;saveWallet();blip(880);renderShop();});
+  PIN.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{const k=SKINS.find(x=>x.id===b.dataset.buy);if(!k||W$.pts<k.price||W$.own.includes(k.id))return;
+    W$.pts-=k.price;W$.own.push(k.id);W$.skin=k.id;saveWallet();showPts(true);jingle(3);floatText("סקין חדש!");renderShop();});
+  $("#back").onclick=closeShop;
+}
+$("#shopBtn").onclick=openShop;$("#ptsBtn").onclick=openShop;
+showPts(false);
 
 /* ---------- התחלה ---------- */
 genWorld();
 S.qs=dailyQuestions(DAY);
 const saved=load();
 if(saved&&saved.ids&&saved.ids.join()===S.qs.map(q=>q.id).join()&&saved.answers&&saved.answers.length){
-  S.answers=saved.answers;S.done=!!saved.done;S.rank=saved.rank||null;
+  S.answers=saved.answers;S.done=!!saved.done;S.rank=saved.rank||null;S.bonus=saved.bonus||0;
   let acc=0;S.answers.forEach((a,k)=>{acc+=a.m;const r=a.p===null?null:rarityOf(a.p);D.signs.push({y:SURF+2+Math.min(acc,MAXM-6)*PXM,n:k+1,col:r?r.col:"#6d5f8c"});});
   D.y=SURF+2+Math.min(acc,MAXM-6)*PXM;D.maxLayer=layerAt(acc);D.cam=clamp(D.y-120,0,WH);
   if(S.done){S.i=S.qs.length;renderSummary(false);}
